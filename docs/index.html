@@ -1305,15 +1305,28 @@ from left to right.</li>
 add parentheses. They never hurt, and they make your intention clear to
 anyone reading the line, including you, later.</p>
 <div class="good-to-know">
-<p>The C64 reads each line from left to right, the way you read. In
-<code>PRINT 1;"PLUS";2;"=";1+2</code> it handles one item at a time: it
-works out the item completely (for <code>1+2</code>, following the order
-above), prints it, then moves on to the next. The result is
+<p>The order of operations is part of a bigger order: the way BASIC
+reads everything you give it.</p>
+<ul>
+<li><strong>Lines run in number order</strong>, from the lowest to the
+highest.</li>
+<li><strong>Within a line, statements run from left to right</strong>,
+one after another, separated by colons.</li>
+<li><strong>Within a statement, each item is worked out
+completely</strong>, following the order of operations above, before
+BASIC moves on to the next one.</li>
+</ul>
+<p>In <code>PRINT 1;"PLUS";2;"=";1+2</code>, BASIC handles one item at a
+time: it works out the item, prints it, then moves on. The result is
 <code>1 PLUS 2 = 3</code>. You can catch it in the act:</p>
-<pre><code><span class="ln">PRINT &quot;BEFORE:&quot;;1/0</span></code></pre>
-<p><code>BEFORE:</code> appears first, and only then
-<code>?DIVISION BY ZERO  ERROR</code>. The C64 had already printed the
-first item when it found it couldn’t work out the second.</p>
+<pre><code><span class="ln">PRINT &quot;BEFORE:&quot;;1/0:PRINT &quot;AFTER!&quot;</span></code></pre>
+<p><code>BEFORE:</code> appears, then
+<code>?DIVISION BY ZERO  ERROR</code>, and <code>AFTER!</code> never
+appears at all. BASIC had already printed the first item when it found
+it couldn’t work out the second, and <strong>an error stops everything
+on the spot</strong>: the rest of the line, and the rest of the program.
+C64 BASIC has no way to catch an error and carry on, so good programs
+check for trouble before it happens.</p>
 </div>
 <p><strong>Prove it.</strong> Try these, predicting each one first:</p>
 <pre><code><span class="ln">? 12/2*3</span>
