@@ -505,6 +505,9 @@ and precedence, ST/TI/TI$, every error message.
   background/foreground colors per cycle. Each version in a save slot with a note ("v3: segments from
   DATA, 4x faster"). Lesson: measure first, then change the unit of work. Fits after Ch 8 / Ch 12.
   Verify every step (and the timing figures) with the harness when written.
+- IDIOM (editor): N$=MID$(STR$(A),2+(A<0)) strips STR$'s leading space but keeps a minus sign,
+  using true = -1 as a number (negative: start 1; zero/positive: start 2). Use as a "Typical use"
+  in the STR$ entry and as Ch 7's payoff for true = -1, beside the plain IF version. Verify at publish.
 - REFERENCE EXAMPLE FORM (editor): direct mode when possible; a short NUMBERED program when the
   example requires one (INPUT, DEF FN, jumping back to an earlier line, values that keep changing
   between lines such as the clock). Entries also get "Typical uses": complete keyable programs for
