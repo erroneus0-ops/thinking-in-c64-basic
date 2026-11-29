@@ -505,6 +505,11 @@ and precedence, ST/TI/TI$, every error message.
   background/foreground colors per cycle. Each version in a save slot with a note ("v3: segments from
   DATA, 4x faster"). Lesson: measure first, then change the unit of work. Fits after Ch 8 / Ch 12.
   Verify every step (and the timing figures) with the harness when written.
+- REFERENCE EXAMPLE FORM (editor): direct mode when possible; a short NUMBERED program when the
+  example requires one (INPUT, DEF FN, jumping back to an earlier line, values that keep changing
+  between lines such as the clock). Entries also get "Typical uses": complete keyable programs for
+  real tasks. Drafted for TI/TI$ (to verify when published): REM header; TI$="000000"; IF TI<100
+  THEN 30; T=TI:T$=TI$ snapshot; print jiffies, HH:MM:SS via LEFT$/MID$/RIGHT$, and T/60 seconds.
 - PLANNED REFERENCE SECTION: "Not in BASIC V2, and what to use instead" (for readers from other
   BASICs, e.g. the editor's CoCo): CLS -> PRINT CHR$(147); STRING$ -> LEFT$ of a filled string or a
   loop (STRING$ gives a misleading ?TYPE MISMATCH); clear line -> 40-space SS$ + CHR$(145) (bottom
