@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add docs site/content.json site/exercises.json
+          git add docs site/content.json site/exercises.json site/whats-new.json
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Build: book, PDF and reference from ${GITHUB_SHA::7}"
           git push

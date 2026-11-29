@@ -1,0 +1,46 @@
+[
+ {
+  "date": "2026-11-29",
+  "html": "<a href=\"/book/#chapter-4-words-as-data\">Chapter 4</a>: a new\n<strong>Good to know</strong> just before the exercises: one program\nwith two jobs, kept apart by <code>END</code>, like your clock\nprogram."
+ },
+ {
+  "date": "2026-11-28",
+  "html": "<a href=\"/book/#lesson-3.2-which-part-goes-first\">Lesson 3.2</a>: a\nnew <strong>Good to know</strong> about how BASIC reads a program: lines\nin order, statements left to right, each item worked out completely. And\nan error stops everything on the spot. Try the <code>BEFORE:</code>\nexample."
+ },
+ {
+  "date": "2026-11-28",
+  "html": "<a href=\"/book/#lesson-2.4-fixing-a-line-on-the-screen\">Lesson\n2.4</a>: two new notes. <code>PRINT</code> never erases the rest of a\nrow (that’s why READY! kept its “!”), and you can give control codes\nnames, like <code>CS$</code> for clear screen."
+ },
+ {
+  "date": "2026-11-28",
+  "html": "<a href=\"/book/#lesson-4.2-how-long-is-a-word\">Lesson 4.2</a>: a\ncorrection. <code>SPC</code> moves the cursor; it doesn’t print\nspaces."
+ },
+ {
+  "date": "2026-11-28",
+  "html": "<strong>Save slots:</strong> a new box above the save button, “What’s\nnew in this version?”, to note what changed. The note stays with the\nslot."
+ },
+ {
+  "date": "2026-11-27",
+  "html": "<a href=\"/book/#lesson-4.0-commands-and-functions\">Lesson 4.0</a>:\nnew. Commands <em>do</em> things; functions <em>answer</em> things.\n(Your answer about where it belongs is changing the book.)"
+ },
+ {
+  "date": "2026-11-27",
+  "html": "<a href=\"/book/#lesson-4.3-taking-pieces\">Lesson 4.3</a>:\n<code>MID$</code> can do the jobs of <code>LEFT$</code> and\n<code>RIGHT$</code>. Choosing between correct answers is part of\nprogramming."
+ },
+ {
+  "date": "2026-11-27",
+  "html": "<strong>Code lines never wrap any more</strong>, so <code>?</code>\ncan’t end up alone on a row."
+ },
+ {
+  "date": "2026-11-27",
+  "html": "<strong>Exercises that ask for a program</strong> now show whether\nyou’ve saved it to a slot."
+ },
+ {
+  "date": "2026-11-27",
+  "html": "<strong>Quiz answers are checkboxes</strong> now, so the arrow keys\ncan’t change your answers."
+ },
+ {
+  "date": "2026-11-27",
+  "html": "<a href=\"/book/#how-this-book-works\">How This Book Works</a>:\n“Getting unstuck” (how to ask an AI well), plus exercises and a quiz.\nInsert works like the text editing you’re used to."
+ }
+]

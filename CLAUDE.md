@@ -76,6 +76,8 @@ printing them; keep replies short when the answer is simple.
 
 ## Standing rules (details in HANDOFF.md)
 
+**What's new:** every change that affects the student (book content, site features) gets a dated, plain-language entry in `book/whats-new.md`, linking to the lesson (`/book/#lesson-...`; check the anchor exists). The build turns it into `site/whats-new.json`; the site's /new page and the counts on the home page and study view read it.
+
 Simplify, never falsify. Known limits, no loopholes. Rules, not innards (book). Reference uses exact
 terminology and states what it is (no "what it's not"). Verify every example on the C64 before
 publishing. Exercises use only what's been taught. Positive-value examples, varied. Chapters are born

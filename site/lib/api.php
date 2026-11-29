@@ -167,6 +167,11 @@ function handle_api(string $route, string $root): void {
         // ---- Chapter work: content, quizzes, written responses ----
         $content = fn() => json_decode(file_get_contents("$root/site/content.json"), true) ?: [];
 
+        if ($route === 'whats-new' && $method === 'GET') {
+            $f = "$root/site/whats-new.json";
+            json_out(is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : []);
+            return;
+        }
         if ($route === 'chapters' && $method === 'GET') {
             // Everything the page needs, minus the quiz answers.
             $out = array_map(function ($ch) {

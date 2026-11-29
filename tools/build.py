@@ -80,6 +80,23 @@ def extract_content(chapters):
          "title": (f"Before you begin, exercise {e['n']}" if c["n"] == 0 else f"Chapter {c['n']}, exercise {e['n']}") + f": {e['title']}"}
         for c in out for e in c["exercises"] if c["n"] >= 2 or e.get("program")]
     (ROOT / "site" / "exercises.json").write_text(json.dumps(picker, indent=1, ensure_ascii=False), encoding="utf-8")
+    write_whats_new()
+
+def write_whats_new():
+    """book/whats-new.md -> site/whats-new.json: dated entries for the course site's What's new page."""
+    src = ROOT / "book" / "whats-new.md"
+    if not src.exists():
+        return
+    entries, date = [], None
+    for line in src.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^## (\d{4}-\d{2}-\d{2})", line)
+        if m:
+            date = m.group(1); continue
+        if date and line.startswith("- "):
+            html = pypandoc.convert_text(line[2:], "html5", format="markdown").strip()
+            html = re.sub(r"^<p>(.*)</p>$", r"\1", html, flags=re.S)
+            entries.append({"date": date, "html": html})
+    (ROOT / "site" / "whats-new.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False), encoding="utf-8")
 
 def chapter_status(text):
     """A chapter's status, from the marker on its first line: <!-- status: final --> or testing.

@@ -32,6 +32,7 @@
 <body>
 <header class="bar">
   <a class="home" href="/">Thinking in C64 BASIC</a>
+  <a href="/new" target="_blank" data-whats-new>What’s new</a>
   <span class="who"></span>
   <button id="drawer-btn" type="button" aria-expanded="false" aria-controls="drawer">Workbook ◂</button>
 </header>
@@ -55,6 +56,7 @@ function setDrawer(open) {
 btn.onclick = () => setDrawer(!drawer.classList.contains('open'));
 document.getElementById('drawer-close').onclick = () => setDrawer(false);
 </script>
+<script src="/assets/whatsnew.js"></script>
 <script src="/assets/who.js"></script>
 </body>
 </html>

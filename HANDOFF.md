@@ -614,6 +614,19 @@ was one all along); habit: draw each loop on the program map with its stopping c
 IF...THEN <line> in Ch 8; GOTO and its dangers stay in Ch 9. The editor already showed him a FOR
 countdown with STEP -1 (it made an impression; that version wasn't saved).
 
+## What's new (editor's idea)
+
+book/whats-new.md (dated sections, one bullet per change, written for the student, linking to the
+lesson) -> build.py write_whats_new() -> site/whats-new.json (committed by the workflow too) -> /new
+page (newest first; "New" marks entries dated after the last one this person saw, remembered per
+person in the browser) plus "What's new (n)" on the home page and the study view's header. Add an
+entry with every student-visible change.
+Ch 4: his answer on Lesson 4.0's placement came in: "Just put it in Chapter 2, it'll make sense
+quicker." Plan (awaiting the editor's go): commands half in Ch 2, functions half opening Ch 3, Lesson
+4.0 shrinks to a pointer. His clock program used END to keep two jobs apart (editor's coaching):
+now a Good to know before Ch 4's exercises. He saved it under Free practice again (second real
+exercise): the "Work on this in the C64" button is proposed.
+
 ## Editor's view access (editor's design)
 
 The host computer (REMOTE_ADDR 127.0.0.1 or ::1) is always the editor. Other devices need the

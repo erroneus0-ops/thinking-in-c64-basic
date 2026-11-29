@@ -184,6 +184,18 @@ B$ = "KITTEN"
 
 Now try your own. `A$ = "PHOENIX"` and `B$ = "TIGER"` make `PHOER`. Odd-length names work too, because `INT` rounds each half down. Swap the two names around, and you get a completely different creature.
 
+::: good-to-know
+One program can hold two separate jobs, kept apart by `END`:
+
+```
+10 TI$="093000"
+20 END
+30 PRINT LEFT$(TI$,2);":";MID$(TI$,3,2);":";RIGHT$(TI$,2)
+```
+
+`RUN` does the first job (setting the clock) and stops at line 20. `RUN 30` or `GOTO 30` does the second job (showing the time), as often as you like. Here both work: `RUN` empties the program's boxes, but `TI$` isn't one of your boxes. It's the C64's own clock, and it keeps running.
+:::
+
 ## Exercises
 
 1. **Join it.** Put two words into two text boxes, such as SKY and KNIGHT. Join them with a space in between, and print the result. Then print its `LEN`, and check that it counted the space.
