@@ -514,7 +514,9 @@ and precedence, ST/TI/TI$, every error message.
   BASICs, e.g. the editor's CoCo): CLS -> PRINT CHR$(147); STRING$ -> LEFT$ of a filled string or a
   loop (STRING$ gives a misleading ?TYPE MISMATCH); clear line -> 40-space SS$ + CHR$(145) (bottom
   row scrolls); ELSE -> the three patterns; WHILE/REPEAT -> IF...THEN loops; INSTR -> MID$ loop;
-  PRINT USING -> STR$ + padding; LOCATE/PRINT@ -> cursor codes. Verify each with the harness.
+  PRINT USING -> STR$ + padding; LOCATE/PRINT@ -> cursor codes; ON ERROR/RESUME -> check before you
+  act (no error trapping in V2; C128 has TRAP/RESUME; intercepting the KERNAL error vector is ML, out
+  of scope by the known-limits rule). Verify each with the harness.
 - Code font: ligatures off everywhere (the editor's phone font merged I+J, so "GHIJKL" read "GHUKL").
 - NEXT families: output/input, numbers, program flow, files/devices, memory/system; then the error
   message list, each verified.

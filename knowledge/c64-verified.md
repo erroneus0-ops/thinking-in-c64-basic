@@ -44,7 +44,7 @@ as they are verified. String-function edge cases live in `reference/entries/20-s
 | STOP / CONT | STOP → BREAK IN n; CONT resumes |
 | FOR | Always runs at least once: `FOR I=10 TO 1` runs once, then I=11. After `FOR I=0 TO 10`, I=11; after `FOR I=10 TO 1 STEP -1`, I=0 |
 | INPUT | Prompt needs `;` (`INPUT "NAME",N$` → ?SYNTAX  ERROR IN 10); INPUT adds "? " (prompt ending in ? shows ??); INPUT can't be used in direct mode |
-| PRINT is item by item | (verified by the editor) `PRINT "BEFORE:";1/0` shows BEFORE: and THEN ?DIVISION BY ZERO  ERROR: each item is evaluated completely and output before the next. Book: Lesson 3.2 |
+| PRINT is item by item | (verified by the editor) `PRINT "BEFORE:";1/0` shows BEFORE: and THEN ?DIVISION BY ZERO  ERROR: each item is evaluated completely and output before the next. Adding `:PRINT "AFTER!"`: never printed, an error stops the line and program on the spot. No error trapping in V2 (no ON ERROR/RESUME; C128 BASIC 7.0 has TRAP/RESUME). Book: Lesson 3.2 |
 | PRINT | Commas → 10-column zones; `PRINT` alone prints an empty line; items side by side act like `;`. PRINT never erases the rest of a row (READY over READY! leaves READY!); spaces in quotes do overwrite |
 | SPC(n) on screen | Moves the cursor right WITHOUT erasing: SPC(3);"Y" over XXXXXXXX gives XXXYXXXX. No control code clears a line |
 | No STRING$ | `PRINT STRING$(5,"*")` → ?TYPE MISMATCH  ERROR (read as array element ST$(5,"*"): misleading for CoCo users). Substitutes: loop `B$=B$+"*"`, or LEFT$ of a long ready-made string |

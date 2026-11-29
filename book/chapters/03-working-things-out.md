@@ -72,13 +72,19 @@ Parentheses let you choose:
 That's ` 20`: now the adding happens first. When in doubt, add parentheses. They never hurt, and they make your intention clear to anyone reading the line, including you, later.
 
 ::: good-to-know
-The C64 reads each line from left to right, the way you read. In `PRINT 1;"PLUS";2;"=";1+2` it handles one item at a time: it works out the item completely (for `1+2`, following the order above), prints it, then moves on to the next. The result is ` 1 PLUS 2 = 3`. You can catch it in the act:
+The order of operations is part of a bigger order: the way BASIC reads everything you give it.
+
+- **Lines run in number order**, from the lowest to the highest.
+- **Within a line, statements run from left to right**, one after another, separated by colons.
+- **Within a statement, each item is worked out completely**, following the order of operations above, before BASIC moves on to the next one.
+
+In `PRINT 1;"PLUS";2;"=";1+2`, BASIC handles one item at a time: it works out the item, prints it, then moves on. The result is ` 1 PLUS 2 = 3`. You can catch it in the act:
 
 ```
-PRINT "BEFORE:";1/0
+PRINT "BEFORE:";1/0:PRINT "AFTER!"
 ```
 
-`BEFORE:` appears first, and only then `?DIVISION BY ZERO  ERROR`. The C64 had already printed the first item when it found it couldn't work out the second.
+`BEFORE:` appears, then `?DIVISION BY ZERO  ERROR`, and `AFTER!` never appears at all. BASIC had already printed the first item when it found it couldn't work out the second, and **an error stops everything on the spot**: the rest of the line, and the rest of the program. C64 BASIC has no way to catch an error and carry on, so good programs check for trouble before it happens.
 :::
 
 **Prove it.** Try these, predicting each one first:
