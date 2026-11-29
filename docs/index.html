@@ -127,7 +127,7 @@ th { border-bottom: 2px solid var(--ink); }
 </head>
 <body>
 <main>
-<p class="edition">Beta tester’s draft, built Nov 28, 2026</p>
+<p class="edition">Beta tester’s draft, built Nov 29, 2026</p>
 <p class="book-title">Thinking in C64 BASIC</p>
 <p class="tour-link"><a href="tour/">New to the Commodore 64 and the emulator? <span>Take the quick tour →</span></a></p>
 <details class="toc">
@@ -1304,6 +1304,17 @@ from left to right.</li>
 <p>That’s <code>20</code>: now the adding happens first. When in doubt,
 add parentheses. They never hurt, and they make your intention clear to
 anyone reading the line, including you, later.</p>
+<div class="good-to-know">
+<p>The C64 reads each line from left to right, the way you read. In
+<code>PRINT 1;"PLUS";2;"=";1+2</code> it handles one item at a time: it
+works out the item completely (for <code>1+2</code>, following the order
+above), prints it, then moves on to the next. The result is
+<code>1 PLUS 2 = 3</code>. You can catch it in the act:</p>
+<pre><code><span class="ln">PRINT &quot;BEFORE:&quot;;1/0</span></code></pre>
+<p><code>BEFORE:</code> appears first, and only then
+<code>?DIVISION BY ZERO  ERROR</code>. The C64 had already printed the
+first item when it found it couldn’t work out the second.</p>
+</div>
 <p><strong>Prove it.</strong> Try these, predicting each one first:</p>
 <pre><code><span class="ln">? 12/2*3</span>
 <span class="ln">? 2+3↑2</span></code></pre>
