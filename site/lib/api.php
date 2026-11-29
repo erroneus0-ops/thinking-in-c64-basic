@@ -55,9 +55,37 @@ function handle_api(string $route, string $root): void {
             return;
         }
         if ($route === 'visits' && $method === 'GET') {
+            if (!is_editor($root)) { json_out(['error' => 'Editor only.'], 403); return; }   // who visited when: editor only
             json_out(db($root)->query('SELECT user, ip, device, page, created_at FROM visits ORDER BY id DESC LIMIT 60')->fetchAll());
             return;
         }
+        // ---- The editor's access (before the sign-in rule: a phone may not be signed in) ----
+        if ($route === 'editor-status' && $method === 'GET') {
+            json_out(['local' => is_local(), 'editor' => is_editor($root), 'has_password' => !empty(editor_config($root)['hash'])]);
+            return;
+        }
+        if ($route === 'editor-password' && $method === 'POST') {   // set or change: from the host only
+            if (!is_local()) { json_out(['error' => 'The password can only be set on the host computer.'], 403); return; }
+            $pw = (string)((json_decode(file_get_contents('php://input'), true) ?: [])['password'] ?? '');
+            if (strlen($pw) < 6) { json_out(['error' => 'Use at least 6 characters.'], 400); return; }
+            @mkdir("$root/data", 0775, true);
+            // A new token also signs out every device that used the old password.
+            file_put_contents("$root/data/editor.json", json_encode(['hash' => password_hash($pw, PASSWORD_DEFAULT), 'token' => bin2hex(random_bytes(24))]));
+            json_out(['ok' => true]);
+            return;
+        }
+        if ($route === 'editor-login' && $method === 'POST') {
+            $cfg = editor_config($root);
+            $pw = (string)((json_decode(file_get_contents('php://input'), true) ?: [])['password'] ?? '');
+            if (empty($cfg['hash']) || !password_verify($pw, $cfg['hash'])) { json_out(['error' => 'That password didn’t work.'], 403); return; }
+            setcookie('c64editor', $cfg['token'], ['expires' => time() + 365 * 86400, 'path' => '/', 'samesite' => 'Lax', 'httponly' => true]);
+            json_out(['ok' => true]);
+            return;
+        }
+        // Everyone's data (the Editor's view) is for the editor only.
+        $everyone = isset($_GET['everyone']) || in_array($route, ['visits', 'submissions'], true);
+        if ($everyone && $method === 'GET' && !is_editor($root)) { json_out(['error' => 'Editor only.'], 403); return; }
+
         // Everything that saves needs a name.
         if ($method === 'POST' && !$c['user']) { json_out(['error' => 'Please sign in first.'], 401); return; }
 

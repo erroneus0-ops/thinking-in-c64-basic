@@ -26,6 +26,7 @@
   .export { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.75rem 0 0.5rem; }
   .export select { font: inherit; padding: 0.35rem; border-radius: 6px; }
   #copied { color: var(--good); }
+  .pwset { margin-top: 2.5rem; } .bad { color: var(--bad); }
   #export-text { position: absolute; left: -9999px; width: 1px; height: 1px; }
 </style>
 </head>
@@ -38,6 +39,10 @@
 </header>
 <main>
   <h1>Editor’s view</h1>
+  <div id="gate" hidden>
+    <p class="quiet" id="gate-text"></p>
+    <form id="gate-form" hidden><input id="gate-pw" type="password" autocomplete="current-password" aria-label="Editor password"> <button class="primary">Open</button> <span id="gate-msg" class="bad"></span></form>
+  </div>
   <div class="export">
     <label for="since"><strong>Copy data to clipboard:</strong></label>
     <select id="since">
@@ -62,6 +67,29 @@
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); for (const k of kids) e.append(k); return e; };
 const none = (box, what) => box.append(el('p', { className: 'quiet', textContent: `No ${what} yet.` }));
 (async () => {
+  // Only the editor sees this page: the host computer, or a device that knows the editor's password.
+  const st = await (await fetch('/api/editor-status')).json();
+  if (!st.editor) {
+    document.querySelectorAll('main > :not(h1):not(#gate)').forEach(e => e.hidden = true);
+    const gate = document.getElementById('gate'); gate.hidden = false;
+    if (!st.has_password) { document.getElementById('gate-text').textContent = 'The Editor’s view opens on the host computer. To use it from other devices, set a password there first.'; return; }
+    document.getElementById('gate-text').textContent = 'Enter the editor’s password to open this page on this device.';
+    const f = document.getElementById('gate-form'); f.hidden = false;
+    f.onsubmit = async (e) => { e.preventDefault();
+      const r = await fetch('/api/editor-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: document.getElementById('gate-pw').value }) });
+      if (r.ok) location.reload(); else document.getElementById('gate-msg').textContent = 'That password didn’t work.'; };
+    return;
+  }
+  if (st.local) {   // on the host: set or change the password other devices will need
+    const box = el('details', { className: 'pwset' }, el('summary', { textContent: st.has_password ? 'Change the password for other devices' : 'Set a password for other devices' }));
+    const inp = el('input', { type: 'password', autocomplete: 'new-password' }); inp.setAttribute('aria-label', 'New editor password');
+    const msg = el('span', { className: 'saved' });
+    const btn = el('button', { type: 'button', textContent: 'Save password' });
+    btn.onclick = async () => { const r = await fetch('/api/editor-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: inp.value }) });
+      const o = await r.json(); msg.className = r.ok ? 'saved' : 'bad'; msg.textContent = r.ok ? 'Saved. Other devices need this password now.' : o.error; inp.value = ''; };
+    box.append(el('p', { className: 'quiet', textContent: 'On this computer the Editor’s view always opens. Other devices on your network need this password.' }), inp, ' ', btn, ' ', msg);
+    document.querySelector('main').append(box);
+  }
   const [chapters, responses, attempts, programs, visits] = await Promise.all(
     ['/api/chapters', '/api/responses?everyone=1', '/api/quiz-history?everyone=1', '/api/submissions', '/api/visits'].map(u => fetch(u).then(r => r.json())));
   const lessonTitle = (n, id) => { const c = chapters.find(c => c.n === n); const l = c && c.lessons.find(l => l.id === id); return l ? l.title : id; };

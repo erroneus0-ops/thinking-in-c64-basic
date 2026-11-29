@@ -614,6 +614,16 @@ was one all along); habit: draw each loop on the program map with its stopping c
 IF...THEN <line> in Ch 8; GOTO and its dangers stay in Ch 9. The editor already showed him a FOR
 countdown with STEP -1 (it made an impression; that version wasn't saved).
 
+## Editor's view access (editor's design)
+
+The host computer (REMOTE_ADDR 127.0.0.1 or ::1) is always the editor. Other devices need the
+editor's password, set ONLY from the host (form at the bottom of /review), stored as a password_hash
+plus a random token in data/editor.json (data/ is git-ignored). Logging in sets an httponly cookie
+c64editor = token; setting a new password issues a new token (signs out old devices). Editor-only:
+/review, /api/visits, /api/submissions, and any ?everyone=1 query. Everything a student needs for his
+own work stays open. Note: on the host, open the site as localhost (start.bat does); opening it by its
+LAN address from the host itself counts as another device.
+
 ## Beta tester questions (editor -> tester)
 
 A chapter file may end with `## Beta tester questions` and a numbered list. The build strips that

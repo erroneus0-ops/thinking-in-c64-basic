@@ -25,3 +25,19 @@ function log_visit(PDO $pdo, string $page): void {
     $pdo->prepare('INSERT INTO visits (user, ip, device, agent, page) VALUES (?, ?, ?, ?, ?)')
         ->execute([$c['user'], $c['ip'], $c['device'], $c['agent'], $page]);
 }
+
+// ---- The editor: the host computer itself, or another device with the editor's password ----
+// The password is set from the host and stored only as a hash in data/editor.json (data/ is not in git).
+function is_local(): bool {
+    return in_array((string)($_SERVER['REMOTE_ADDR'] ?? ''), ['127.0.0.1', '::1'], true);
+}
+function editor_config(string $root): array {
+    $f = "$root/data/editor.json";
+    return is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+}
+function is_editor(string $root): bool {
+    if (is_local()) return true;
+    $cfg = editor_config($root);
+    $tok = (string)($_COOKIE['c64editor'] ?? '');
+    return !empty($cfg['token']) && $tok !== '' && hash_equals($cfg['token'], $tok);
+}
