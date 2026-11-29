@@ -540,6 +540,16 @@ and precedence, ST/TI/TI$, every error message.
   clone. Refinement: SEPARATE PROGRAM AND DATA DISKS (as C64 users did): replace the program disk on
   update, keep the data disk. Teach the Spending Tracker that way in Ch 18-20. A .d64 is a fixed
   170 KB, so compression matters more than thin provisioning.
+- ERROR TRAP / ML IN BASIC (editor, discussion only): an "ON ERROR" via the KERNAL error vector
+  (768/769, default $E38B; error number arrives in X; current line at $39/$3A, to confirm in the
+  disassembly). ML home must never move: NOT a run-time string (garbage collection copies strings to
+  new addresses; contents survive, address doesn't, and a vector would point at the old spot).
+  Classic container: a "0 REM xxxx" line at the program's start: bytes begin at 2054 (2049 + link 2 +
+  line number 2 + REM token 1); poke them in with loader lines, delete the loader, SAVE. The routine
+  must contain NO ZERO BYTE (0 ends a BASIC line) and the line must never be edited by hand (LIST
+  shows garbage). Position-independent code (relative branches only) is still the right shape.
+  Avoid $00/$01 (6510 processor port) as zero-page pointers; $FB/$FC are free. Beyond the
+  known-limits rule: a late "Beyond BASIC" appendix or the second book, if anywhere.
 - Save slots: "Download as .prg" (to run on the family's real C64 hardware) and the reverse import;
   a plain-text export for cbmbasic.
 
