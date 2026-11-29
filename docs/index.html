@@ -1741,6 +1741,18 @@ together. Every tool from this chapter, in one line.</p>
 <code>B$ = "TIGER"</code> make <code>PHOER</code>. Odd-length names work
 too, because <code>INT</code> rounds each half down. Swap the two names
 around, and you get a completely different creature.</p>
+<div class="good-to-know">
+<p>One program can hold two separate jobs, kept apart by
+<code>END</code>:</p>
+<pre><code><span class="ln">10 TI$=&quot;093000&quot;</span>
+<span class="ln">20 END</span>
+<span class="ln">30 PRINT LEFT$(TI$,2);&quot;:&quot;;MID$(TI$,3,2);&quot;:&quot;;RIGHT$(TI$,2)</span></code></pre>
+<p><code>RUN</code> does the first job (setting the clock) and stops at
+line 20. <code>RUN 30</code> or <code>GOTO 30</code> does the second job
+(showing the time), as often as you like. Here both work:
+<code>RUN</code> empties the program’s boxes, but <code>TI$</code> isn’t
+one of your boxes. It’s the C64’s own clock, and it keeps running.</p>
+</div>
 <h2 id="exercises-4">Exercises</h2>
 <ol type="1">
 <li><strong>Join it.</strong> Put two words into two text boxes, such as
