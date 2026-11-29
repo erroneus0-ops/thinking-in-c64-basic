@@ -31,6 +31,7 @@ as they are verified. String-function edge cases live in `reference/entries/20-s
 | Seeding | `X=RND(-TI)` then `RND(1)` differs across resets |
 | FRE(0) at boot | -26627 (add 65536 → 38909) |
 | A lone period | `?.` → 0 |
+| TI and TI$ are one clock | (verified by the editor, 28 Nov) Setting TI$ resets TI too: `10 TI$="000000"` / `20 IF TI<100 THEN 20` / `30 ?TI,TI$` → 100  000001. Later readings 1044 / 000017 and 1356 / 000022: TI$ truncates to whole seconds. GOTO 30 reads without resetting; RUN resets. TI itself is read-only |
 
 ## Statements and program flow
 
