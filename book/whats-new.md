@@ -2,6 +2,10 @@
 
 Each entry says what changed and where to look. The newest come first.
 
+## 2026-11-30
+
+- [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): a preview at the end. Never trust an answer someone types, and how you'll fix that in Chapter 7.
+
 ## 2026-11-29
 
 - [Chapter 5](/book/#chapter-5-asking-questions): new, in testing. Programs that ask questions with `INPUT` and `GET`, and a challenge to break a program on purpose.

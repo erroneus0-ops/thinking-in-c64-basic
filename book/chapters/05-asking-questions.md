@@ -110,6 +110,10 @@ With `100` coins and `3` friends, it says `EACH GETS 33`. It works, but only if 
 
 **Notebook rule 5:** Before you call a program finished, try to break it. Write down every break you find.
 
+::: good-to-know
+**Coming soon: never trust an answer.** People can type anything: 0 friends, 9999 friends, a comma in the middle of a name. `INPUT` only checks that a number *looks* like a number, so every program that asks a person a question can be broken by the answer. The fix is a habit programmers use everywhere, from the C64 to modern websites: take the answer as text, check it, and only accept it once it makes sense. You'll learn to do that in Chapter 7, once your programs can make decisions.
+:::
+
 ## Exercises
 
 1. **Predict, then run.** Without running it, predict exactly what the screen shows for `10 INPUT "LEVEL?";L`. Run it to check, then fix the program so the question looks right.

@@ -644,6 +644,9 @@ GETS then ?DIVISION BY ZERO  ERROR IN 30; bug list; Notebook rule 5). Exercises:
 REPLICATE THE RUN (NOVA, 20 -> HELLO NOVA! IN 10 YEARS YOU'LL BE 30., uses STR$ for the spacing);
 press any key title screen. All behaviors verified 29 Nov in one batch.
 Reference output/input family (PRINT, INPUT, GET, TAB(, SPC(, POS) still to write alongside.
+EDITOR'S PRINCIPLE (30 Nov): formatted (comma) input is for machine data; anything a PERSON types is
+untrusted until parsed and checked. Ch 5.5 has a PREVIEW only (problem named, fix promised); Ch 7 teaches
+the pattern: INPUT A$ as text, check (length, numeric, range), ask again, then VAL and accept.
 
 ## Editor's view access (editor's design)
 
