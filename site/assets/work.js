@@ -52,7 +52,16 @@ function slotStatus(ch, ex) {
   fetch('/api/versions?exercise=' + encodeURIComponent(ex.slot_id)).then(r => r.json()).then(rows => {
     if (!rows.length) {
       box.className = 'slot-status missing';
-      box.textContent = `No program saved for this exercise yet. On the C64, choose “${ch.n === 0 ? 'Before you begin' : 'Chapter ' + ch.n}, exercise ${ex.n}” in the Exercise list, then press Save to a new slot.`;
+      box.textContent = `No program saved for this exercise yet. On the C64, choose “${ch.n === 0 ? 'Before you begin' : 'Chapter ' + ch.n}, exercise ${ex.n}” in the Exercise list, then press Save to a new slot. `;
+      const go = el('button', { type: 'button', textContent: 'Work on this in the C64' });
+      go.onclick = () => {   // in the study view, switch the C64 pane; elsewhere, open the C64 page on this exercise
+        let pane = null;
+        try { pane = window.parent !== window && window.parent.document.querySelector('iframe.c64'); } catch (e) {}
+        if (pane && pane.contentWindow.selectExercise && pane.contentWindow.selectExercise(ex.slot_id)) {
+          go.textContent = 'Chosen on the C64 ✓';
+        } else location.href = '/c64?exercise=' + encodeURIComponent(ex.slot_id);
+      };
+      box.append(go);
       return;
     }
     const newest = rows[0], first = newest.first || '';

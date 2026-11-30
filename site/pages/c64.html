@@ -76,7 +76,9 @@
         <button id="vars-btn" disabled>Show variables</button>
         <button data-keys="ShiftLeft home" disabled>Clear screen</button>
         <button id="keyboard" disabled>Show keyboard</button>
+        <button id="copy-screen" title="Copy what's on the C64 screen as text">Copy screen text</button>
       </span>
+      <textarea id="screen-text" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px"></textarea>
     </div>
     <div id="shelf" hidden>
       <h2 class="shelf-title">Variables, as the C64 knows them</h2>

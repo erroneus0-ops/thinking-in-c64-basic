@@ -37,6 +37,10 @@ Now `GAME ON` appears. To see the stored program, type:
 LIST
 ```
 
+::: good-to-know
+`PRINT`, `RUN`, `LIST` and `NEW` are **commands**: words that tell the C64 to *do* something. Every line you type starts by telling the C64 what to do, either with a command or by filling a box (`G = 5`). A line that starts any other way, like `HELLO`, gets `?SYNTAX  ERROR`, because the C64 can't tell what you want done. Chapter 3 adds a second kind of word, **functions**, which answer questions instead.
+:::
+
 ## Lesson 2.2 — Lines know their places
 
 **Goal:** Understand how line numbers keep a program in order.

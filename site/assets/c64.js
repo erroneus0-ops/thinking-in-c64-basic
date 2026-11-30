@@ -456,8 +456,48 @@ async function loadExercises() {
   const list = await (await fetch('/api/exercises')).json();
   for (const ex of list) exerciseEl.append(new Option(ex.title, ex.id));
   exerciseEl.onchange = () => { listingBox.hidden = true; setMessage(''); showVersions(); };
+  // /c64?exercise=ch04-ex3 (from the workbook's "Work on this in the C64") picks that exercise.
+  const want = new URLSearchParams(location.search).get('exercise');
+  if (want && [...exerciseEl.options].some(o => o.value === want)) exerciseEl.value = want;
   await showVersions();
 }
+// The study view's workbook calls this to switch the C64 pane to an exercise.
+window.selectExercise = (id) => {
+  if (![...exerciseEl.options].some(o => o.value === id)) return false;
+  exerciseEl.value = id; exerciseEl.onchange(); return true;
+};
+
+// ---- Copy screen text: the 25 rows of screen memory as plain text (cheaper to share than a picture) ----
+const GRAPHIC = { 64: '─', 65: '♠', 66: '│', 77: '╲', 78: '╱', 81: '●', 83: '♥', 87: '○', 88: '♣', 90: '♦', 91: '┼', 93: '│', 94: 'π' };
+function screenText() {
+  const lower = (peek(53272) & 2) !== 0;   // the lower/upper-case character set is showing
+  const rows = [];
+  for (let r = 0; r < 25; r++) {
+    let line = '';
+    for (let c = 0; c < 40; c++) {
+      const v = peek(1024 + r * 40 + c) & 127;   // reverse video looks the same as text
+      let ch;
+      if (v === 0) ch = '@';
+      else if (v <= 26) ch = String.fromCharCode((lower ? 96 : 64) + v);
+      else if (v < 32) ch = ({ 27: '[', 28: '£', 29: ']', 30: '↑', 31: '←' })[v];
+      else if (v < 64) ch = String.fromCharCode(v);
+      else if (lower && v >= 65 && v <= 90) ch = String.fromCharCode(v);
+      else ch = GRAPHIC[v] || '·';
+      line += ch;
+    }
+    rows.push(line.replace(/\s+$/, ''));
+  }
+  while (rows.length && !rows[rows.length - 1]) rows.pop();
+  return rows.join('\n');
+}
+document.getElementById('copy-screen').onclick = () => {
+  if (!emu || !emu.wasm_peek) return;
+  const text = screenText();
+  const ta = document.getElementById('screen-text'); ta.value = text; ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  setMessage(`Copied the screen as text (${text.split('\n').length} rows).`, 'good');
+};
 
 submitBtn.onclick = submit;
 keyboardBtn.onclick = () => {

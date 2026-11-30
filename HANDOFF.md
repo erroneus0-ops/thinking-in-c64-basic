@@ -621,9 +621,16 @@ lesson) -> build.py write_whats_new() -> site/whats-new.json (committed by the w
 page (newest first; "New" marks entries dated after the last one this person saw, remembered per
 person in the browser) plus "What's new (n)" on the home page and the study view's header. Add an
 entry with every student-visible change.
-Ch 4: his answer on Lesson 4.0's placement came in: "Just put it in Chapter 2, it'll make sense
-quicker." Plan (awaiting the editor's go): commands half in Ch 2, functions half opening Ch 3, Lesson
-4.0 shrinks to a pointer. His clock program used END to keep two jobs apart (editor's coaching):
+Display: the latest THREE ACTIVE DAYS, oldest first (#all shows everything).
+Ch 4: his answer on Lesson 4.0's placement: "Just put it in Chapter 2, it'll make sense quicker."
+DONE (editor: "go ahead"): commands half = Good to know in Lesson 2.1; functions half = new Lesson
+3.0 (INT(7.9) alone is ?SYNTAX ERROR; ? shows, N = keeps; inside-out reading); Lesson 4.0 removed,
+Ch 4 intro points to 3.0; the answered question retired. Also done: 4.3 numbered tiles, 4.5 fusion in
+named steps (H1, H2, F$) before the one-liner, quiz Q4 in bracket form, STOP/CONT in the END note.
+Site: "Copy screen text" under the C64 (screen memory as text; common graphics as Unicode look-alikes;
+either character set) and "Work on this in the C64" on unsaved program exercises (study view: switches
+the C64 pane via window.selectExercise; elsewhere /c64?exercise=ID). Ch 4 stays "testing" until the
+editor declares it final. His clock program used END to keep two jobs apart (editor's coaching):
 now a Good to know before Ch 4's exercises. He saved it under Free practice again (second real
 exercise): the "Work on this in the C64" button is proposed.
 

@@ -4,7 +4,14 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-11-29
 
-- [Chapter 4](/book/#chapter-4-words-as-data): a new **Good to know** just before the exercises: one program with two jobs, kept apart by `END`, like your clock program.
+- [Lesson 3.0](/book/#lesson-3.0-functions-answer-questions): new, at the start of Chapter 3. Functions *answer* questions. This is the second half of the old Lesson 4.0, moved where you suggested.
+- [Lesson 2.1](/book/#lesson-2.1-now-or-later): a new **Good to know** about commands, the words that *do* things. That's the first half of the old Lesson 4.0. Chapter 4 now starts straight with Lesson 4.1.
+- [Lesson 4.3](/book/#lesson-4.3-taking-pieces): numbered tiles show `MID$` from the computer's point of view, as you asked.
+- [Lesson 4.5](/book/#lesson-4.5-fusion-names): the fusion is built one step at a time first, with boxes for each half, then all in one line.
+- **Chapter 4's quiz:** the `STR$` question is clearer now. It asks what the brackets show.
+- **The workbook:** a program exercise that isn't saved yet has a **Work on this in the C64** button that picks the right exercise for you.
+- **The C64 page:** a **Copy screen text** button copies what's on the C64's screen as text you can paste anywhere.
+- [Chapter 4](/book/#chapter-4-words-as-data): a new **Good to know** just before the exercises: one program with two jobs, kept apart by `END`, like your clock program. It also mentions `STOP` and `CONT`, the pause-and-carry-on pair.
 
 ## 2026-11-28
 
@@ -15,7 +22,7 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-11-27
 
-- [Lesson 4.0](/book/#lesson-4.0-commands-and-functions): new. Commands *do* things; functions *answer* things. (Your answer about where it belongs is changing the book.)
+- **Lesson 4.0** was new: commands *do* things, functions *answer* things. (Your answer about where it belongs changed the book: see 29 November.)
 - [Lesson 4.3](/book/#lesson-4.3-taking-pieces): `MID$` can do the jobs of `LEFT$` and `RIGHT$`. Choosing between correct answers is part of programming.
 - **Code lines never wrap any more**, so `?` can't end up alone on a row.
 - **Exercises that ask for a program** now show whether you've saved it to a slot.

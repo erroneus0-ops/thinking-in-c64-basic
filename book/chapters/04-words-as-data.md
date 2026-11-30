@@ -1,41 +1,7 @@
 <!-- status: testing -->
 # Chapter 4: Words as Data
 
-Numbers aren't the only thing a program works with. Names, titles, messages and codes are information too, and the C64 can join them together, measure them and cut them into pieces. In this chapter you'll learn how, and you'll finish by inventing new creature names.
-
-## Lesson 4.0 — Commands and functions
-
-**Goal:** Know the difference between a command and a function, and why a function's answer always needs somewhere to go.
-
-**Picture:** Asking a question versus doing something. A **function** answers a question: `LEN("DRAGON")` asks "how long is DRAGON?" and the answer is 6. A **command** does something: `PRINT` shows things on the screen. An answer on its own doesn't do anything. Someone has to *use* it.
-
-**Predict, then try:**
-
-```
-LEN("DRAGON")
-```
-
-**Why it fails.** The C64 answers `?SYNTAX  ERROR`. It worked out the answer, 6, and then had nothing to do with it. Every line you type has to *start* by telling the C64 what to do. There are two ways to give a function's answer somewhere to go:
-
-```
-? LEN("DRAGON")
-N = LEN("DRAGON")
-? N
-```
-
-The first line **shows** the answer: ` 6`. The second line **keeps** it in a box called N (the C64 prints nothing, it just fills the box), and the third shows what's in the box: ` 6` again.
-
-| Kind | What it does | Examples |
-| --- | --- | --- |
-| **Command** | Does something | `PRINT`, `?`, `LIST`, `RUN`, `NEW` |
-| **Function** | Answers a question with a value | `INT`, `RND`, `LEN`, `LEFT$`, `STR$`, `VAL` |
-| **Operator** | Combines values into a new value | `+`, `-`, `*`, `/`, `↑` |
-
-**How the C64 reads a line.** In `? INT(LEN("DRAGON")/2)`, the C64 works from the inside out: first `LEN("DRAGON")` is 6, then 6/2 is 3, then `INT(3)` is 3. Only when everything after the `?` has become one single value does `?` do its job and show it. The command always goes last, with the finished answer.
-
-::: good-to-know
-Functions that end in `$`, like `STR$` and `LEFT$`, answer with text. The others answer with a number. Either way, the answer needs a command, or a box to go into.
-:::
+Numbers aren't the only thing a program works with. Names, titles, messages and codes are information too, and the C64 can join them together, measure them and cut them into pieces. In this chapter you'll learn how, and you'll finish by inventing new creature names. Almost everything here is a **function**, so if you need a reminder of what that means, look back at Lesson 3.0.
 
 ## Lesson 4.1 — Joining words
 
@@ -114,7 +80,16 @@ The C64 answers `DRAGON` and `FIRE`. `LEFT$(text, n)` takes n characters from th
 ? MID$("DRAGONFIRE",4,3)
 ```
 
-**Why it works.** The answer is `GON`: starting at the 4th letter, the G, it takes 3 letters. Leave the last number out, and `MID$` takes everything to the end: `MID$("DRAGONFIRE",7)` gives `FIRE`.
+**Why it works.** Number the tiles, the way the C64 does, starting from 1:
+
+```{.diagram}
+Tile:    1  2  3  4  5  6  7  8  9 10
+Letter:  D  R  A  G  O  N  F  I  R  E
+                  └──┴──┘
+                  start at tile 4, take 3 tiles
+```
+
+The answer is `GON`: starting at the 4th letter, the G, it takes 3 letters. Leave the last number out, and `MID$` takes everything to the end: `MID$("DRAGONFIRE",7)` gives `FIRE`.
 
 | Function | Takes | Example | Answer |
 | --- | --- | --- | --- |
@@ -170,15 +145,26 @@ The C64 answers ` 124`, ` 42` and ` 0`. `VAL` reads digits from the start of the
 
 **Picture:** Fusing two creatures into one: the front half of one, the back half of the other.
 
-**Try it.** Take the first half of one name and the last half of another:
+**Try it, one step at a time.** Each line does one job, and the boxes keep the in-between answers (open **Show variables** to watch them fill):
+
+```
+A$ = "DRAGON"
+B$ = "KITTEN"
+H1 = INT(LEN(A$)/2)
+H2 = INT(LEN(B$)/2)
+F$ = LEFT$(A$,H1) + RIGHT$(B$,H2)
+PRINT F$
+```
+
+**Predict** the fused name before the last line. DRAGON has 6 letters, so `H1` is 3; KITTEN's half, `H2`, is 3 too.
+
+**Now all at once.** Once each step makes sense, the same thing fits in one line, with the boxes replaced by the calculations that filled them:
 
 ```
 A$ = "DRAGON"
 B$ = "KITTEN"
 ? LEFT$(A$,INT(LEN(A$)/2))+RIGHT$(B$,INT(LEN(B$)/2))
 ```
-
-**Predict** the fused name before you press RETURN. DRAGON has 6 letters, so its first half is 3 letters; KITTEN's last half is 3 letters too.
 
 **Why it works.** The C64 answers `DRATEN`. `LEN` measures each name, dividing by 2 finds the half, `INT` keeps it a whole number, `LEFT$` and `RIGHT$` cut the pieces, and `+` snaps them together. Every tool from this chapter, in one line.
 
@@ -194,6 +180,8 @@ One program can hold two separate jobs, kept apart by `END`:
 ```
 
 `RUN` does the first job (setting the clock) and stops at line 20. `RUN 30` or `GOTO 30` does the second job (showing the time), as often as you like. Here both work: `RUN` empties the program's boxes, but `TI$` isn't one of your boxes. It's the C64's own clock, and it keeps running.
+
+A cousin of `END` is `STOP`: it pauses the program with `BREAK IN 20`, and typing `CONT` carries on from there to line 30. Programmers mostly use `STOP` and `CONT` when hunting for mistakes; you'll meet them properly later.
 :::
 
 ## Exercises
@@ -207,9 +195,5 @@ One program can hold two separate jobs, kept apart by `END`:
 1. What does `? LEN("GAME ON")` show? (a) 6 (b) 7 (c) 2 (d) An error. **Answer: b**
 2. What does `? LEFT$("FIREBALL",4)` show? (a) BALL (b) FIREB (c) FIRE (d) EBAL. **Answer: c**
 3. What happens with `? "HP: "+20`? (a) HP: 20 (b) `?TYPE MISMATCH  ERROR` (c) HP: (d) 20. **Answer: b**
-4. What is inside `STR$(5)`? (a) A space, then 5 (b) Just 5 (c) 05 (d) Nothing. **Answer: a**
+4. What does `PRINT "[";STR$(5);"]"` show? (a) `[ 5]` (b) `[5]` (c) `[05]` (d) An error. **Answer: a**
 5. What does `? VAL("42 GEMS")` show? (a) 0 (b) 42 GEMS (c) An error (d) 42. **Answer: d**
-
-## Beta tester questions
-
-1. We made a mistake: the book never explained the difference between commands and functions, so we added Lesson 4.0 to this chapter. You've already met everything in it, which makes you the best judge. Here's a clue: commands like `PRINT` and `?` show up from Chapter 1 onward, but the first functions, `INT` and `RND`, don't appear until Chapter 3. If you were placing Lesson 4.0 for a brand-new reader, where would you put it: Chapter 1, 2, 3 or 4? Tell us why you'd put it there.

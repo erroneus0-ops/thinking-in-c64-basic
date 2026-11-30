@@ -510,6 +510,10 @@
   "status": "final",
   "lessons": [
    {
+    "id": "3.0",
+    "title": "Functions answer questions"
+   },
+   {
     "id": "3.1",
     "title": "The C64 as a calculator"
    },
@@ -681,10 +685,6 @@
   "status": "testing",
   "lessons": [
    {
-    "id": "4.0",
-    "title": "Commands and functions"
-   },
-   {
     "id": "4.1",
     "title": "Joining words"
    },
@@ -803,23 +803,23 @@
    },
    {
     "n": 4,
-    "question": "What is inside STR$(5)?",
+    "question": "What does PRINT \"[\";STR$(5);\"]\" show?",
     "options": [
      {
       "letter": "a",
-      "text": "A space, then 5"
+      "text": "[ 5]"
      },
      {
       "letter": "b",
-      "text": "Just 5"
+      "text": "[5]"
      },
      {
       "letter": "c",
-      "text": "05"
+      "text": "[05]"
      },
      {
       "letter": "d",
-      "text": "Nothing"
+      "text": "An error"
      }
     ],
     "answer": "a"
@@ -848,12 +848,6 @@
     "answer": "d"
    }
   ],
-  "questions": [
-   {
-    "n": 1,
-    "id": "ask:1-055999",
-    "text": "We made a mistake: the book never explained the difference between commands and functions, so we added Lesson 4.0 to this chapter. You've already met everything in it, which makes you the best judge. Here's a clue: commands like PRINT and ? show up from Chapter 1 onward, but the first functions, INT and RND, don't appear until Chapter 3. If you were placing Lesson 4.0 for a brand-new reader, where would you put it: Chapter 1, 2, 3 or 4? Tell us why you'd put it there."
-   }
-  ]
+  "questions": []
  }
 ]

@@ -21,7 +21,7 @@
 <header class="bar"><a class="home" href="/">Thinking in C64 BASIC</a><a href="/study">Study view</a><span class="who"></span></header>
 <main>
   <h1>What’s new</h1>
-  <p class="quiet">What changed in the book and the site, and where to look. Items marked <span class="new">New</span> arrived since you last opened this page.</p>
+  <p class="quiet">What changed in the book and the site over the last three active days, oldest first, and where to look. Items marked <span class="new">New</span> arrived since you last opened this page.</p>
   <div id="list"></div>
 </main>
 <script src="/assets/whatsnew.js"></script>
@@ -31,7 +31,13 @@
   const seen = await whatsNewSeen();
   const box = document.getElementById('list'); let day = '';
   let ul;
-  for (const it of items) {
+  // The latest three days that had changes, shown oldest first; everything on request.
+  const days = [...new Set(items.map(i => i.date))];
+  const all = location.hash === '#all';
+  const shown = (all ? items : items.filter(i => days.slice(0, 3).includes(i.date)))
+    .map((it, k) => ({ it, k })).sort((a, b) => a.it.date < b.it.date ? -1 : a.it.date > b.it.date ? 1 : a.k - b.k).map(x => x.it);
+  if (!all && days.length > 3) box.insertAdjacentHTML('afterend', '<p class="quiet"><a href="#all" onclick="setTimeout(() => location.reload())">Show everything</a></p>');
+  for (const it of shown) {
     if (it.date !== day) { day = it.date; box.insertAdjacentHTML('beforeend', `<h2>${day}</h2>`); ul = document.createElement('ul'); box.append(ul); }
     const li = document.createElement('li');
     li.innerHTML = (it.date > seen ? '<span class="new">New</span>' : '') + it.html;   // entries are written by the book's authors

@@ -1,7 +1,35 @@
 [
  {
   "date": "2026-11-29",
-  "html": "<a href=\"/book/#chapter-4-words-as-data\">Chapter 4</a>: a new\n<strong>Good to know</strong> just before the exercises: one program\nwith two jobs, kept apart by <code>END</code>, like your clock\nprogram."
+  "html": "<a href=\"/book/#lesson-3.0-functions-answer-questions\">Lesson\n3.0</a>: new, at the start of Chapter 3. Functions <em>answer</em>\nquestions. This is the second half of the old Lesson 4.0, moved where\nyou suggested."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<a href=\"/book/#lesson-2.1-now-or-later\">Lesson 2.1</a>: a new\n<strong>Good to know</strong> about commands, the words that <em>do</em>\nthings. That’s the first half of the old Lesson 4.0. Chapter 4 now\nstarts straight with Lesson 4.1."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<a href=\"/book/#lesson-4.3-taking-pieces\">Lesson 4.3</a>: numbered\ntiles show <code>MID$</code> from the computer’s point of view, as you\nasked."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<a href=\"/book/#lesson-4.5-fusion-names\">Lesson 4.5</a>: the fusion\nis built one step at a time first, with boxes for each half, then all in\none line."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<strong>Chapter 4’s quiz:</strong> the <code>STR$</code> question is\nclearer now. It asks what the brackets show."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<strong>The workbook:</strong> a program exercise that isn’t saved\nyet has a <strong>Work on this in the C64</strong> button that picks the\nright exercise for you."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<strong>The C64 page:</strong> a <strong>Copy screen text</strong>\nbutton copies what’s on the C64’s screen as text you can paste\nanywhere."
+ },
+ {
+  "date": "2026-11-29",
+  "html": "<a href=\"/book/#chapter-4-words-as-data\">Chapter 4</a>: a new\n<strong>Good to know</strong> just before the exercises: one program\nwith two jobs, kept apart by <code>END</code>, like your clock program.\nIt also mentions <code>STOP</code> and <code>CONT</code>, the\npause-and-carry-on pair."
  },
  {
   "date": "2026-11-28",
@@ -21,7 +49,7 @@
  },
  {
   "date": "2026-11-27",
-  "html": "<a href=\"/book/#lesson-4.0-commands-and-functions\">Lesson 4.0</a>:\nnew. Commands <em>do</em> things; functions <em>answer</em> things.\n(Your answer about where it belongs is changing the book.)"
+  "html": "<strong>Lesson 4.0</strong> was new: commands <em>do</em> things,\nfunctions <em>answer</em> things. (Your answer about where it belongs\nchanged the book: see 29 November.)"
  },
  {
   "date": "2026-11-27",

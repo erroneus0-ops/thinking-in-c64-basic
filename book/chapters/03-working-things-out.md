@@ -3,6 +3,36 @@
 
 In this chapter the C64 becomes a calculator, then a dice roller. You'll learn how it does arithmetic, which part of a calculation it works out first, how to keep only the whole part of a number, and how to make it pick numbers at random. The chapter ends with a surprise about "random" that most people never notice.
 
+## Lesson 3.0 — Functions answer questions
+
+**Goal:** Know what a function is, and why its answer always needs somewhere to go.
+
+**Picture:** Asking a question versus doing something. In Chapter 2 you met **commands**, which *do* something: `PRINT` shows things, `RUN` starts a program. This chapter brings **functions**, which *answer* a question. `INT(7.9)` asks "what's the whole part of 7.9?", and the answer is 7. An answer on its own doesn't do anything. Someone has to *use* it.
+
+**Predict, then try:**
+
+```
+INT(7.9)
+```
+
+**Why it fails.** The C64 answers `?SYNTAX  ERROR`. It can work out the answer, 7, but then has nothing to do with it. Every line has to *start* by telling the C64 what to do. There are two ways to give a function's answer somewhere to go:
+
+```
+? INT(7.9)
+N = INT(7.9)
+? N
+```
+
+The first line **shows** the answer: ` 7`. The second line **keeps** it in a box called N (the C64 prints nothing, it just fills the box), and the third shows what's in the box.
+
+| Kind | What it does | Examples |
+| --- | --- | --- |
+| **Command** | Does something | `PRINT`, `?`, `LIST`, `RUN`, `NEW` |
+| **Function** | Answers a question with a value | `INT` and `RND` in this chapter; many more later |
+| **Operator** | Combines values into a new value | `+`, `-`, `*`, `/`, `↑` |
+
+**How the C64 reads a line.** In `? INT(7.9)+1`, the C64 works from the inside out: first `INT(7.9)` is 7, then 7 + 1 is 8. Only when everything after the `?` has become one single value does `?` do its job and show it. The command always acts last, on the finished answer.
+
 ## Lesson 3.1 — The C64 as a calculator
 
 **Goal:** Do arithmetic with the C64, and meet its five arithmetic signs.
