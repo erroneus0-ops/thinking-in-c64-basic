@@ -241,6 +241,28 @@ id="toc-lesson-4.5-fusion-names">Lesson 4.5 — Fusion names</a></li>
 <li><a href="#exercises-4" id="toc-exercises-4">Exercises</a></li>
 <li><a href="#quiz-4" id="toc-quiz-4">Quiz</a></li>
 </ul></li>
+<li><a href="#chapter-5-asking-questions"
+id="toc-chapter-5-asking-questions">Chapter 5: Asking Questions <span
+class="badge">In testing</span></a>
+<ul>
+<li><a href="#lesson-5.1-asking-with-input"
+id="toc-lesson-5.1-asking-with-input">Lesson 5.1 — Asking with
+INPUT</a></li>
+<li><a href="#lesson-5.2-words-or-numbers"
+id="toc-lesson-5.2-words-or-numbers">Lesson 5.2 — Words or
+numbers</a></li>
+<li><a href="#lesson-5.3-more-than-one-answer"
+id="toc-lesson-5.3-more-than-one-answer">Lesson 5.3 — More than one
+answer</a></li>
+<li><a href="#lesson-5.4-one-key-at-a-time"
+id="toc-lesson-5.4-one-key-at-a-time">Lesson 5.4 — One key at a
+time</a></li>
+<li><a href="#lesson-5.5-organize-it-break-it"
+id="toc-lesson-5.5-organize-it-break-it">Lesson 5.5 — Organize it: break
+it!</a></li>
+<li><a href="#exercises-5" id="toc-exercises-5">Exercises</a></li>
+<li><a href="#quiz-5" id="toc-quiz-5">Quiz</a></li>
+</ul></li>
 <li><a href="#appendices-in-progress"
 id="toc-appendices-in-progress">Appendices (in progress)</a></li>
 </ul>
@@ -1813,6 +1835,182 @@ FIREB (c) FIRE (d) EBAL.</li>
 error.</li>
 <li>What does <code>? VAL("42 GEMS")</code> show? (a) 0 (b) 42 GEMS (c)
 An error (d) 42.</li>
+</ol>
+<!-- status: testing -->
+</div>
+<div class="testing"><h1 class="testing-chapter" id="chapter-5-asking-questions">Chapter 5:
+Asking Questions <span class="badge">In testing</span></h1>
+<div class="testing-banner">
+<p>It’s still being tried out, and it may change based on your feedback.
+Tell us what works and what doesn’t in your notes.</p>
+</div>
+<p>So far, your programs have done all the talking. In this chapter they
+start asking: for a name, a number, a choice, a single keypress. A
+program that asks questions can be different every time it runs. It can
+also be given answers it doesn’t expect, so the chapter ends with you
+trying to break one on purpose.</p>
+<h2 id="lesson-5.1-asking-with-input">Lesson 5.1 — Asking with
+INPUT</h2>
+<p><strong>Goal:</strong> Make a program ask a question and keep the
+answer in a box.</p>
+<p><strong>Picture:</strong> A form with one blank to fill in. The
+program shows the question, waits while you type, and puts your answer
+in a box when you press RETURN.</p>
+<p><strong>Try it:</strong></p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;HOW MANY GEMS&quot;;G</span>
+<span class="ln">20 PRINT &quot;YOU HAVE&quot;;G;&quot;GEMS&quot;</span>
+<span class="ln">RUN</span></code></pre>
+<p>The program shows <code>HOW MANY GEMS?</code> and waits, with the
+cursor blinking. Type <code>12</code> and press RETURN:
+<code>YOU HAVE 12 GEMS</code>.</p>
+<p>Three rules make <code>INPUT</code> work:</p>
+<ul>
+<li><strong>A semicolon goes between the question and the box.</strong>
+<code>INPUT "HOW MANY GEMS",G</code>, with a comma, is a
+<code>?SYNTAX  ERROR</code>.</li>
+<li><strong><code>INPUT</code> adds its own question mark and
+space.</strong> So leave the question mark out of your prompt. Try
+<code>10 INPUT "NAME?";N$</code> and you’ll see
+<code>NAME??</code>.</li>
+<li><strong><code>INPUT</code> only works inside a program.</strong>
+Typed by itself, without a line number, it gives
+<code>?ILLEGAL DIRECT  ERROR</code>. (<em>Direct</em> means “right now,”
+the first kind of instruction from Chapter 2.)</li>
+</ul>
+<h2 id="lesson-5.2-words-or-numbers">Lesson 5.2 — Words or numbers</h2>
+<p><strong>Goal:</strong> Choose the right kind of box for the answer,
+and see what happens when someone types the wrong kind.</p>
+<p><strong>Picture:</strong> A slot that only fits one shape. A number
+box only takes numbers; a <code>$</code> box takes anything.</p>
+<p><strong>Predict, then try.</strong> Run the gems program again, and
+this time type <code>LOTS</code> instead of a number.</p>
+<p><strong>Why it happens.</strong> The C64 answers
+<code>?REDO FROM START</code> and asks the same question again. Letters
+can’t go into a number box, so it refuses them politely and gives you
+another chance. Type <code>12</code> this time, and the program carries
+on as if nothing happened.</p>
+<p>A <code>$</code> box accepts anything, digits included:</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;YOUR HERO&#39;S NAME&quot;;N$</span>
+<span class="ln">20 PRINT &quot;WELCOME, &quot;;N$;&quot;!&quot;</span>
+<span class="ln">RUN</span></code></pre>
+<p><strong>Organize it.</strong> Pick the box by what you’ll <em>do</em>
+with the answer. If you’ll do arithmetic with it, use a number box. If
+you’ll only show it or join it to other text, use a <code>$</code>
+box.</p>
+<h2 id="lesson-5.3-more-than-one-answer">Lesson 5.3 — More than one
+answer</h2>
+<p><strong>Goal:</strong> Ask for two answers at once, and know the
+comma trap.</p>
+<p><strong>Try it:</strong></p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;TWO SCORES&quot;;A,B</span>
+<span class="ln">20 PRINT &quot;TOTAL:&quot;;A+B</span>
+<span class="ln">RUN</span></code></pre>
+<p>Type <code>3,4</code> and press RETURN: <code>7</code>. One
+<code>INPUT</code> can fill several boxes, with commas between them,
+both in the program and in your answer.</p>
+<p><strong>Predict:</strong> what happens if you type only
+<code>3</code> and press RETURN?</p>
+<p><strong>Why it happens.</strong> The C64 shows <code>??</code> and
+waits: it still needs the second answer. Type <code>4</code>, and it
+carries on. And if you type too many, like <code>3,4,5</code>, it uses
+the first two and says <code>?EXTRA IGNORED</code>.</p>
+<p><strong>The comma trap.</strong> Because commas separate answers, a
+comma <em>inside</em> an answer cuts it short. Ask for a name, type
+<code>SMITH, JO</code>, and the box gets just <code>SMITH</code>, with
+<code>?EXTRA IGNORED</code>. When you write a question, think about
+whether someone might type a comma in their answer.</p>
+<h2 id="lesson-5.4-one-key-at-a-time">Lesson 5.4 — One key at a
+time</h2>
+<p><strong>Goal:</strong> Read a single key the moment it’s pressed,
+without waiting for RETURN.</p>
+<p><strong>Picture:</strong> A game controller. A game doesn’t ask you
+to type a word and press RETURN; it notices the key you press, right
+away.</p>
+<p><code>GET</code> reads one key into a <code>$</code> box, if one has
+been pressed. If no key has been pressed, the box gets an <strong>empty
+string</strong>: no characters at all. Like <code>INPUT</code>,
+<code>GET</code> only works inside a program.</p>
+<p><code>GET</code> doesn’t wait, so to wait for a key, programs use
+this standard line:</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 PRINT &quot;PRESS ANY KEY&quot;</span>
+<span class="ln">20 GET K$:IF K$=&quot;&quot; THEN 20</span>
+<span class="ln">30 PRINT &quot;GAME ON! YOU PRESSED &quot;;K$</span>
+<span class="ln">RUN</span></code></pre>
+<p><strong>How line 20 works:</strong> <code>GET K$</code> looks for a
+key. Then <code>IF K$="" THEN 20</code> means: <em>if the box is still
+empty, go back to line 20 and look again.</em> The program circles on
+line 20 until a key arrives, then carries on to line 30. You’ll learn
+<code>IF</code> properly in Chapter 7; for now, line 20 is a ready-made
+pattern you can copy into any program that needs to wait.</p>
+<h2 id="lesson-5.5-organize-it-break-it">Lesson 5.5 — Organize it: break
+it!</h2>
+<p><strong>Goal:</strong> Test a program the way a real user would, by
+trying to break it.</p>
+<p>Here’s a program that shares coins fairly among friends:</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;COINS&quot;;C</span>
+<span class="ln">20 INPUT &quot;FRIENDS&quot;;F</span>
+<span class="ln">30 PRINT &quot;EACH GETS&quot;;INT(C/F)</span>
+<span class="ln">RUN</span></code></pre>
+<p>With <code>100</code> coins and <code>3</code> friends, it says
+<code>EACH GETS 33</code>. It works, but only if people answer the way
+you expect.</p>
+<p><strong>Your challenge:</strong> break it. Run it again and again,
+and try every kind of answer you can think of. Some answers make the C64
+stop with an error. Others are worse: the program carries on happily and
+gives an answer that makes no sense. Here’s one to start you off: try
+<code>0</code> friends. You’ll see <code>EACH GETS</code>, then
+<code>?DIVISION BY ZERO  ERROR IN 30</code>.</p>
+<p><strong>Organize it.</strong> Keep a <strong>bug list</strong> in
+your notebook: for each break, write what you typed, what happened, and
+what <em>should</em> have happened. Programmers call this
+<strong>testing</strong>, and the best testers are the ones who try to
+break things on purpose. In Chapter 7 you’ll learn how a program can
+check its answers before using them, and your bug list becomes a to-do
+list.</p>
+<p><strong>Notebook rule 5:</strong> Before you call a program finished,
+try to break it. Write down every break you find.</p>
+<h2 id="exercises-5">Exercises</h2>
+<ol type="1">
+<li><p><strong>Predict, then run.</strong> Without running it, predict
+exactly what the screen shows for <code>10 INPUT "LEVEL?";L</code>. Run
+it to check, then fix the program so the question looks right.</p></li>
+<li><p><strong>Replicate the run.</strong> Here’s a screen from a
+program, with the user’s answers typed after the question marks:</p>
+<pre class="output"><code>WHAT&#39;S YOUR NAME? NOVA
+HOW OLD ARE YOU? 20
+HELLO NOVA! IN 10 YEARS YOU&#39;LL BE 30.</code></pre>
+<p>Write a program that produces exactly this, for any name and age.
+Check the spacing in the last line carefully. Save your program to a
+slot.</p></li>
+<li><p><strong>Press any key.</strong> Write a title-screen program: it
+clears the screen, shows your game’s name and
+<code>PRESS ANY KEY</code>, waits for a key, then shows
+<code>GAME ON!</code>. Save it to a slot.</p></li>
+</ol>
+<h2 id="quiz-5">Quiz</h2>
+<ol type="1">
+<li>Which line asks for a name correctly? (a)
+<code>INPUT "NAME",N$</code> (b) <code>INPUT N$;"NAME"</code> (c)
+<code>INPUT "NAME";N$</code> (d) <code>INPUT "NAME"+N$</code>.</li>
+<li>A program runs <code>INPUT "LEVEL";L</code> and you type
+<code>BLUE</code>. What happens? (a) <code>?REDO FROM START</code>, and
+the question is asked again (b) L becomes 0 (c) The program stops (d) L
+becomes BLUE.</li>
+<li>What does <code>INPUT "READY?";A$</code> show on the screen? (a)
+<code>READY?</code> (b) <code>?READY</code> (c) <code>READY</code> (d)
+<code>READY??</code>.</li>
+<li><code>GET K$</code> runs when no key has been pressed. What is in
+K$? (a) A space (b) An empty string (c) <code>0</code> (d) An error
+happens.</li>
+<li>A program asks <code>INPUT "TWO SCORES";A,B</code> and you type
+<code>3,4,5</code>. What happens? (a) The program stops with an error
+(b) The question is asked again (c) A is 345 (d)
+<code>?EXTRA IGNORED</code>, and A is 3 and B is 4.</li>
 </ol>
 </div>
 <h1 id="appendices-in-progress">Appendices (in progress)</h1>
