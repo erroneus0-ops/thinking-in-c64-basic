@@ -1,0 +1,133 @@
+<!-- status: testing -->
+# Chapter 5: Asking Questions
+
+So far, your programs have done all the talking. In this chapter they start asking: for a name, a number, a choice, a single keypress. A program that asks questions can be different every time it runs. It can also be given answers it doesn't expect, so the chapter ends with you trying to break one on purpose.
+
+## Lesson 5.1 — Asking with INPUT
+
+**Goal:** Make a program ask a question and keep the answer in a box.
+
+**Picture:** A form with one blank to fill in. The program shows the question, waits while you type, and puts your answer in a box when you press RETURN.
+
+**Try it:**
+
+```
+NEW
+10 INPUT "HOW MANY GEMS";G
+20 PRINT "YOU HAVE";G;"GEMS"
+RUN
+```
+
+The program shows `HOW MANY GEMS?` and waits, with the cursor blinking. Type `12` and press RETURN: `YOU HAVE 12 GEMS`.
+
+Three rules make `INPUT` work:
+
+- **A semicolon goes between the question and the box.** `INPUT "HOW MANY GEMS",G`, with a comma, is a `?SYNTAX  ERROR`.
+- **`INPUT` adds its own question mark and space.** So leave the question mark out of your prompt. Try `10 INPUT "NAME?";N$` and you'll see `NAME??`.
+- **`INPUT` only works inside a program.** Typed by itself, without a line number, it gives `?ILLEGAL DIRECT  ERROR`. (*Direct* means "right now," the first kind of instruction from Chapter 2.)
+
+## Lesson 5.2 — Words or numbers
+
+**Goal:** Choose the right kind of box for the answer, and see what happens when someone types the wrong kind.
+
+**Picture:** A slot that only fits one shape. A number box only takes numbers; a `$` box takes anything.
+
+**Predict, then try.** Run the gems program again, and this time type `LOTS` instead of a number.
+
+**Why it happens.** The C64 answers `?REDO FROM START` and asks the same question again. Letters can't go into a number box, so it refuses them politely and gives you another chance. Type `12` this time, and the program carries on as if nothing happened.
+
+A `$` box accepts anything, digits included:
+
+```
+NEW
+10 INPUT "YOUR HERO'S NAME";N$
+20 PRINT "WELCOME, ";N$;"!"
+RUN
+```
+
+**Organize it.** Pick the box by what you'll *do* with the answer. If you'll do arithmetic with it, use a number box. If you'll only show it or join it to other text, use a `$` box.
+
+## Lesson 5.3 — More than one answer
+
+**Goal:** Ask for two answers at once, and know the comma trap.
+
+**Try it:**
+
+```
+NEW
+10 INPUT "TWO SCORES";A,B
+20 PRINT "TOTAL:";A+B
+RUN
+```
+
+Type `3,4` and press RETURN: ` 7`. One `INPUT` can fill several boxes, with commas between them, both in the program and in your answer.
+
+**Predict:** what happens if you type only `3` and press RETURN?
+
+**Why it happens.** The C64 shows `??` and waits: it still needs the second answer. Type `4`, and it carries on. And if you type too many, like `3,4,5`, it uses the first two and says `?EXTRA IGNORED`.
+
+**The comma trap.** Because commas separate answers, a comma *inside* an answer cuts it short. Ask for a name, type `SMITH, JO`, and the box gets just `SMITH`, with `?EXTRA IGNORED`. When you write a question, think about whether someone might type a comma in their answer.
+
+## Lesson 5.4 — One key at a time
+
+**Goal:** Read a single key the moment it's pressed, without waiting for RETURN.
+
+**Picture:** A game controller. A game doesn't ask you to type a word and press RETURN; it notices the key you press, right away.
+
+`GET` reads one key into a `$` box, if one has been pressed. If no key has been pressed, the box gets an **empty string**: no characters at all. Like `INPUT`, `GET` only works inside a program.
+
+`GET` doesn't wait, so to wait for a key, programs use this standard line:
+
+```
+NEW
+10 PRINT "PRESS ANY KEY"
+20 GET K$:IF K$="" THEN 20
+30 PRINT "GAME ON! YOU PRESSED ";K$
+RUN
+```
+
+**How line 20 works:** `GET K$` looks for a key. Then `IF K$="" THEN 20` means: *if the box is still empty, go back to line 20 and look again.* The program circles on line 20 until a key arrives, then carries on to line 30. You'll learn `IF` properly in Chapter 7; for now, line 20 is a ready-made pattern you can copy into any program that needs to wait.
+
+## Lesson 5.5 — Organize it: break it!
+
+**Goal:** Test a program the way a real user would, by trying to break it.
+
+Here's a program that shares coins fairly among friends:
+
+```
+NEW
+10 INPUT "COINS";C
+20 INPUT "FRIENDS";F
+30 PRINT "EACH GETS";INT(C/F)
+RUN
+```
+
+With `100` coins and `3` friends, it says `EACH GETS 33`. It works, but only if people answer the way you expect.
+
+**Your challenge:** break it. Run it again and again, and try every kind of answer you can think of. Some answers make the C64 stop with an error. Others are worse: the program carries on happily and gives an answer that makes no sense. Here's one to start you off: try `0` friends. You'll see `EACH GETS`, then `?DIVISION BY ZERO  ERROR IN 30`.
+
+**Organize it.** Keep a **bug list** in your notebook: for each break, write what you typed, what happened, and what *should* have happened. Programmers call this **testing**, and the best testers are the ones who try to break things on purpose. In Chapter 7 you'll learn how a program can check its answers before using them, and your bug list becomes a to-do list.
+
+**Notebook rule 5:** Before you call a program finished, try to break it. Write down every break you find.
+
+## Exercises
+
+1. **Predict, then run.** Without running it, predict exactly what the screen shows for `10 INPUT "LEVEL?";L`. Run it to check, then fix the program so the question looks right.
+2. **Replicate the run.** Here's a screen from a program, with the user's answers typed after the question marks:
+
+    ```{.output}
+    WHAT'S YOUR NAME? NOVA
+    HOW OLD ARE YOU? 20
+    HELLO NOVA! IN 10 YEARS YOU'LL BE 30.
+    ```
+
+    Write a program that produces exactly this, for any name and age. Check the spacing in the last line carefully. Save your program to a slot.
+3. **Press any key.** Write a title-screen program: it clears the screen, shows your game's name and `PRESS ANY KEY`, waits for a key, then shows `GAME ON!`. Save it to a slot.
+
+## Quiz
+
+1. Which line asks for a name correctly? (a) `INPUT "NAME",N$` (b) `INPUT N$;"NAME"` (c) `INPUT "NAME";N$` (d) `INPUT "NAME"+N$`. **Answer: c**
+2. A program runs `INPUT "LEVEL";L` and you type `BLUE`. What happens? (a) `?REDO FROM START`, and the question is asked again (b) L becomes 0 (c) The program stops (d) L becomes BLUE. **Answer: a**
+3. What does `INPUT "READY?";A$` show on the screen? (a) `READY?` (b) `?READY` (c) `READY` (d) `READY??`. **Answer: d**
+4. `GET K$` runs when no key has been pressed. What is in K$? (a) A space (b) An empty string (c) `0` (d) An error happens. **Answer: b**
+5. A program asks `INPUT "TWO SCORES";A,B` and you type `3,4,5`. What happens? (a) The program stops with an error (b) The question is asked again (c) A is 345 (d) `?EXTRA IGNORED`, and A is 3 and B is 4. **Answer: d**

@@ -4,6 +4,7 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-11-29
 
+- [Chapter 5](/book/#chapter-5-asking-questions): new, in testing. Programs that ask questions with `INPUT` and `GET`, and a challenge to break a program on purpose.
 - [Lesson 3.0](/book/#lesson-3.0-functions-answer-questions): new, at the start of Chapter 3. Functions *answer* questions. This is the second half of the old Lesson 4.0, moved where you suggested.
 - [Lesson 2.1](/book/#lesson-2.1-now-or-later): a new **Good to know** about commands, the words that *do* things. That's the first half of the old Lesson 4.0. Chapter 4 now starts straight with Lesson 4.1.
 - [Lesson 4.3](/book/#lesson-4.3-taking-pieces): numbered tiles show `MID$` from the computer's point of view, as you asked.

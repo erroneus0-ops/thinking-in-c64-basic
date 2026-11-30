@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-11-29",
+  "html": "<a href=\"/book/#chapter-5-asking-questions\">Chapter 5</a>: new, in\ntesting. Programs that ask questions with <code>INPUT</code> and\n<code>GET</code>, and a challenge to break a program on purpose."
+ },
+ {
+  "date": "2026-11-29",
   "html": "<a href=\"/book/#lesson-3.0-functions-answer-questions\">Lesson\n3.0</a>: new, at the start of Chapter 3. Functions <em>answer</em>\nquestions. This is the second half of the old Lesson 4.0, moved where\nyou suggested."
  },
  {

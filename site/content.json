@@ -849,5 +849,176 @@
    }
   ],
   "questions": []
+ },
+ {
+  "n": 5,
+  "title": "Asking Questions",
+  "status": "testing",
+  "lessons": [
+   {
+    "id": "5.1",
+    "title": "Asking with INPUT"
+   },
+   {
+    "id": "5.2",
+    "title": "Words or numbers"
+   },
+   {
+    "id": "5.3",
+    "title": "More than one answer"
+   },
+   {
+    "id": "5.4",
+    "title": "One key at a time"
+   },
+   {
+    "id": "5.5",
+    "title": "Organize it: break it!"
+   }
+  ],
+  "exercises": [
+   {
+    "n": 1,
+    "id": "ex1-f712e8",
+    "title": "Predict, then run",
+    "text": "Without running it, predict exactly what the screen shows for 10 INPUT \"LEVEL?\";L. Run it to check, then fix the program so the question looks right.",
+    "program": false,
+    "slot_id": "ch05-ex1"
+   },
+   {
+    "n": 2,
+    "id": "ex2-096b60",
+    "title": "Replicate the run",
+    "text": "Here's a screen from a program, with the user's answers typed after the question marks:\n\n    {.output}\n    WHAT'S YOUR NAME? NOVA\n    HOW OLD ARE YOU? 20\n    HELLO NOVA! IN 10 YEARS YOU'LL BE 30.\n    \n\n    Write a program that produces exactly this, for any name and age. Check the spacing in the last line carefully. Save your program to a slot.",
+    "program": true,
+    "slot_id": "ch05-ex2"
+   },
+   {
+    "n": 3,
+    "id": "ex3-b3895a",
+    "title": "Press any key",
+    "text": "Write a title-screen program: it clears the screen, shows your game's name and PRESS ANY KEY, waits for a key, then shows GAME ON!. Save it to a slot.",
+    "program": true,
+    "slot_id": "ch05-ex3"
+   }
+  ],
+  "quiz": [
+   {
+    "n": 1,
+    "question": "Which line asks for a name correctly?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "INPUT \"NAME\",N$"
+     },
+     {
+      "letter": "b",
+      "text": "INPUT N$;\"NAME\""
+     },
+     {
+      "letter": "c",
+      "text": "INPUT \"NAME\";N$"
+     },
+     {
+      "letter": "d",
+      "text": "INPUT \"NAME\"+N$"
+     }
+    ],
+    "answer": "c"
+   },
+   {
+    "n": 2,
+    "question": "A program runs INPUT \"LEVEL\";L and you type BLUE. What happens?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "?REDO FROM START, and the question is asked again"
+     },
+     {
+      "letter": "b",
+      "text": "L becomes 0"
+     },
+     {
+      "letter": "c",
+      "text": "The program stops"
+     },
+     {
+      "letter": "d",
+      "text": "L becomes BLUE"
+     }
+    ],
+    "answer": "a"
+   },
+   {
+    "n": 3,
+    "question": "What does INPUT \"READY?\";A$ show on the screen?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "READY?"
+     },
+     {
+      "letter": "b",
+      "text": "?READY"
+     },
+     {
+      "letter": "c",
+      "text": "READY"
+     },
+     {
+      "letter": "d",
+      "text": "READY??"
+     }
+    ],
+    "answer": "d"
+   },
+   {
+    "n": 4,
+    "question": "GET K$ runs when no key has been pressed. What is in K$?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "A space"
+     },
+     {
+      "letter": "b",
+      "text": "An empty string"
+     },
+     {
+      "letter": "c",
+      "text": "0"
+     },
+     {
+      "letter": "d",
+      "text": "An error happens"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 5,
+    "question": "A program asks INPUT \"TWO SCORES\";A,B and you type 3,4,5. What happens?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "The program stops with an error"
+     },
+     {
+      "letter": "b",
+      "text": "The question is asked again"
+     },
+     {
+      "letter": "c",
+      "text": "A is 345"
+     },
+     {
+      "letter": "d",
+      "text": "?EXTRA IGNORED, and A is 3 and B is 4"
+     }
+    ],
+    "answer": "d"
+   }
+  ],
+  "questions": []
  }
 ]

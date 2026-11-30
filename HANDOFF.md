@@ -634,6 +634,17 @@ editor declares it final. His clock program used END to keep two jobs apart (edi
 now a Good to know before Ch 4's exercises. He saved it under Free practice again (second real
 exercise): the "Work on this in the C64" button is proposed.
 
+## Chapter 5, Asking Questions (draft 1, in testing, 29 Nov)
+
+5.1 INPUT (; rule, its own "? ", program only: ?ILLEGAL DIRECT  ERROR), 5.2 words or numbers
+(?REDO FROM START asks again), 5.3 more than one answer (?? for missing, ?EXTRA IGNORED, comma trap:
+"SMITH, JO" -> SMITH), 5.4 GET (empty string if no key; the wait line 20 GET K$:IF K$="" THEN 20 as a
+ready-made pattern, IF taught in Ch 7), 5.5 Break it! (coins/friends program; 0 friends prints EACH
+GETS then ?DIVISION BY ZERO  ERROR IN 30; bug list; Notebook rule 5). Exercises: predict LEVEL??;
+REPLICATE THE RUN (NOVA, 20 -> HELLO NOVA! IN 10 YEARS YOU'LL BE 30., uses STR$ for the spacing);
+press any key title screen. All behaviors verified 29 Nov in one batch.
+Reference output/input family (PRINT, INPUT, GET, TAB(, SPC(, POS) still to write alongside.
+
 ## Editor's view access (editor's design)
 
 The host computer (REMOTE_ADDR 127.0.0.1 or ::1) is always the editor. Other devices need the
