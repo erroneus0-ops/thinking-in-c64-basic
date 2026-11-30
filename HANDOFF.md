@@ -487,7 +487,15 @@ and precedence, ST/TI/TI$, every error message.
   printable table (code, character or *graphic*, how to type it, screen code, "same as" duplicate).
   Typing combos from the KERNAL decode tables; screen codes and effects verified on the C64.
   Regenerate: python tools/make_petscii.py runtime/roms/kernal.rom reference/data/petscii_probe.json.
-  OPEN DECISION (editor): glyph images for graphics characters (from the character ROM: publish,
+  REORGANIZE (editor, later): CATEGORY FIRST, then code order within each group. Control codes:
+  colors | cursor and screen (home, clear, cursor moves) | editing (delete, insert, return, shift-
+  return) | text style (reverse on/off) | character set and function keys (case, lock, F1-F8).
+  Characters: letters | digits | symbols | graphics (graphics by shape family: lines and corners,
+  blocks and shades, suits and symbols). The character grouping waits for the Unicode glyphs.
+  GLYPHS DECIDED (editor, 29 Nov): Unicode is complete for PETSCII (Unicode 13 Symbols for Legacy
+  Computing + existing blocks; mapping tables attached to the Terminals proposal L2/19-025); use that
+  mapping plus an open-licensed font that covers the legacy block; mark approximate matches.
+  OLD NOTE: glyph images for graphics characters (from the character ROM: publish,
   course-site only, or Unicode legacy symbols). Until then graphics show as *graphic* + key combo.
 - CH 10 EXAMPLE (editor's idea, verified): a "print at" subroutine. Ready-made strings at the top,
   SS$ = 40 spaces and DN$ = 24 cursor-down codes; then
