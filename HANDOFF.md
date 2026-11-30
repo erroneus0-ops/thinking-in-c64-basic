@@ -495,6 +495,12 @@ and precedence, ST/TI/TI$, every error message.
   GLYPHS DECIDED (editor, 29 Nov): Unicode is complete for PETSCII (Unicode 13 Symbols for Legacy
   Computing + existing blocks; mapping tables attached to the Terminals proposal L2/19-025); use that
   mapping plus an open-licensed font that covers the legacy block; mark approximate matches.
+  FONT (editor, 30 Nov): GENERATE OUR OWN, OFL-licensed: 8x8 pixel glyphs drawn by script from
+  SHAPE RULES (half/quarter blocks, eighth bars, lines, corners, diagonals, checkerboards) plus ~12
+  hand-designed (suits, circles, rounded corners, pi, pound, arrows). NEVER derived from the
+  character ROM's bytes. fontTools builds the font with glyphs at their Unicode code points (the
+  proposal's mapping). Load via @font-face as a fallback for those characters; WeasyPrint embeds it
+  in PDFs. Reusable in the book (e.g. maze characters in prose).
   OLD NOTE: glyph images for graphics characters (from the character ROM: publish,
   course-site only, or Unicode legacy symbols). Until then graphics show as *graphic* + key combo.
 - CH 10 EXAMPLE (editor's idea, verified): a "print at" subroutine. Ready-made strings at the top,
