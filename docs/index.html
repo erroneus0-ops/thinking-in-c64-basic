@@ -127,7 +127,7 @@ th { border-bottom: 2px solid var(--ink); }
 </head>
 <body>
 <main>
-<p class="edition">Beta tester’s draft, built Nov 29, 2026</p>
+<p class="edition">Beta tester’s draft, built Nov 30, 2026</p>
 <p class="book-title">Thinking in C64 BASIC</p>
 <p class="tour-link"><a href="tour/">New to the Commodore 64 and the emulator? <span>Take the quick tour →</span></a></p>
 <details class="toc">
@@ -202,6 +202,9 @@ it: plan, then number</a></li>
 <li><a href="#chapter-3-working-things-out"
 id="toc-chapter-3-working-things-out">Chapter 3: Working Things Out</a>
 <ul>
+<li><a href="#lesson-3.0-functions-answer-questions"
+id="toc-lesson-3.0-functions-answer-questions">Lesson 3.0 — Functions
+answer questions</a></li>
 <li><a href="#lesson-3.1-the-c64-as-a-calculator"
 id="toc-lesson-3.1-the-c64-as-a-calculator">Lesson 3.1 — The C64 as a
 calculator</a></li>
@@ -223,9 +226,6 @@ random</a></li>
 id="toc-chapter-4-words-as-data">Chapter 4: Words as Data <span
 class="badge">In testing</span></a>
 <ul>
-<li><a href="#lesson-4.0-commands-and-functions"
-id="toc-lesson-4.0-commands-and-functions">Lesson 4.0 — Commands and
-functions</a></li>
 <li><a href="#lesson-4.1-joining-words"
 id="toc-lesson-4.1-joining-words">Lesson 4.1 — Joining words</a></li>
 <li><a href="#lesson-4.2-how-long-is-a-word"
@@ -939,6 +939,16 @@ steps, type:</p>
 <p>Now <code>GAME ON</code> appears. To see the stored program,
 type:</p>
 <pre><code><span class="ln">LIST</span></code></pre>
+<div class="good-to-know">
+<p><code>PRINT</code>, <code>RUN</code>, <code>LIST</code> and
+<code>NEW</code> are <strong>commands</strong>: words that tell the C64
+to <em>do</em> something. Every line you type starts by telling the C64
+what to do, either with a command or by filling a box
+(<code>G = 5</code>). A line that starts any other way, like
+<code>HELLO</code>, gets <code>?SYNTAX  ERROR</code>, because the C64
+can’t tell what you want done. Chapter 3 adds a second kind of word,
+<strong>functions</strong>, which answer questions instead.</p>
+</div>
 <h2 id="lesson-2.2-lines-know-their-places">Lesson 2.2 — Lines know
 their places</h2>
 <p><strong>Goal:</strong> Understand how line numbers keep a program in
@@ -1206,6 +1216,71 @@ You’ll learn how it does arithmetic, which part of a calculation it
 works out first, how to keep only the whole part of a number, and how to
 make it pick numbers at random. The chapter ends with a surprise about
 “random” that most people never notice.</p>
+<h2 id="lesson-3.0-functions-answer-questions">Lesson 3.0 — Functions
+answer questions</h2>
+<p><strong>Goal:</strong> Know what a function is, and why its answer
+always needs somewhere to go.</p>
+<p><strong>Picture:</strong> Asking a question versus doing something.
+In Chapter 2 you met <strong>commands</strong>, which <em>do</em>
+something: <code>PRINT</code> shows things, <code>RUN</code> starts a
+program. This chapter brings <strong>functions</strong>, which
+<em>answer</em> a question. <code>INT(7.9)</code> asks “what’s the whole
+part of 7.9?”, and the answer is 7. An answer on its own doesn’t do
+anything. Someone has to <em>use</em> it.</p>
+<p><strong>Predict, then try:</strong></p>
+<pre><code><span class="ln">INT(7.9)</span></code></pre>
+<p><strong>Why it fails.</strong> The C64 answers
+<code>?SYNTAX  ERROR</code>. It can work out the answer, 7, but then has
+nothing to do with it. Every line has to <em>start</em> by telling the
+C64 what to do. There are two ways to give a function’s answer somewhere
+to go:</p>
+<pre><code><span class="ln">? INT(7.9)</span>
+<span class="ln">N = INT(7.9)</span>
+<span class="ln">? N</span></code></pre>
+<p>The first line <strong>shows</strong> the answer: <code>7</code>. The
+second line <strong>keeps</strong> it in a box called N (the C64 prints
+nothing, it just fills the box), and the third shows what’s in the
+box.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it does</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Command</strong></td>
+<td>Does something</td>
+<td><code>PRINT</code>, <code>?</code>, <code>LIST</code>,
+<code>RUN</code>, <code>NEW</code></td>
+</tr>
+<tr>
+<td><strong>Function</strong></td>
+<td>Answers a question with a value</td>
+<td><code>INT</code> and <code>RND</code> in this chapter; many more
+later</td>
+</tr>
+<tr>
+<td><strong>Operator</strong></td>
+<td>Combines values into a new value</td>
+<td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>,
+<code>↑</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the C64 reads a line.</strong> In
+<code>? INT(7.9)+1</code>, the C64 works from the inside out: first
+<code>INT(7.9)</code> is 7, then 7 + 1 is 8. Only when everything after
+the <code>?</code> has become one single value does <code>?</code> do
+its job and show it. The command always acts last, on the finished
+answer.</p>
 <h2 id="lesson-3.1-the-c64-as-a-calculator">Lesson 3.1 — The C64 as a
 calculator</h2>
 <p><strong>Goal:</strong> Do arithmetic with the C64, and meet its five
@@ -1498,76 +1573,9 @@ Tell us what works and what doesn’t in your notes.</p>
 <p>Numbers aren’t the only thing a program works with. Names, titles,
 messages and codes are information too, and the C64 can join them
 together, measure them and cut them into pieces. In this chapter you’ll
-learn how, and you’ll finish by inventing new creature names.</p>
-<h2 id="lesson-4.0-commands-and-functions">Lesson 4.0 — Commands and
-functions</h2>
-<p><strong>Goal:</strong> Know the difference between a command and a
-function, and why a function’s answer always needs somewhere to go.</p>
-<p><strong>Picture:</strong> Asking a question versus doing something. A
-<strong>function</strong> answers a question: <code>LEN("DRAGON")</code>
-asks “how long is DRAGON?” and the answer is 6. A
-<strong>command</strong> does something: <code>PRINT</code> shows things
-on the screen. An answer on its own doesn’t do anything. Someone has to
-<em>use</em> it.</p>
-<p><strong>Predict, then try:</strong></p>
-<pre><code><span class="ln">LEN(&quot;DRAGON&quot;)</span></code></pre>
-<p><strong>Why it fails.</strong> The C64 answers
-<code>?SYNTAX  ERROR</code>. It worked out the answer, 6, and then had
-nothing to do with it. Every line you type has to <em>start</em> by
-telling the C64 what to do. There are two ways to give a function’s
-answer somewhere to go:</p>
-<pre><code><span class="ln">? LEN(&quot;DRAGON&quot;)</span>
-<span class="ln">N = LEN(&quot;DRAGON&quot;)</span>
-<span class="ln">? N</span></code></pre>
-<p>The first line <strong>shows</strong> the answer: <code>6</code>. The
-second line <strong>keeps</strong> it in a box called N (the C64 prints
-nothing, it just fills the box), and the third shows what’s in the box:
-<code>6</code> again.</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>Kind</th>
-<th>What it does</th>
-<th>Examples</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Command</strong></td>
-<td>Does something</td>
-<td><code>PRINT</code>, <code>?</code>, <code>LIST</code>,
-<code>RUN</code>, <code>NEW</code></td>
-</tr>
-<tr>
-<td><strong>Function</strong></td>
-<td>Answers a question with a value</td>
-<td><code>INT</code>, <code>RND</code>, <code>LEN</code>,
-<code>LEFT$</code>, <code>STR$</code>, <code>VAL</code></td>
-</tr>
-<tr>
-<td><strong>Operator</strong></td>
-<td>Combines values into a new value</td>
-<td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>,
-<code>↑</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>How the C64 reads a line.</strong> In
-<code>? INT(LEN("DRAGON")/2)</code>, the C64 works from the inside out:
-first <code>LEN("DRAGON")</code> is 6, then 6/2 is 3, then
-<code>INT(3)</code> is 3. Only when everything after the <code>?</code>
-has become one single value does <code>?</code> do its job and show it.
-The command always goes last, with the finished answer.</p>
-<div class="good-to-know">
-<p>Functions that end in <code>$</code>, like <code>STR$</code> and
-<code>LEFT$</code>, answer with text. The others answer with a number.
-Either way, the answer needs a command, or a box to go into.</p>
-</div>
+learn how, and you’ll finish by inventing new creature names. Almost
+everything here is a <strong>function</strong>, so if you need a
+reminder of what that means, look back at Lesson 3.0.</p>
 <h2 id="lesson-4.1-joining-words">Lesson 4.1 — Joining words</h2>
 <p><strong>Goal:</strong> Join pieces of text together into one.</p>
 <p><strong>Picture:</strong> Snapping building blocks together. Two
@@ -1631,10 +1639,16 @@ middle.</p>
 characters starting at position <code>start</code>. What will this
 show?</p>
 <pre><code><span class="ln">? MID$(&quot;DRAGONFIRE&quot;,4,3)</span></code></pre>
-<p><strong>Why it works.</strong> The answer is <code>GON</code>:
-starting at the 4th letter, the G, it takes 3 letters. Leave the last
-number out, and <code>MID$</code> takes everything to the end:
-<code>MID$("DRAGONFIRE",7)</code> gives <code>FIRE</code>.</p>
+<p><strong>Why it works.</strong> Number the tiles, the way the C64
+does, starting from 1:</p>
+<pre class="diagram"><code>Tile:    1  2  3  4  5  6  7  8  9 10
+Letter:  D  R  A  G  O  N  F  I  R  E
+                  └──┴──┘
+                  start at tile 4, take 3 tiles</code></pre>
+<p>The answer is <code>GON</code>: starting at the 4th letter, the G, it
+takes 3 letters. Leave the last number out, and <code>MID$</code> takes
+everything to the end: <code>MID$("DRAGONFIRE",7)</code> gives
+<code>FIRE</code>.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -1724,14 +1738,24 @@ the start, it gives 0.</p>
 new creature names.</p>
 <p><strong>Picture:</strong> Fusing two creatures into one: the front
 half of one, the back half of the other.</p>
-<p><strong>Try it.</strong> Take the first half of one name and the last
-half of another:</p>
+<p><strong>Try it, one step at a time.</strong> Each line does one job,
+and the boxes keep the in-between answers (open <strong>Show
+variables</strong> to watch them fill):</p>
+<pre><code><span class="ln">A$ = &quot;DRAGON&quot;</span>
+<span class="ln">B$ = &quot;KITTEN&quot;</span>
+<span class="ln">H1 = INT(LEN(A$)/2)</span>
+<span class="ln">H2 = INT(LEN(B$)/2)</span>
+<span class="ln">F$ = LEFT$(A$,H1) + RIGHT$(B$,H2)</span>
+<span class="ln">PRINT F$</span></code></pre>
+<p><strong>Predict</strong> the fused name before the last line. DRAGON
+has 6 letters, so <code>H1</code> is 3; KITTEN’s half, <code>H2</code>,
+is 3 too.</p>
+<p><strong>Now all at once.</strong> Once each step makes sense, the
+same thing fits in one line, with the boxes replaced by the calculations
+that filled them:</p>
 <pre><code><span class="ln">A$ = &quot;DRAGON&quot;</span>
 <span class="ln">B$ = &quot;KITTEN&quot;</span>
 <span class="ln">? LEFT$(A$,INT(LEN(A$)/2))+RIGHT$(B$,INT(LEN(B$)/2))</span></code></pre>
-<p><strong>Predict</strong> the fused name before you press RETURN.
-DRAGON has 6 letters, so its first half is 3 letters; KITTEN’s last half
-is 3 letters too.</p>
 <p><strong>Why it works.</strong> The C64 answers <code>DRATEN</code>.
 <code>LEN</code> measures each name, dividing by 2 finds the half,
 <code>INT</code> keeps it a whole number, <code>LEFT$</code> and
@@ -1752,6 +1776,11 @@ line 20. <code>RUN 30</code> or <code>GOTO 30</code> does the second job
 (showing the time), as often as you like. Here both work:
 <code>RUN</code> empties the program’s boxes, but <code>TI$</code> isn’t
 one of your boxes. It’s the C64’s own clock, and it keeps running.</p>
+<p>A cousin of <code>END</code> is <code>STOP</code>: it pauses the
+program with <code>BREAK IN 20</code>, and typing <code>CONT</code>
+carries on from there to line 30. Programmers mostly use
+<code>STOP</code> and <code>CONT</code> when hunting for mistakes;
+you’ll meet them properly later.</p>
 </div>
 <h2 id="exercises-4">Exercises</h2>
 <ol type="1">
@@ -1779,8 +1808,9 @@ An error.</li>
 FIREB (c) FIRE (d) EBAL.</li>
 <li>What happens with <code>? "HP: "+20</code>? (a) HP: 20 (b)
 <code>?TYPE MISMATCH  ERROR</code> (c) HP: (d) 20.</li>
-<li>What is inside <code>STR$(5)</code>? (a) A space, then 5 (b) Just 5
-(c) 05 (d) Nothing.</li>
+<li>What does <code>PRINT "[";STR$(5);"]"</code> show? (a)
+<code>[ 5]</code> (b) <code>[5]</code> (c) <code>[05]</code> (d) An
+error.</li>
 <li>What does <code>? VAL("42 GEMS")</code> show? (a) 0 (b) 42 GEMS (c)
 An error (d) 42.</li>
 </ol>
