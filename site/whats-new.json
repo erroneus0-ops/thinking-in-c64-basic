@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-11-30",
+  "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>: a\npreview at the end. Never trust an answer someone types, and how you’ll\nfix that in Chapter 7."
+ },
+ {
   "date": "2026-11-29",
   "html": "<a href=\"/book/#chapter-5-asking-questions\">Chapter 5</a>: new, in\ntesting. Programs that ask questions with <code>INPUT</code> and\n<code>GET</code>, and a challenge to break a program on purpose."
  },
