@@ -2005,6 +2005,18 @@ the program for each test and compare:</p>
 <td><code>EACH GETS 50</code> and
 <code>LEAVING 1 ON THE TABLE</code></td>
 </tr>
+<tr>
+<td>5</td>
+<td>101</td>
+<td>−2</td>
+<td>?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>−101</td>
+<td>−2</td>
+<td>?</td>
+</tr>
 </tbody>
 </table>
 <p>Here’s what each test is for:</p>
@@ -2024,13 +2036,53 @@ have said something sensible instead. That goes in your bug list.</li>
 <li><strong>Test 4, an odd number.</strong> 101 coins between 2 friends
 is 50 each with 1 left. This test checks line 40 itself, the line most
 likely to have a mistake in it.</li>
+<li><strong>Test 5, a negative number of friends.</strong> Nobody can
+have −2 friends, so the right answer is “that makes no sense”. The
+program says <code>EACH GETS-51</code> and
+<code>LEAVING-1 ON THE TABLE</code>: everyone <em>owes</em> coins, and
+the table is short one. That’s worse than a crash, because nothing warns
+you. (Why −51 and not −50? 101 ÷ −2 is −50.5, and <code>INT</code>
+always rounds <em>down</em>, toward the smaller number, just as Lesson
+3.3 showed.) <strong>Failed.</strong></li>
+<li><strong>Test 6, two negatives.</strong> <code>EACH GETS 50</code>
+looks perfectly sensible: the two minus signs cancel out in the
+division. But the next line says <code>LEAVING-1 ON THE TABLE</code>. A
+test that half-passes is the most dangerous kind, because a quick glance
+at the first line would have called it working. Always check
+<em>every</em> line of the result. <strong>Failed.</strong></li>
 </ul>
+<p>So the score is 3 passes and 3 failures: one crash (test 3) and two
+wrong answers (tests 5 and 6). You can fix all three right now.</p>
+<p><strong>Fix it.</strong> Add two lines. They’re two different
+<em>kinds</em> of fix:</p>
+<pre><code><span class="ln">25 C=ABS(C):F=ABS(F)</span>
+<span class="ln">27 IF F=0 THEN PRINT &quot;THERE MUST BE AT LEAST ONE FRIEND&quot;:GOTO 20</span></code></pre>
+<ul>
+<li><strong>Line 25 corrects the answer.</strong> <code>ABS</code> is a
+function that gives a number without its minus sign:
+<code>ABS(-2)</code> is 2, and <code>ABS(2)</code> is 2 too. Now −2
+friends become 2, and tests 5 and 6 give <code>EACH GETS 50</code> and
+<code>LEAVING 1 ON THE TABLE</code>. But ask yourself: is turning −2
+friends into 2 a <em>fix</em>, or a <em>guess</em>? If someone typed the
+minus sign by accident, it’s a fix. If something else went wrong, it
+hides the mistake. Choosing is part of the programmer’s job.</li>
+<li><strong>Line 27 refuses the answer.</strong> With zero friends it
+says so, then jumps back to line 20 to ask again. It’s the same
+<code>IF</code> pattern you met in Lesson 5.4; Chapter 7 explains
+exactly how <code>IF</code> works.</li>
+</ul>
+<p><strong>Then test everything again.</strong> Run all six tests, not
+just the three that failed. All six pass now. Rerunning every test after
+a fix is called <strong>regression testing</strong>, and it’s how
+programmers make sure a fix didn’t break something that already
+worked.</p>
 <p><strong>Your turn: break it.</strong> The list above is just the
 start. Invent tests it doesn’t cover, and try every kind of answer you
-can think of. Some answers make the C64 stop with an error; others are
-worse, because the program carries on happily and gives an answer that
-makes no sense. (Hint: what about a negative number of friends?) Add
-every new test to your list, with what should have happened.</p>
+can think of: half a friend, a huge number of coins, more friends than
+coins. Some answers make the C64 stop with an error; others are worse,
+because the program carries on happily and gives an answer that makes no
+sense. Add every new test to your list, with what should have
+happened.</p>
 <p><strong>Organize it.</strong> Keep your <strong>testing list</strong>
 and a <strong>bug list</strong> in your notebook: for each break, write
 what you typed, what happened, and what <em>should</em> have happened.

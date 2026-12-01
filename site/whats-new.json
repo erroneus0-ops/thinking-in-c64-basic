@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-11-30",
+  "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>:\n<strong>Fix it</strong>, two ways (<code>ABS</code> corrects an answer,\n<code>IF</code> refuses one), then <strong>test everything\nagain</strong>."
+ },
+ {
+  "date": "2026-11-30",
+  "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>: the\ntesting list now has six tests, with what each one is for. Tests 5 and 6\n(negative friends) show the sneakiest kind of bug: an answer that\n<em>looks</em> right."
+ },
+ {
+  "date": "2026-11-30",
   "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>: the\ncoin program now shows the <strong>leftover coins</strong>, and there’s\na <strong>testing list</strong>: four tests with what should happen,\nworked through one by one. Then it’s your turn to invent more."
  },
  {
