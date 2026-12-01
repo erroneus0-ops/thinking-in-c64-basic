@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-11-30",
+  "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>: the\ncoin program now shows the <strong>leftover coins</strong>, and there’s\na <strong>testing list</strong>: four tests with what should happen,\nworked through one by one. Then it’s your turn to invent more."
+ },
+ {
+  "date": "2026-11-30",
   "html": "<strong>Save slots can be hidden.</strong> Each slot has a\n<strong>Hide</strong> button: hidden slots move into a “Hidden slots”\nlist at the bottom, out of your way, and <strong>Show</strong> brings\none back."
  },
  {

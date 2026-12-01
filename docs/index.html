@@ -1955,23 +1955,89 @@ trying to break it.</p>
 <span class="ln">10 INPUT &quot;COINS&quot;;C</span>
 <span class="ln">20 INPUT &quot;FRIENDS&quot;;F</span>
 <span class="ln">30 PRINT &quot;EACH GETS&quot;;INT(C/F)</span>
+<span class="ln">40 PRINT &quot;LEAVING&quot;;C-INT(C/F)*F;&quot;ON THE TABLE&quot;</span>
 <span class="ln">RUN</span></code></pre>
-<p>With <code>100</code> coins and <code>3</code> friends, it says
-<code>EACH GETS 33</code>. It works, but only if people answer the way
-you expect.</p>
-<p><strong>Your challenge:</strong> break it. Run it again and again,
-and try every kind of answer you can think of. Some answers make the C64
-stop with an error. Others are worse: the program carries on happily and
-gives an answer that makes no sense. Here’s one to start you off: try
-<code>0</code> friends. You’ll see <code>EACH GETS</code>, then
-<code>?DIVISION BY ZERO  ERROR IN 30</code>.</p>
-<p><strong>Organize it.</strong> Keep a <strong>bug list</strong> in
-your notebook: for each break, write what you typed, what happened, and
-what <em>should</em> have happened. Programmers call this
-<strong>testing</strong>, and the best testers are the ones who try to
-break things on purpose. In Chapter 7 you’ll learn how a program can
-check its answers before using them, and your bug list becomes a to-do
-list.</p>
+<p><strong>Why line 40?</strong> Remember dividing with a remainder in
+school? 100 ÷ 3 is 33, remainder 1. If the program only shares out the
+33s, that last coin just disappears, and someone will put it in their
+pocket! Line 40 works out what’s left: <code>INT(C/F)*F</code> is how
+many coins were handed out (33 each, times 3 friends, is 99), and taking
+that away from all the coins (100 − 99) leaves 1.</p>
+<p><strong>The testing list.</strong> Testers don’t just poke at a
+program. They work through a list, and for each test they write down
+what <em>should</em> happen <strong>before</strong> they run it. Copy
+this list into your notebook, work out each answer yourself, then run
+the program for each test and compare:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Coins</th>
+<th>Friends</th>
+<th>Should say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100</td>
+<td>3</td>
+<td><code>EACH GETS 33</code> and
+<code>LEAVING 1 ON THE TABLE</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>1000</td>
+<td>15</td>
+<td><code>EACH GETS 66</code> and
+<code>LEAVING 10 ON THE TABLE</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>200</td>
+<td>0</td>
+<td>?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>101</td>
+<td>2</td>
+<td><code>EACH GETS 50</code> and
+<code>LEAVING 1 ON THE TABLE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Here’s what each test is for:</p>
+<ul>
+<li><strong>Test 1, an ordinary case.</strong> Check it by hand: 3
+friends × 33 = 99 coins handed out, 1 left. The program agrees, so the
+test <strong>passes</strong>.</li>
+<li><strong>Test 2, bigger numbers.</strong> Same check: 15 × 66 = 990,
+so 10 are left. Big numbers catch mistakes that small ones can
+hide.</li>
+<li><strong>Test 3, an impossible case.</strong> You can’t share coins
+among nobody, so what <em>should</em> happen? Certainly not this:
+<code>EACH GETS</code>, then
+<code>?DIVISION BY ZERO  ERROR IN 30</code>. Even though the answer was
+silly, a crash is a <strong>failed</strong> test: the program should
+have said something sensible instead. That goes in your bug list.</li>
+<li><strong>Test 4, an odd number.</strong> 101 coins between 2 friends
+is 50 each with 1 left. This test checks line 40 itself, the line most
+likely to have a mistake in it.</li>
+</ul>
+<p><strong>Your turn: break it.</strong> The list above is just the
+start. Invent tests it doesn’t cover, and try every kind of answer you
+can think of. Some answers make the C64 stop with an error; others are
+worse, because the program carries on happily and gives an answer that
+makes no sense. (Hint: what about a negative number of friends?) Add
+every new test to your list, with what should have happened.</p>
+<p><strong>Organize it.</strong> Keep your <strong>testing list</strong>
+and a <strong>bug list</strong> in your notebook: for each break, write
+what you typed, what happened, and what <em>should</em> have happened.
+Programmers call this <strong>testing</strong>, and the best testers are
+the ones who try to break things on purpose. In Chapter 7 you’ll learn
+how a program can check its answers before using them, and your bug list
+becomes a to-do list.</p>
 <p><strong>Notebook rule 5:</strong> Before you call a program finished,
 try to break it. Write down every break you find.</p>
 <div class="good-to-know">
