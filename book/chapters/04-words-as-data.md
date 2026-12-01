@@ -1,4 +1,4 @@
-<!-- status: testing -->
+<!-- status: final -->
 # Chapter 4: Words as Data
 
 Numbers aren't the only thing a program works with. Names, titles, messages and codes are information too, and the C64 can join them together, measure them and cut them into pieces. In this chapter you'll learn how, and you'll finish by inventing new creature names. Almost everything here is a **function**, so if you need a reminder of what that means, look back at Lesson 3.0.

@@ -605,7 +605,7 @@ finished HTML (wrapping the Markdown would hide the headings from the contents).
 pinned to the final form, so links survive the switch. The workbook shows "(in testing)" and the
 same amber theme. PROCESS: a new chapter is born in testing; if the beta tester's feedback is good
 and the editor has no new ideas, flip the marker to final, rebuild, and draft the next chapter.
-Status now: opening pages and Ch 1-3 final; Ch 4 in testing.
+Status now: opening pages and Ch 1-4 final (Ch 4 declared final by the editor, 30 Nov); Ch 5 in testing.
 
 Done from the old pending list: save slots ("Save to a new slot", "Save slots", Slot 1, 2, 3); quiz
 shows only right or wrong; Ch 3's dice exercise in three small steps; the earlier-draft label fix.

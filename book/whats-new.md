@@ -4,6 +4,7 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-11-30
 
+- [Chapter 4](/book/#chapter-4-words-as-data) is **final**: your testing and notes shaped it, so the amber "In testing" look is gone.
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): **Fix it**, two ways (`ABS` corrects an answer, `IF` refuses one), then **test everything again**.
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): the testing list now has six tests, with what each one is for. Tests 5 and 6 (negative friends) show the sneakiest kind of bug: an answer that *looks* right.
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): the coin program now shows the **leftover coins**, and there's a **testing list**: four tests with what should happen, worked through one by one. Then it's your turn to invent more.
