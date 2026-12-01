@@ -196,6 +196,30 @@ id="toc-レッスン-2.5-整理しよう計画してから番号を付ける">�
 <li><a href="#練習問題-2" id="toc-練習問題-2">練習問題</a></li>
 <li><a href="#クイズ-2" id="toc-クイズ-2">クイズ</a></li>
 </ul></li>
+<li><a href="#第3章計算してみよう"
+id="toc-第3章計算してみよう">第3章：計算してみよう</a>
+<ul>
+<li><a href="#レッスン-3.0-関数は質問に答える"
+id="toc-レッスン-3.0-関数は質問に答える">レッスン 3.0 —
+関数は質問に答える</a></li>
+<li><a href="#レッスン-3.1-電卓としてのc64"
+id="toc-レッスン-3.1-電卓としてのc64">レッスン 3.1 —
+電卓としてのC64</a></li>
+<li><a href="#レッスン-3.2-どこを先に計算するか"
+id="toc-レッスン-3.2-どこを先に計算するか">レッスン 3.2 —
+どこを先に計算するか</a></li>
+<li><a href="#レッスン-3.3-整数の部分を残す"
+id="toc-レッスン-3.3-整数の部分を残す">レッスン 3.3 —
+整数の部分を残す</a></li>
+<li><a href="#レッスン-3.4-サイコロをふる"
+id="toc-レッスン-3.4-サイコロをふる">レッスン 3.4 —
+サイコロをふる</a></li>
+<li><a href="#レッスン-3.5-ランダムの秘密"
+id="toc-レッスン-3.5-ランダムの秘密">レッスン 3.5 —
+ランダムの秘密</a></li>
+<li><a href="#練習問題-3" id="toc-練習問題-3">練習問題</a></li>
+<li><a href="#クイズ-3" id="toc-クイズ-3">クイズ</a></li>
+</ul></li>
 </ul>
 </details>
 <!-- status: final -->
@@ -954,6 +978,315 @@ SAVEDが表示される (b) 行がしまわれ、何も表示されない (c)
 <li>20行目から40行目までだけを表示する命令はどれですか？ (a)
 <code>LIST 20-40</code> (b) <code>RUN 20</code> (c) <code>LIST 40</code>
 (d) <code>LIST -20</code></li>
+</ol>
+<!-- status: final -->
+<h1 id="第3章計算してみよう">第3章：計算してみよう</h1>
+<p>この章で、C64は電卓になり、それからサイコロになります。C64がどのように計算するか、計算のどの部分を先に求めるか、数の整数の部分だけを残す方法、そして数をランダムに選ばせる方法を学びます。章の最後には、ほとんどの人が気づかない「ランダム」についての驚きが待っています。</p>
+<h2 id="レッスン-3.0-関数は質問に答える">レッスン 3.0 —
+関数は質問に答える</h2>
+<p><strong>目標：</strong>
+関数とは何か、そして関数の答えにはなぜいつも行き先が必要なのかを知る。</p>
+<p><strong>イメージ：</strong>
+質問することと、何かをすることの違いです。第2章では、何かを<em>する</em>、<strong>命令</strong>に出会いました。<code>PRINT</code>
+は表示し、<code>RUN</code>
+はプログラムを始めます。この章では、質問に<em>答える</em>、<strong>関数</strong>が登場します。<code>INT(7.9)</code>
+は「7.9の整数の部分は？」とたずね、答えは7です。答えは、それだけでは何もしません。誰かがそれを<em>使わ</em>なければならないのです。</p>
+<p><strong>予想してから、試しましょう。</strong></p>
+<pre><code><span class="ln">INT(7.9)</span></code></pre>
+<p><strong>なぜうまくいかないのか。</strong> C64は
+<code>?SYNTAX  ERROR</code>
+と答えます。答えの7は求められますが、それをどうすればいいのかわからないのです。どの行も、C64に何をするかを伝えることから<em>始め</em>なければなりません。関数の答えに行き先を与える方法は2つあります。</p>
+<pre><code><span class="ln">? INT(7.9)</span>
+<span class="ln">N = INT(7.9)</span>
+<span class="ln">? N</span></code></pre>
+<p>1行目は答えを<strong>表示</strong>します：<code>7</code>。2行目は答えをNという箱に<strong>しまい</strong>（C64は何も表示せず、箱に入れるだけです）、3行目が箱の中身を表示します。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>種類</th>
+<th>何をするか</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>命令</strong></td>
+<td>何かをする</td>
+<td><code>PRINT</code>、<code>?</code>、<code>LIST</code>、<code>RUN</code>、<code>NEW</code></td>
+</tr>
+<tr>
+<td><strong>関数</strong></td>
+<td>質問に値で答える</td>
+<td>この章では <code>INT</code> と
+<code>RND</code>。あとでもっとたくさん</td>
+</tr>
+<tr>
+<td><strong>演算子</strong></td>
+<td>値を組み合わせて新しい値にする</td>
+<td><code>+</code>、<code>-</code>、<code>*</code>、<code>/</code>、<code>↑</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>C64が行を読む順番。</strong> <code>? INT(7.9)+1</code>
+では、C64は内側から外側へ求めていきます。まず <code>INT(7.9)</code>
+が7、次に7 + 1が8です。<code>?</code>
+の後ろが全部ひとつの値になってはじめて、<code>?</code>
+が仕事をして表示します。命令はいつも最後に、できあがった答えに対して働きます。</p>
+<h2 id="レッスン-3.1-電卓としてのc64">レッスン 3.1 —
+電卓としてのC64</h2>
+<p><strong>目標：</strong> C64で計算をして、5つの計算記号を知る。</p>
+<p><strong>イメージ：</strong>
+ゲームは裏でいつも計算しています。ダメージ、ボーナス、何かを買ったあとに残るゴールド。C64も同じ計算ができ、そのひとつひとつを見せてくれます。</p>
+<p><strong>やってみよう。</strong> <code>?</code>
+は電卓として使えます。1行ずつ入力しましょう。</p>
+<pre><code><span class="ln">? 7+5</span>
+<span class="ln">? 7-5</span>
+<span class="ln">? 7*5</span></code></pre>
+<p>C64は <code>12</code>、<code>2</code>、<code>35</code>
+と答えます。コンピューターでは <strong>*</strong>
+がかけ算を表します。文字のXだと、Xという変数とまぎらわしいからです。</p>
+<p><strong>予想しよう。</strong> これは何を表示するでしょう？
+先に答えを書き留めましょう。</p>
+<pre><code><span class="ln">? 7/2</span>
+<span class="ln">? 2↑3</span></code></pre>
+<p><strong>なぜそうなるのか。</strong> C64は <code>3.5</code> と
+<code>8</code> と答えます。<strong>/</strong>
+の記号はわり算で、C64は小数の部分も残します。<strong>↑</strong>
+の記号は「累乗」です。2↑3は2 × 2 ×
+2で、8になります。コースサイトのC64では、↑は <strong>^</strong>
+キーで入力します（たいていのキーボードではShift + 6です）。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>例</th>
+<th>答え</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>たし算</td>
+<td><code>7+5</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>ひき算</td>
+<td><code>7-5</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>かけ算</td>
+<td><code>7*5</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>わり算</td>
+<td><code>7/2</code></td>
+<td>3.5</td>
+</tr>
+<tr>
+<td><code>↑</code></td>
+<td>累乗</td>
+<td><code>2↑3</code></td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>もうひとつ、わざと：</strong></p>
+<pre><code><span class="ln">? 10/0</span></code></pre>
+<p>C64は <code>?DIVISION BY ZERO  ERROR</code>
+と答えます。何かを0個に分けることは、コンピューターにもできません。だから止まって教えてくれるのです。</p>
+<h2 id="レッスン-3.2-どこを先に計算するか">レッスン 3.2 —
+どこを先に計算するか</h2>
+<p><strong>目標：</strong>
+C64が計算をどの順番で求めるかを知り、それを自分で決められるようにする。</p>
+<p><strong>イメージ：</strong>
+ゲームのダメージの計算式です。基本ダメージに、ボーナスかける倍率を足します。ボーナスを足す前にかけるか、足したあとにかけるかで、結果はまったく変わります。C64はいつも同じ順番に従うので、予想することができます。</p>
+<p><strong>予想しよう。</strong>
+入力する前に答えを書き留めましょう。</p>
+<pre><code><span class="ln">? 2+3*4</span></code></pre>
+<p><strong>なぜそうなるのか。</strong> C64は20ではなく <code>14</code>
+と答えます。かけ算を<em>先に</em>するのです。3かける4で12、それから2たす12で14です。順番はいつもこうです。</p>
+<ol type="1">
+<li><strong>かっこ</strong> <code>( )</code> の中のもの。</li>
+<li><strong>累乗</strong>（↑）。</li>
+<li><strong>かけ算とわり算</strong>（<code>*</code> と
+<code>/</code>）を、左から右へ。</li>
+<li><strong>たし算とひき算</strong>（<code>+</code> と
+<code>-</code>）を、左から右へ。</li>
+</ol>
+<p>かっこを使えば、順番を選べます。</p>
+<pre><code><span class="ln">? (2+3)*4</span></code></pre>
+<p>答えは <code>20</code>
+です。今度はたし算が先になりました。迷ったら、かっこを付けましょう。かっこは決して邪魔にならず、その行を読む人に、あとで読むあなた自身にも、意図がはっきり伝わります。</p>
+<div class="good-to-know">
+<p>計算の順番は、もっと大きな順番の一部です。BASICが、渡されたものすべてを読む順番です。</p>
+<ul>
+<li><strong>行は番号の順に実行されます。</strong>
+小さい番号から大きい番号へ。</li>
+<li><strong>1行の中では、文が左から右へ実行されます。</strong>
+コロンで区切られて、ひとつずつ順番に。</li>
+<li><strong>1つの文の中では、それぞれの項目が完全に求められます。</strong>
+上の計算の順番に従って、それが済んでから、BASICは次の項目へ進みます。</li>
+</ul>
+<p><code>PRINT 1;"PLUS";2;"=";1+2</code>
+では、BASICは項目をひとつずつ扱います。項目を求め、表示し、次へ進みます。結果は
+<code>1 PLUS 2 = 3</code>
+です。その様子を、現場で捕まえることができます。</p>
+<pre><code><span class="ln">PRINT &quot;BEFORE:&quot;;1/0:PRINT &quot;AFTER!&quot;</span></code></pre>
+<p><code>BEFORE:</code> が表示され、次に
+<code>?DIVISION BY ZERO  ERROR</code>、そして <code>AFTER!</code>
+はまったく表示されません。BASICは最初の項目をもう表示したあとで、2番目の項目が求められないことに気づいたのです。そして、<strong>エラーはその場ですべてを止めます</strong>。行の残りも、プログラムの残りもです。C64のBASICには、エラーを受け止めて続ける方法がありません。だから良いプログラムは、問題が起こる前にそれを確かめるのです。</p>
+</div>
+<p><strong>確かめよう。</strong> それぞれ予想してから試しましょう。</p>
+<pre><code><span class="ln">? 12/2*3</span>
+<span class="ln">? 2+3↑2</span></code></pre>
+<p>答えは <code>18</code>（左から右へ、12わる2で6、それから3をかける）と
+<code>11</code>（3↑2が9、それに2を足す）です。</p>
+<p><strong>整理しよう。</strong>
+計算を入力する前に、上の順番に従って紙の上で求めましょう。それから、自分の答えとC64の答えを比べます。</p>
+<p><strong>ノートのルール3：</strong>
+まず紙の上で計算しましょう。自分の答えとC64の答えが違ったら、どちらかが間違っています。どちらが間違いかを突き止めれば、どちらにしても何かを学べます。</p>
+<h2 id="レッスン-3.3-整数の部分を残す">レッスン 3.3 —
+整数の部分を残す</h2>
+<p><strong>目標：</strong> <code>INT</code>
+を使って、数の整数の部分だけを残す。</p>
+<p><strong>イメージ：</strong>
+宝箱をプレイヤーで分けるところです。宝石は半分に割れないので、みんなが整数個ずつの宝石をもらい、余ったものは宝箱に残ります。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">? INT(7.9)</span></code></pre>
+<p>C64は <code>7</code> と答えます。<code>INT</code>
+は整数の部分を残し、小数点から後ろを捨てます。7.9を8に四捨五入はしません。</p>
+<p><strong>予想しよう。</strong>
+宝石が100個、プレイヤーが3人です。ひとりいくつずつもらえて、いくつ余るでしょう？
+紙の上で求めてから試しましょう。</p>
+<pre><code><span class="ln">G = 100</span>
+<span class="ln">P = 3</span>
+<span class="ln">? INT(G/P)</span>
+<span class="ln">? G-INT(G/P)*P</span></code></pre>
+<p><strong>なぜそうなるのか。</strong> C64は <code>33</code> と
+<code>1</code> と答えます。<code>G/P</code>
+は33.333…で、<code>INT</code> が33を残します。これがひとり分です。次に
+<code>INT(G/P)*P</code> が配った99個なので、<code>G</code>
+からそれを引くと、宝箱に1個残ります。この2行目が<strong>余り</strong>、等しく分けたあとに残るものです。</p>
+<div class="good-to-know">
+<p><code>INT</code>
+はいつも、ひとつ<em>下の</em>整数へ向かいます。負の数では、下とは0から遠ざかる方向です。だから
+<code>INT(-2.5)</code>
+は−2ではなく−3です。また、いちばん<em>近い</em>整数に四捨五入したいときは、先に0.5を足します：<code>INT(2.5 + .5)</code>
+は3になります。</p>
+</div>
+<h2 id="レッスン-3.4-サイコロをふる">レッスン 3.4 — サイコロをふる</h2>
+<p><strong>目標：</strong>
+C64にランダムな数を選ばせ、それをサイコロの目にする。</p>
+<p><strong>イメージ：</strong>
+アイテムのドロップ、クリティカルヒット、サイコロがあるゲームには、どれも乱数を作る仕組みが入っています。C64にもあって、それを
+<code>RND</code> といいます。</p>
+<p><strong>やってみよう。</strong> これを何回か入力しましょう。</p>
+<pre><code><span class="ln">? RND(1)</span></code></pre>
+<p>毎回、<code>.185564016</code>
+のような、0と1の間の違う数が出ます。ちょうど1になることはありません。</p>
+<p><strong>サイコロを作る。</strong>
+サイコロには、1から6までの整数が必要です。一歩ずつ作り、それぞれの段階の範囲を紙の上で求めましょう。</p>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>出る数の範囲</th>
+<th>なぜか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RND(1)</code></td>
+<td>0から1まで（1は含まない）</td>
+<td>それがRNDの出す数だから</td>
+</tr>
+<tr>
+<td><code>RND(1)*6</code></td>
+<td>0から6まで（6は含まない）</td>
+<td>6倍大きくなるから</td>
+</tr>
+<tr>
+<td><code>INT(RND(1)*6)</code></td>
+<td>0から5までの整数</td>
+<td>INTが小数の部分を捨てるから</td>
+</tr>
+<tr>
+<td><code>INT(RND(1)*6)+1</code></td>
+<td>1から6までの整数</td>
+<td>1を足すので、1から始まるから</td>
+</tr>
+</tbody>
+</table>
+<p><strong>予想してから</strong>、サイコロを何回かふってみましょう。</p>
+<pre><code><span class="ln">? INT(RND(1)*6)+1</span></code></pre>
+<p>答えはどれも、1から6までの整数です。6を20に変えれば、テーブルゲームで使う20面のサイコロのできあがりです。</p>
+<h2 id="レッスン-3.5-ランダムの秘密">レッスン 3.5 — ランダムの秘密</h2>
+<p><strong>目標：</strong>
+C64での「ランダム」が本当は何を意味するのかを知る。</p>
+<p><strong>予想しよう。</strong>
+コースサイトで<strong>C64をリセット</strong>を押します（または、C64の電源を切って入れ直します）。それから、こう入力します。</p>
+<pre><code><span class="ln">? RND(1)</span></code></pre>
+<p>その数を書き留めましょう。もう一度リセットして、同じ行を入力します。RETURNキーを押す前に予想しましょう。今度は違う数になるでしょうか？</p>
+<p><strong>なぜそうなるのか。</strong>
+毎回まったく同じ数です。C64のランダムな数は、本当のランダムではありません。レシピから作られているのです。それぞれの数は、ひとつ前の数から求められます。リセットのあと、レシピはいつも同じところから始まるので、「ランダム」な数はいつも同じ順番で出てくるのです。</p>
+<p>最初のページの迷路を覚えていますか？
+止めてからもう一度実行すると違う迷路になるのは、レシピが前の続きから進むからです。でも、リセットした直後の最初の迷路は、いつも同じなのです。</p>
+<p><strong>直し方。</strong>
+毎回違うところからレシピを始めるには、C64の時計を混ぜます。<code>TI</code>
+はC64の電源が入ってからの時間を数えていて、同じになることはまずありません。</p>
+<pre><code><span class="ln">X = RND(-TI)</span>
+<span class="ln">? RND(1)</span></code></pre>
+<p><code>RND</code>
+の中の負の数は、その数からレシピを始め直すように伝えます。<code>TI</code>
+は毎回違うので、始まるところも毎回違います。実行するたびに違ってほしいプログラムでは、最初に
+<code>X = RND(-TI)</code> を入れましょう。</p>
+<div class="good-to-know">
+<p>くり返せる「ランダム」な数は欠点ではありません。ゲームを作る人は、わざとそれを使うこともあります。ゲームで「シード」を入力すると友だちと同じ世界が手に入るのは、まさにこの考え方です。同じ始まりからは、同じ「ランダム」な世界が生まれるのです。</p>
+</div>
+<h2 id="練習問題-3">練習問題</h2>
+<ol type="1">
+<li><strong>モンスターを評価する。</strong>
+ポケモンGOのようなモンスター集めのゲームでは、どのモンスターにも、攻撃、防御、HPという3つの隠れた能力値があり、それぞれ0から15です。評価は45点満点中の合計を、パーセントで表したものです。13、14、15を
+<code>AT</code>、<code>DF</code>、<code>HP</code> に入れましょう。まず
+<code>? AT+DF+HP/45*100</code>
+が何を表示するか予想してから入力し、なぜ間違っているのか説明しましょう。かっこで直してから、<code>INT</code>
+を使って評価をいちばん近い整数のパーセントに四捨五入します。</li>
+<li><strong>戦利品を分ける。</strong>
+宝石が250個、プレイヤーが4人です。変数と <code>INT</code>
+を使って、ひとりがいくつずつもらえて、宝箱にいくつ残るかを表示しましょう。</li>
+<li><strong>一歩ずつ作る。</strong> まず、<code>? INT(RND(1)*6)+1</code>
+を何回か入力しましょう。これがサイコロひとつです。次に、1回目の目を
+<code>D1</code> に、もう1回の目を <code>D2</code>
+に入れ、両方の目とその合計を、言葉と箱を混ぜて表示するプログラムを書きます。最後に、プログラムの最初の行に
+<code>X = RND(-TI)</code>
+を加えて、リセットのたびに違う目が出るようにします。C64のページでスロットに保存しましょう。</li>
+</ol>
+<h2 id="クイズ-3">クイズ</h2>
+<ol type="1">
+<li><code>? 2+3*4</code> は何を表示しますか？ (a) 20 (b) 14 (c) 24 (d)
+9</li>
+<li><code>? INT(9.99)</code> は何を表示しますか？ (a) 10 (b) 9.99 (c) 9
+(d) エラー</li>
+<li>1から6までの整数になるのはどれですか？ (a) <code>RND(6)</code> (b)
+<code>INT(RND(1)*6)</code> (c) <code>RND(1)*6+1</code> (d)
+<code>INT(RND(1)*6)+1</code></li>
+<li><code>? 10/0</code> はどうなりますか？ (a) 0を表示する (b)
+10を表示する (c) <code>?DIVISION BY ZERO  ERROR</code> (d)
+C64がリセットされる</li>
+<li>リセットした直後、<code>? RND(1)</code> は… (a) 毎回同じ数になる (b)
+毎回違う数になる (c) いつも0になる (d) エラーになる</li>
 </ol>
 </main>
 </body>
