@@ -99,14 +99,31 @@ NEW
 10 INPUT "COINS";C
 20 INPUT "FRIENDS";F
 30 PRINT "EACH GETS";INT(C/F)
+40 PRINT "LEAVING";C-INT(C/F)*F;"ON THE TABLE"
 RUN
 ```
 
-With `100` coins and `3` friends, it says `EACH GETS 33`. It works, but only if people answer the way you expect.
+**Why line 40?** Remember dividing with a remainder in school? 100 ÷ 3 is 33, remainder 1. If the program only shares out the 33s, that last coin just disappears, and someone will put it in their pocket! Line 40 works out what's left: `INT(C/F)*F` is how many coins were handed out (33 each, times 3 friends, is 99), and taking that away from all the coins (100 − 99) leaves 1.
 
-**Your challenge:** break it. Run it again and again, and try every kind of answer you can think of. Some answers make the C64 stop with an error. Others are worse: the program carries on happily and gives an answer that makes no sense. Here's one to start you off: try `0` friends. You'll see `EACH GETS`, then `?DIVISION BY ZERO  ERROR IN 30`.
+**The testing list.** Testers don't just poke at a program. They work through a list, and for each test they write down what *should* happen **before** they run it. Copy this list into your notebook, work out each answer yourself, then run the program for each test and compare:
 
-**Organize it.** Keep a **bug list** in your notebook: for each break, write what you typed, what happened, and what *should* have happened. Programmers call this **testing**, and the best testers are the ones who try to break things on purpose. In Chapter 7 you'll learn how a program can check its answers before using them, and your bug list becomes a to-do list.
+| Test | Coins | Friends | Should say |
+| --- | --- | --- | --- |
+| 1 | 100 | 3 | `EACH GETS 33` and `LEAVING 1 ON THE TABLE` |
+| 2 | 1000 | 15 | `EACH GETS 66` and `LEAVING 10 ON THE TABLE` |
+| 3 | 200 | 0 | ? |
+| 4 | 101 | 2 | `EACH GETS 50` and `LEAVING 1 ON THE TABLE` |
+
+Here's what each test is for:
+
+- **Test 1, an ordinary case.** Check it by hand: 3 friends × 33 = 99 coins handed out, 1 left. The program agrees, so the test **passes**.
+- **Test 2, bigger numbers.** Same check: 15 × 66 = 990, so 10 are left. Big numbers catch mistakes that small ones can hide.
+- **Test 3, an impossible case.** You can't share coins among nobody, so what *should* happen? Certainly not this: `EACH GETS`, then `?DIVISION BY ZERO  ERROR IN 30`. Even though the answer was silly, a crash is a **failed** test: the program should have said something sensible instead. That goes in your bug list.
+- **Test 4, an odd number.** 101 coins between 2 friends is 50 each with 1 left. This test checks line 40 itself, the line most likely to have a mistake in it.
+
+**Your turn: break it.** The list above is just the start. Invent tests it doesn't cover, and try every kind of answer you can think of. Some answers make the C64 stop with an error; others are worse, because the program carries on happily and gives an answer that makes no sense. (Hint: what about a negative number of friends?) Add every new test to your list, with what should have happened.
+
+**Organize it.** Keep your **testing list** and a **bug list** in your notebook: for each break, write what you typed, what happened, and what *should* have happened. Programmers call this **testing**, and the best testers are the ones who try to break things on purpose. In Chapter 7 you'll learn how a program can check its answers before using them, and your bug list becomes a to-do list.
 
 **Notebook rule 5:** Before you call a program finished, try to break it. Write down every break you find.
 
