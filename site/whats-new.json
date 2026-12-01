@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-11-30",
+  "html": "<a href=\"/book/#chapter-4-words-as-data\">Chapter 4</a> is\n<strong>final</strong>: your testing and notes shaped it, so the amber\n“In testing” look is gone."
+ },
+ {
+  "date": "2026-11-30",
   "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>:\n<strong>Fix it</strong>, two ways (<code>ABS</code> corrects an answer,\n<code>IF</code> refuses one), then <strong>test everything\nagain</strong>."
  },
  {
