@@ -34,6 +34,10 @@ jobs:
       - name: Public book (HTML + PDF) and the course site's workbook data
         run: python tools/build.py --student --pages
 
+      - name: Japanese edition (HTML + PDF), if its chapters exist
+        run: |
+          if ls book/ja/chapters/*.md >/dev/null 2>&1; then python tools/build.py --lang ja --student; fi
+
       - name: Reference (HTML + PDF)
         run: python tools/build_reference.py
 
@@ -50,6 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add docs site/content.json site/exercises.json site/whats-new.json
+          git add site/content-ja.json site/exercises-ja.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Build: book, PDF and reference from ${GITHUB_SHA::7}"
           git push

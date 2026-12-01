@@ -41,3 +41,23 @@ function is_editor(string $root): bool {
     $tok = (string)($_COOKIE['c64editor'] ?? '');
     return !empty($cfg['token']) && $tok !== '' && hash_equals($cfg['token'], $tok);
 }
+
+// ---- Language: the person's saved choice, else the browser's first preference ----
+function browser_lang(): string {
+    $first = strtolower(trim(explode(',', (string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? 'en'))[0]));
+    return str_starts_with($first, 'ja') ? 'ja' : 'en';
+}
+function user_lang(string $root): string {
+    $u = current_user();
+    if ($u !== null) {
+        $q = db($root)->prepare('SELECT lang FROM users WHERE name = ?'); $q->execute([$u]);
+        $l = (string)$q->fetchColumn();
+        if ($l === 'en' || $l === 'ja') return $l;
+    }
+    return browser_lang();
+}
+// A data file in the person's language when it exists: content.json -> content-ja.json.
+function lang_file(string $root, string $base): string {
+    $f = "$root/site/$base-" . user_lang($root) . ".json";
+    return (user_lang($root) !== 'en' && is_file($f)) ? $f : "$root/site/$base.json";
+}

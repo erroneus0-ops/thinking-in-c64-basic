@@ -19,7 +19,18 @@ def plain(md):
     md = re.sub(r"`([^`]*)`", r"\1", md)
     return md.strip()
 
-def extract_content(chapters):
+# Structure markers per language: the book's headings and answer lines, as written in each edition.
+MARK = {
+    "en": {"chapter": r"^# Chapter (\d+): (.+)$", "lesson": r"^## Lesson (\d+\.\d+) — (.+)$", "exercises": "## Exercises",
+           "quiz": "## Quiz", "answer": r"\*\*Answer: ([a-d])\*\*", "program": r"\bslot\b|lines by tens",
+           "before": "Before you begin", "practice": "Free practice", "ex_title": "Chapter {c}, exercise {e}",
+           "ex_title0": "Before you begin, exercise {e}"},
+    "ja": {"chapter": r"^# 第(\d+)章：(.+)$", "lesson": r"^## レッスン (\d+\.\d+) — (.+)$", "exercises": "## 練習問題",
+           "quiz": "## クイズ", "answer": r"\*\*答え: ([a-d])\*\*", "program": r"スロット|10おき",
+           "before": "はじめに", "practice": "自由練習", "ex_title": "第{c}章 練習{e}", "ex_title0": "はじめに 練習{e}"},
+}
+
+def extract_content(chapters, lang="en"):
     """Pull lessons, exercises and quizzes out of the chapter files for the course site.
     Writes site/content.json (the server grades quizzes from it; answers never go to the page)."""
     out = []
@@ -27,12 +38,13 @@ def extract_content(chapters):
         if path.stem.startswith("9"):   # appendices: reference pages, no lessons or quizzes
             continue
         text = path.read_text(encoding="utf-8")
-        m = re.search(r"^# Chapter (\d+): (.+)$", text, re.M)
+        M = MARK[lang]
+        m = re.search(M["chapter"], text, re.M)
         if m:
             n, title = int(m.group(1)), m.group(2).strip()
-            lessons = [{"id": a, "title": b.strip()} for a, b in re.findall(r"^## Lesson (\d+\.\d+) — (.+)$", text, re.M)]
+            lessons = [{"id": a, "title": b.strip()} for a, b in re.findall(M["lesson"], text, re.M)]
         else:  # opening pages: one "lesson" per file, as chapter 0
-            n, title = 0, "Before you begin"
+            n, title = 0, M["before"]
             h = re.search(r"^# (.+)$", text, re.M)
             lessons = [{"id": path.stem, "title": h.group(1).strip()}] if h else []
         ch = next((c for c in out if c["n"] == n), None)
@@ -40,7 +52,7 @@ def extract_content(chapters):
             ch = {"n": n, "title": title, "status": chapter_status(text), "lessons": [], "exercises": [], "quiz": []}
             out.append(ch)
         ch["lessons"] += lessons
-        ex = re.search(r"^## Exercises\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        ex = re.search("^" + M["exercises"] + r"\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         if ex:
             for num, body in re.findall(r"^(\d+)\. (.+?)(?=^\d+\. |\Z)", ex.group(1), re.M | re.S):
                 t = re.match(r"\*\*(.+?)\*\*\s*(.*)", body.strip(), re.S)
@@ -50,7 +62,7 @@ def extract_content(chapters):
                 # fresh on the course site, instead of showing answers to a different question.
                 fp = hashlib.sha1((title + "|" + ex_text).encode("utf-8")).hexdigest()[:6]
                 # Exercises that ask for a program get a save-slot check on the workbook page.
-                program = bool(re.search(r"\bslot\b|lines by tens", ex_text, re.I))
+                program = bool(re.search(M["program"], ex_text, re.I))
                 ch["exercises"].append({"n": int(num), "id": f"ex{num}-{fp}", "title": title, "text": ex_text,
                                         "program": program, "slot_id": f"ch{n:02d}-ex{num}"})
         # Questions from the editor to the beta tester: shown in the workbook only, never in the book.
@@ -61,26 +73,28 @@ def extract_content(chapters):
                 q_text = plain(body.strip())
                 fp = hashlib.sha1(q_text.encode("utf-8")).hexdigest()[:6]
                 ch["questions"].append({"n": int(num), "id": f"ask:{num}-{fp}", "text": q_text})
-        qz = re.search(r"^## Quiz\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        qz = re.search("^" + M["quiz"] + r"\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         if qz:
             for num, body in re.findall(r"^(\d+)\. (.+?)(?=^\d+\. |\Z)", qz.group(1), re.M | re.S):
-                ans = re.search(r"\*\*Answer: ([a-d])\*\*", body)
-                body = re.sub(r"\s*\*\*Answer: [a-d]\*\*", "", body).strip()
+                ans = re.search(M["answer"], body)
+                body = re.sub(r"\s*" + M["answer"].replace("([a-d])", "[a-d]"), "", body).strip()
                 parts = re.split(r"\s*\(([a-d])\)\s*", body)
                 question, opts = parts[0], parts[1:]
                 options = [{"letter": opts[i], "text": plain(opts[i + 1]).rstrip(".")} for i in range(0, len(opts), 2)]
                 ch["quiz"].append({"n": int(num), "question": plain(question), "options": options,
                                    "answer": ans.group(1) if ans else None})
-    (ROOT / "site" / "content.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
-    print("wrote", ROOT / "site" / "content.json")
+    tail = "" if lang == "en" else f"-{lang}"
+    (ROOT / "site" / f"content{tail}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("wrote", ROOT / "site" / f"content{tail}.json")
     # The C64 page's exercise picker: free practice, then every exercise from Chapter 2 on
     # (Chapter 1 works in direct mode, so it has no programs to submit).
-    picker = [{"id": "practice", "title": "Free practice"}] + [
+    picker = [{"id": "practice", "title": M["practice"]}] + [
         {"id": f"ch{c['n']:02d}-ex{e['n']}",
-         "title": (f"Before you begin, exercise {e['n']}" if c["n"] == 0 else f"Chapter {c['n']}, exercise {e['n']}") + f": {e['title']}"}
+         "title": (M["ex_title0"] if c["n"] == 0 else M["ex_title"]).format(c=c["n"], e=e["n"]) + f": {e['title']}"}
         for c in out for e in c["exercises"] if c["n"] >= 2 or e.get("program")]
-    (ROOT / "site" / "exercises.json").write_text(json.dumps(picker, indent=1, ensure_ascii=False), encoding="utf-8")
-    write_whats_new()
+    (ROOT / "site" / f"exercises{tail}.json").write_text(json.dumps(picker, indent=1, ensure_ascii=False), encoding="utf-8")
+    if lang == "en":
+        write_whats_new()
 
 def write_whats_new():
     """book/whats-new.md -> site/whats-new.json: dated entries for the course site's What's new page."""
@@ -150,43 +164,48 @@ def main():
     ap.add_argument("--student", action="store_true", help="remove quiz answers")
     ap.add_argument("--no-pdf", action="store_true", help="skip the PDF")
     ap.add_argument("--pages", action="store_true", help="write to docs/ for GitHub Pages")
+    ap.add_argument("--lang", default="en", choices=["en", "ja"], help="ja: the Japanese edition (book/ja/ -> docs/ja/)")
     args = ap.parse_args()
+    ja = args.lang == "ja"
 
-    chapters = sorted((ROOT / "book" / "chapters").glob("*.md"))
-    extract_content(chapters)
+    chapters = sorted((ROOT / "book" / ("ja/chapters" if ja else "chapters")).glob("*.md"))
+    extract_content(chapters, args.lang)
     text = "\n\n".join(with_testing_theme(without_tester_questions(p.read_text(encoding="utf-8"))) for p in chapters)
     if args.student:
-        text = re.sub(r"\s*\*\*Answer: [a-d]\*\*", "", text)
+        text = re.sub(r"\s*" + MARK[args.lang]["answer"].replace("([a-d])", "[a-d]"), "", text)
     # Links to the reference volume work from the public book (site root) and the locked editor's page.
-    text = text.replace("%REF%", "reference/" if args.pages else "../reference/")
+    text = text.replace("%REF%", "reference/" if args.pages and not ja else "../reference/")
 
     edition = "Beta tester’s draft" if args.student else "Editor’s draft, with answers"
     suffix = "student" if args.student else "editor"
-    out = ROOT / ("docs" if args.pages else "build")
-    out.mkdir(exist_ok=True)
+    if ja:
+        edition = "日本語版"
+    out = ROOT / ("docs/ja" if ja else "docs" if args.pages else "build")
+    out.mkdir(parents=True, exist_ok=True)
 
     html = pypandoc.convert_text(
         text, "html5", format="markdown",
         extra_args=[
             "--standalone", "--toc", "--toc-depth=2",
             f"--template={ROOT / 'tools' / 'template.html'}",
-            f"--metadata=title:{TITLE}",
+            f"--metadata=title:{'C64 BASICで考える' if ja else TITLE}",
+            f"--metadata=lang:{args.lang}",
             f"--metadata=edition:{edition}",
             f"--metadata=date:{datetime.date.today():%b %d, %Y}",
             # The tour link appears only in the published HTML (the student page at the site's root,
             # and the editor's page, which is locked into docs/editor/).
-            f"--metadata=tourhref:{'tour/' if args.pages else '../tour/'}",
+            f"--metadata=tourhref:{'tour/' if args.pages and not ja else '../tour/'}",
         ],
     )
     html = mark_return_keys(html)
     html = wrap_testing_chapters(html)
-    html_path = out / ("index.html" if args.pages else f"book-{suffix}.html")
+    html_path = out / ("index.html" if args.pages or ja else f"book-{suffix}.html")
     html_path.write_text(html, encoding="utf-8")
     print("wrote", html_path)
 
     if not args.no_pdf:
         from weasyprint import HTML
-        pdf_path = out / ("thinking-in-c64-basic.pdf" if args.pages else f"book-{suffix}.pdf")
+        pdf_path = out / ("thinking-in-c64-basic-ja.pdf" if ja else "thinking-in-c64-basic.pdf" if args.pages else f"book-{suffix}.pdf")
         HTML(string=html, base_url=str(ROOT)).write_pdf(pdf_path)
         print("wrote", pdf_path)
 

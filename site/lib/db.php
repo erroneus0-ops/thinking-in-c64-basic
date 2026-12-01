@@ -82,6 +82,9 @@ function upgrade_tables(PDO $pdo): void {
             $pdo->exec("ALTER TABLE $t ADD COLUMN device TEXT NOT NULL DEFAULT ''");
         }
     }
+    if (!has_column($pdo, 'users', 'lang')) {   // the person's language: '' until first set, then 'en' or 'ja'
+        $pdo->exec("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT ''");
+    }
     if (!has_column($pdo, 'submissions', 'hidden')) {   // a slot the student moved out of the way (never deleted)
         $pdo->exec("ALTER TABLE submissions ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0");
     }

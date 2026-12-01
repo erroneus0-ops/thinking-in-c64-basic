@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="$if(lang)$$lang$$else$en$endif$">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>$title$</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
@@ -41,7 +41,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  font: 1.125rem/1.6 "Atkinson Hyperlegible", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
 }
 main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
 
@@ -90,6 +90,9 @@ pre.vars { border-style: dashed; }
 pre.output { border-color: var(--screen); border-width: 0.4rem; position: relative; padding-top: 1.6rem; }
 pre.output::before { content: "Output"; position: absolute; top: 0.35rem; left: 0.9rem; font: 700 0.7rem "Atkinson Hyperlegible", sans-serif;
   letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+:lang(ja) div.good-to-know::before { content: "知っておくと便利"; }
+:lang(ja) div.testing-banner::before { content: "テスト中"; }
+:lang(ja) pre.output::before { content: "出力"; }
 pre.diagram { background: var(--tint); color: var(--ink); border: 2px dashed var(--rule); font-weight: 500; }
 pre code { font: inherit; background: none; padding: 0; color: inherit; white-space: pre; }  /* never wrap a line of code: it would look like two lines */
 code { white-space: pre-wrap; font: 500 0.92em "IBM Plex Mono", Consolas, monospace; background: var(--tint); padding: 0.05em 0.3em; border-radius: 3px; }

@@ -62,6 +62,10 @@ if (str_starts_with($path, '/book/')) {
         require_once __DIR__ . '/lib/db.php';
         require_once __DIR__ . '/lib/who.php';
         log_visit(db($ROOT), '/book');
+        if (user_lang($ROOT) === 'ja' && is_file("$ROOT/docs/ja/index.html")) {   // Japanese readers get the Japanese edition
+            serve_from("$ROOT/docs", 'ja/index.html');
+            return true;
+        }
     }
     serve_from("$ROOT/docs", substr($path, 6));
     return true;

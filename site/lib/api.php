@@ -39,6 +39,7 @@ function handle_api(string $route, string $root): void {
             $pdo->prepare('INSERT OR IGNORE INTO users (name) VALUES (?)')->execute([$name]);
             $q = $pdo->prepare('SELECT name FROM users WHERE name = ?'); $q->execute([$name]);
             $name = $q->fetchColumn();   // same capitalisation as the first time it was used
+            $pdo->prepare("UPDATE users SET lang = ? WHERE name = ? AND lang = ''")->execute([browser_lang(), $name]);   // first sign-in: guess
             setcookie('c64user', $name, ['expires' => time() + 365 * 86400, 'path' => '/', 'samesite' => 'Lax']);
             $_COOKIE['c64user'] = $name;
             log_visit($pdo, 'sign in');
@@ -51,7 +52,15 @@ function handle_api(string $route, string $root): void {
             return;
         }
         if ($route === 'me' && $method === 'GET') {
-            json_out(['name' => current_user(), 'device' => $c['device']]);
+            json_out(['name' => current_user(), 'device' => $c['device'], 'lang' => user_lang($root)]);
+            return;
+        }
+        if ($route === 'lang' && $method === 'POST') {   // the language switch: saved with the person's name
+            $l = (string)((json_decode(file_get_contents('php://input'), true) ?: [])['lang'] ?? '');
+            if (!in_array($l, ['en', 'ja'], true)) { json_out(['error' => 'Unknown language.'], 400); return; }
+            if (current_user() === null) { json_out(['error' => 'Sign in first.'], 401); return; }
+            db($root)->prepare('UPDATE users SET lang = ? WHERE name = ?')->execute([$l, current_user()]);
+            json_out(['ok' => true, 'lang' => $l]);
             return;
         }
         if ($route === 'visits' && $method === 'GET') {
@@ -91,7 +100,7 @@ function handle_api(string $route, string $root): void {
 
         if ($route === 'exercises' && $method === 'GET') {
             header('Content-Type: application/json; charset=utf-8');
-            readfile("$root/site/exercises.json");
+            readfile(lang_file($root, 'exercises'));
             return;
         }
 
@@ -173,7 +182,7 @@ function handle_api(string $route, string $root): void {
         }
 
         // ---- Chapter work: content, quizzes, written responses ----
-        $content = fn() => json_decode(file_get_contents("$root/site/content.json"), true) ?: [];
+        $content = fn() => json_decode(file_get_contents(lang_file($root, 'content')), true) ?: [];
 
         if ($route === 'whats-new' && $method === 'GET') {
             $f = "$root/site/whats-new.json";

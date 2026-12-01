@@ -674,6 +674,17 @@ EDITOR'S PRINCIPLE (30 Nov): formatted (comma) input is for machine data; anythi
 untrusted until parsed and checked. Ch 5.5 has a PREVIEW only (problem named, fix promised); Ch 7 teaches
 the pattern: INPUT A$ as text, check (length, numeric, range), ask again, then VAL and accept.
 
+## Japanese edition (editor, 30 Nov: a ONE-OFF for his wife; not kept in step afterwards)
+
+Language is a personal setting: users.lang ('' until first sign-in, then guessed from the browser's
+Accept-Language; the header's 日本語 / English link saves the other one via POST /api/lang). /book/
+serves docs/ja/index.html to Japanese readers; the API serves content-ja.json / exercises-ja.json
+(lang_file()); quizzes grade against the same answer letters. Source: book/ja/chapters/*.md with
+JAPANESE STRUCTURE MARKERS: "# 第N章：title", "## レッスン N.N — title", "## 練習問題", "## クイズ",
+"**答え: a**" (tools/build.py MARK table). Build: python tools/build.py --lang ja --student (the workflow
+does it when book/ja exists). Code, keywords and C64 output stay English capitals. Tours, reference
+and the C64 stay English. Template: lang attribute, Noto Sans JP fallback, Japanese box labels.
+
 ## Editor's view access (editor's design)
 
 The host computer (REMOTE_ADDR 127.0.0.1 or ::1) is always the editor. Other devices need the
