@@ -156,6 +156,25 @@ id="toc-ベータテスターへのひとこと">ベータテスターへのひ�
 <li><a href="#練習問題" id="toc-練習問題">練習問題</a></li>
 <li><a href="#クイズ" id="toc-クイズ">クイズ</a></li>
 </ul></li>
+<li><a href="#第1章これが変数です"
+id="toc-第1章これが変数です">第1章：これが変数です</a>
+<ul>
+<li><a href="#レッスン-1.1-ラベル付きの箱"
+id="toc-レッスン-1.1-ラベル付きの箱">レッスン 1.1 —
+ラベル付きの箱</a></li>
+<li><a href="#レッスン-1.2-3種類の箱"
+id="toc-レッスン-1.2-3種類の箱">レッスン 1.2 — 3種類の箱</a></li>
+<li><a href="#レッスン-1.3-2文字のわな"
+id="toc-レッスン-1.3-2文字のわな">レッスン 1.3 — 2文字のわな</a></li>
+<li><a href="#レッスン-1.4-c64がすでに使っている言葉"
+id="toc-レッスン-1.4-c64がすでに使っている言葉">レッスン 1.4 —
+C64がすでに使っている言葉</a></li>
+<li><a href="#レッスン-1.5-整理しよう変数の辞書"
+id="toc-レッスン-1.5-整理しよう変数の辞書">レッスン 1.5 —
+整理しよう：変数の辞書</a></li>
+<li><a href="#練習問題-1" id="toc-練習問題-1">練習問題</a></li>
+<li><a href="#クイズ-1" id="toc-クイズ-1">クイズ</a></li>
+</ul></li>
 </ul>
 </details>
 <!-- status: final -->
@@ -334,6 +353,341 @@ BASICについてよく間違えます。たとえば、C64にはない <code>EL
 両方 (c) どちらでもない (d) C64</li>
 <li>レッスンごとのメモはどこに書きますか？ (a) C64の画面 (b)
 「章の課題」のページ (c) セーブスロット (d) 本</li>
+</ol>
+<!-- status: final -->
+<h1 id="第1章これが変数です">第1章：これが変数です</h1>
+<p>この章で学ぶことは2つです。ひとつは<strong>変数</strong>、つまりC64が数や言葉を覚えておく仕組みです。もうひとつは、変数についてのC64の<strong>ルール</strong>です。ルールの中にはちょっと変わったものがあり、いつかそのどれかにつまずくことになります。C64のプログラマーなら誰にでも起こることです。</p>
+<p>今はルールを覚える必要はありません。一度読んで、ここに書いてあることだけ覚えておいてください。あとで名前がうまく使えなかったり、数が思わぬところに入ったりしたら、この章に戻ってきて、どれかのルールで説明がつかないか確かめましょう。優れたプログラマーは何でも知っているわけではありません。どこを見ればいいかを知っているのです。</p>
+<p>この章では、命令を入力してRETURNキーを押すと、C64がすぐにそれを実行します。これを<strong>ダイレクトモード</strong>といいます。行番号は第2章まで必要ありません。</p>
+<h2 id="レッスン-1.1-ラベル付きの箱">レッスン 1.1 — ラベル付きの箱</h2>
+<p><strong>目標：</strong>
+コンピューターのメモリーに数を入れて、それを取り出す。</p>
+<p><strong>イメージ：</strong>
+廊下に並んだロッカーを思い浮かべてください。どのロッカーの扉にも名札が付いているので、全部を開けなくても目当てのロッカーが見つかります。ロッカーにはひとつずつ物が入っています。このようなラベル付きの箱を<strong>変数</strong>といいます。コンピューターのメモリーは、そんな箱がとても長く並んだものです。何千もの箱が、ひとつの棚に並んでいます。</p>
+<p>ビデオゲームをする人なら、変数はもう知っています。経験値は、XPというラベルの付いた箱です。クエストをクリアするたびに、ゲームはその箱を開けて報酬を足し、新しい合計を戻します。</p>
+<pre class="diagram"><code>     X           Y           K          &lt;- ラベル
+  +-----+     +-----+     +-----+
+  | 100 |     |  0  |     |  0  |       &lt;- 中身
+  +-----+     +-----+     +-----+
+=======================================  &lt;- 棚</code></pre>
+<p><strong>やってみよう。</strong>
+1行ずつ入力して、そのたびにRETURNキーを押します。</p>
+<pre><code><span class="ln">X = 100</span>
+<span class="ln">PRINT X</span></code></pre>
+<p>C64は <code>100</code>
+と答えます。Xというラベルの箱に100を入れ、それから中身を見せるように頼んだのです。</p>
+<p><strong>予想しよう。</strong>
+次の行を入力する前に、C64が何を表示すると思うか書き留めてください。それから試しましょう。</p>
+<pre><code><span class="ln">X = X + 25</span>
+<span class="ln">PRINT X</span>
+<span class="ln">PRINT Y</span></code></pre>
+<p><strong>なぜそうなるのか。</strong> ここでの <code>=</code>
+は「等しい」という意味ではありません。「入れる」という意味です。<code>X = X + 25</code>
+は、「箱Xの中を見て、25を足し、答えを箱Xに戻す」という意味です。だから、Xには今125が入っています。箱Yには一度も何も入れていないので、中身は0です。C64では、空の数の箱はいつも0から始まります。</p>
+<p>これはまさにクエストの報酬です。<code>X = X + 25</code>
+は、経験値が25増えるということです。</p>
+<p>それぞれの数の前にある空白に気づきましたか。C64は、マイナス記号がなくても、すべての数の前にマイナス記号のための場所を空けておきます。</p>
+<div class="good-to-know">
+<p>秘密を知りたいですか？ <code>PRINT</code>
+という単語をまるごと打つかわりに <code>?</code>
+と打っても、同じことがもっと早くできます。</p>
+<p><code>PRINT</code>
+は「〜は何？」という命令だと考えてください。たずねると、C64がそれが何なのかを答えてくれます。だから「Xの中身は何？」とたずねるには、こう入力できます。</p>
+<pre><code><span class="ln">? X</span></code></pre>
+<p>答えをもっとわかりやすくするには、後ろに言葉を付け足します。</p>
+<pre><code><span class="ln">? X &quot;XP&quot;</span></code></pre>
+<p>C64は <code>125 XP</code> と答えます。プログラムの中で <code>?</code>
+を使うと、<code>LIST</code> ではちゃんと <code>PRINT</code>
+と表示されます。C64にとっては同じ単語だからです。</p>
+</div>
+<h2 id="レッスン-1.2-3種類の箱">レッスン 1.2 — 3種類の箱</h2>
+<p><strong>目標：</strong>
+3種類の箱を知り、それぞれが違うことを確かめる。</p>
+<p><strong>イメージ：</strong>
+どの箱にも何でも入るわけではありません。コインの瓶には、数えて足せる量が入ります。封筒には、書かれたメッセージが入ります。2つのメッセージをコインのように足し合わせることはできませんし、メッセージをコインの瓶に入れても数えてはくれません。箱に入れられるものの種類を、その箱の<strong>データ型</strong>といいます。</p>
+<p><strong>やってみよう。</strong>
+同じ文字が、3つの別々の箱のラベルになれます。</p>
+<pre><code><span class="ln">G = 250</span>
+<span class="ln">G$ = &quot;GEMS FOUND&quot;</span>
+<span class="ln">G% = 7</span>
+<span class="ln">PRINT G;G$;G%</span></code></pre>
+<p>RETURNキーを押す前に、最後の行が何を表示するか<strong>予想しましょう</strong>。</p>
+<p><strong>なぜそうなるのか。</strong> C64は
+<code>250 GEMS FOUND 7</code>
+と答えます。ここには、どれもGというラベルの3つの別々の箱があります。ラベルの最後に付いた記号もラベルの一部で、それがC64に箱の種類を伝えます。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ラベルの形</th>
+<th>データ型</th>
+<th>入るもの</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G</code>、<code>SC</code>、<code>X1</code></td>
+<td>数</td>
+<td>小数を含む、どんな数でも</td>
+<td><code>G = 12.5</code></td>
+</tr>
+<tr>
+<td><code>G$</code>、<code>N$</code></td>
+<td>文字（<strong>文字列</strong>）</td>
+<td>文字、数字、記号を255個まで、引用符で囲んで</td>
+<td><code>G$ = "GEMS FOUND"</code></td>
+</tr>
+<tr>
+<td><code>G%</code>、<code>L%</code></td>
+<td>整数</td>
+<td>整数だけ。−32768から32767まで</td>
+<td><code>G% = 7</code></td>
+</tr>
+</tbody>
+</table>
+<p>（いろいろな言語のプログラマーは、このような整数を<strong>符号付き整数</strong>と呼びます。この本のあとのほうで、もっと詳しく説明します！）</p>
+<p><strong>言葉と箱を混ぜる。</strong>
+セミコロンは、ものを1行の上にくっつけます。引用符で囲んだ言葉と箱も、くっつけることができます。</p>
+<pre><code><span class="ln">S = 12</span>
+<span class="ln">PRINT &quot;LEVEL&quot;;S;&quot;CLEARED&quot;</span>
+<span class="ln">N$ = &quot;NOVA&quot;</span>
+<span class="ln">PRINT N$;&quot; SCORED&quot;;S;&quot;STARS&quot;</span></code></pre>
+<p>C64は <code>LEVEL 12 CLEARED</code> と
+<code>NOVA SCORED 12 STARS</code>
+と答えます。空白をよく見てください。数は両側に自分の空白を連れてきますが、言葉は連れてきません。だから
+<code>" SCORED"</code>
+は引用符の中で空白から始まっています。空白がなければ、NOVASCOREDになってしまいます。</p>
+<p><strong>予想してから、試しましょう。</strong></p>
+<pre><code><span class="ln">G = &quot;GEMS&quot;</span></code></pre>
+<p>C64は <code>?TYPE MISMATCH  ERROR</code>
+と答えます。数の箱にメッセージを入れようとしたからです。「タイプ・ミスマッチ（型の不一致）」とは、入れようとしたもののデータ型と、箱のデータ型が合わないという意味です。</p>
+<p><strong>確かめよう。</strong>
+整数の箱は、なかなか気むずかしいのです。これを試してみましょう。</p>
+<pre><code><span class="ln">G% = 9.99</span>
+<span class="ln">? G%</span>
+<span class="ln">G% = 50000</span></code></pre>
+<p>最初の答えは <code>9</code>
+です。整数の箱は、9.99を10に四捨五入するのではなく、小数点から後ろをただ切り捨てます。そして50000は、大きすぎて入らないので
+<code>?ILLEGAL QUANTITY  ERROR</code> になります。</p>
+<div class="good-to-know">
+<p>整数の箱がそんなに気むずかしいなら、なぜあるのでしょう？
+メモリーの場所を取らないからです。箱がひとつだけなら気になりませんが、この本のずっとあとで箱を長く並べるようになると、その差が大きくなります。</p>
+</div>
+<h2 id="レッスン-1.3-2文字のわな">レッスン 1.3 — 2文字のわな</h2>
+<p><strong>目標：</strong>
+C64の名前のルールを知る。変わったルールも含めて。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">SHIELD = 80</span>
+<span class="ln">SHOTS = 5</span>
+<span class="ln">PRINT SHIELD</span></code></pre>
+<p><strong>最後の行を実行する前に予想しましょう。</strong>
+たいていの人は80だと思います。</p>
+<p><strong>なぜか。</strong>
+C64は5と表示します。C64は変数の名前の<strong>最初の2文字</strong>しか読まないのです。コンピューターにとって、SHIELD（盾）もSHOTS（弾）も、どちらもただのSH、つまり同じ箱です。2行目が、何も言わずに80を置き換えてしまいました。何の警告もありません。これが絶対に起こらないようにする方法は、レッスン1.5で紹介します。</p>
+<p><strong>確かめよう。</strong>
+3つの名前の中身を、C64にたずねてみましょう。</p>
+<pre><code><span class="ln">? SHIELD</span>
+<span class="ln">? SHOTS</span>
+<span class="ln">? SH</span></code></pre>
+<p>3つとも <code>5</code> と答えます。名前は3つ、箱はひとつです。</p>
+<p>こう考えてください。C64は、<strong>2文字</strong>しか印刷できないラベルメーカーでラベルを作ります。SHIELDと書いたラベルを頼むと、機械はSHと印刷します。あとでSHOTSを頼むと、またSHと印刷します。こうして棚にはSHというラベルの箱がひとつだけになり、どちらの名前もその箱につながるのです。</p>
+<h2 id="レッスン-1.4-c64がすでに使っている言葉">レッスン 1.4 —
+C64がすでに使っている言葉</h2>
+<p><strong>目標：</strong>
+どの名前が使われているかを知り、安心して名前を選べるようにする。</p>
+<p><strong>イメージ：</strong>
+オンラインゲームのユーザー名です。登録しようとすると、すでに使われている名前があって、それは使わせてもらえません。C64には、自分のためにすでに使っている言葉が70ほどあります。<code>PRINT</code>、<code>GOTO</code>、<code>RUN</code>
+のような、C64の命令や関数です。プログラマーはこれを<strong>予約語</strong>と呼びます。<a
+href="../reference/#keyword-index">リファレンス</a>にすべて載っています。</p>
+<p><strong>予想しよう。</strong> これはうまくいくでしょうか？
+はいかいいえを書き留めてから、試してみましょう。</p>
+<pre><code><span class="ln">FORTUNE = 7</span></code></pre>
+<p><strong>なぜうまくいかないのか。</strong> C64は
+<code>?SYNTAX  ERROR</code>
+と答えます。RETURNキーを押すと、C64は自分の言葉を探しながら行を読みます。そして、名前の途中にあってもそれを見つけてしまうのです。FORTUNE（幸運）の中には、<code>FOR ... NEXT</code>
+のFORが隠れています。C64はFORを見つけ、残りの意味がわからなくなってしまうのです。</p>
+<p>直し方は簡単です。言葉が隠れていない名前を選べばいいのです。<code>LUCK = 7</code>
+は動きますし、<code>LK = 7</code> も動きます。</p>
+<p>良さそうな名前の中にも、予約語が隠れているものがたくさんあります。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>隠れている言葉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FORTUNE（幸運）</td>
+<td>FOR</td>
+</tr>
+<tr>
+<td>DEFENSE（防御）</td>
+<td>DEF</td>
+</tr>
+<tr>
+<td>VALUE（値）</td>
+<td>VAL</td>
+</tr>
+<tr>
+<td>TOKEN（トークン）</td>
+<td>TO</td>
+</tr>
+<tr>
+<td>DIFFICULTY（難しさ）</td>
+<td>IF</td>
+</tr>
+<tr>
+<td>GOLD（金）</td>
+<td>GO</td>
+</tr>
+<tr>
+<td>POINTS（得点）</td>
+<td>INT</td>
+</tr>
+<tr>
+<td>BONUS（ボーナス）</td>
+<td>ON</td>
+</tr>
+<tr>
+<td>SCORE（スコア）</td>
+<td>OR</td>
+</tr>
+<tr>
+<td>FRIEND（友だち）</td>
+<td>END</td>
+</tr>
+<tr>
+<td>STATUS（状態）</td>
+<td>ST</td>
+</tr>
+<tr>
+<td>TIME（時間）</td>
+<td>TI</td>
+</tr>
+</tbody>
+</table>
+<p>このリストを見ると、名前選びは地雷原のように思えるかもしれません。でも、そうではありません。3つの事実が、それを地図に変えてくれます。</p>
+<ol type="1">
+<li><strong>引用符の中では、何も予約されていません。</strong>
+<code>PRINT "FORTUNE, DEFENSE AND VALUE"</code>
+はちゃんと動きます。C64が自分の言葉を探すのは、引用符の外だけです。</li>
+<li><strong>たいていは、すぐにわかります。</strong>
+予約語が中に入った名前は、RETURNキーを押した瞬間にエラーで止まることがほとんどなので、直して先へ進めます。（ひとつだけずるい例外があります。下の囲みを見てください。）</li>
+<li><strong>2文字の名前は安全です。例外は8つだけ。</strong>
+どうせC64は名前の最初の2文字しか読みませんし、使われている組み合わせは8つしかありません。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>使われている組み合わせ</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IF、ON、OR、TO、GO、FN</td>
+<td>それ自体が予約語だから</td>
+</tr>
+<tr>
+<td>ST、TI</td>
+<td>C64自身の箱だから（STはディスクやテープについて報告し、TIは時計です）</td>
+</tr>
+</tbody>
+</table>
+<p>ほかの2文字なら、予約語が入ることは絶対にありません。XP、HP、SH、LK、GM：どれも安全です。</p>
+<div class="good-to-know">
+<p>これがずるい例外です。<code>TITLE$</code>（タイトル）のような名前はTIで始まるので、C64にとっては
+<code>TI$</code>、つまり時・分・秒で表した時計になります。<code>TITLE$ = "MY GAME"</code>
+は <code>?ILLEGAL QUANTITY  ERROR</code>
+になるので、少なくとも警告はしてくれます。でも
+<code>TITLE$ = "120000"</code>
+は何のエラーも出さず、黙って時計を12:00:00に合わせてしまいます。TIやSTで始まる名前は、完全に避けるのがいちばんです。</p>
+</div>
+<p>名前のルールのまとめです。</p>
+<ul>
+<li>名前は文字で始まります。そのあとには文字と数字が使えます。</li>
+<li>意味を持つのは最初の2文字と、データ型を決める <code>$</code> や
+<code>%</code> だけです。</li>
+<li>名前の中に予約語が入っていてはいけません。</li>
+<li>2文字の名前はいつでも安全です。ただしIF、ON、OR、TO、GO、FN、ST、TIは除きます。</li>
+</ul>
+<h2 id="レッスン-1.5-整理しよう変数の辞書">レッスン 1.5 —
+整理しよう：変数の辞書</h2>
+<p><strong>目標：</strong>
+この本のすべてのプログラムをきちんと保つための習慣を始める。</p>
+<p>2つの名前がぶつかっても、C64は警告してくれません。だから、プログラムで使うすべての変数を書いたリストが必要です。これが<strong>変数の辞書</strong>です。プログラマー・ノートに、こんなページを作りましょう（どんな紙のノートでもかまいません。ノートが手に入るまでは、紙一枚でも十分です）。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>データ型</th>
+<th>中身</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X</code></td>
+<td>数</td>
+<td>もらった経験値</td>
+<td>125</td>
+</tr>
+<tr>
+<td><code>N$</code></td>
+<td>文字</td>
+<td>プレイヤーの名前</td>
+<td>NOVA</td>
+</tr>
+<tr>
+<td><code>CS</code></td>
+<td>数</td>
+<td>所持金（ドル）</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ノートのルール1：</strong>
+新しい変数を使う前に、辞書に書きましょう。最初の2文字がすでにある名前と同じだったり、使われている8つの組み合わせのどれかだったりしたら、別の名前を選びます。短い名前でかまいません。その意味を書いておくのが辞書なのです。</p>
+<p>箱に量を入れるときは、その<strong>単位</strong>も辞書に書きましょう。CSはドルでの金額でしょうか、それともセントでしょうか？
+75という数は、どちらかによってまったく違う意味になります。この本のあとのほうでは、お金はいつもセントで記録します。それを書いておく場所が辞書です。</p>
+<div class="good-to-know">
+<p>1999年、マーズ・クライメート・オービターという探査機が火星で行方不明になりました。あるチームのプログラムはエンジンの力をある単位で計算し、別のチームのプログラムはその数を違う単位として読んでいました。数はどれも正しかったのです。ただ、どの単位なのかを誰も書いていませんでした。</p>
+</div>
+<h2 id="練習問題-1">練習問題</h2>
+<ol type="1">
+<li><strong>入力して予想する。</strong>
+ゲームの2つのラウンドで取った得点を、2つの変数に入れましょう。合計を表示する前に、それがいくつになるか書き留めます。</li>
+<li><strong>直す。</strong>
+次の命令はうまく動きません。問題を2つとも見つけ、それぞれを1文で説明し、直しましょう：<code>ARMOR = 30</code>、それから
+<code>ENDURANCE = ARMOR * 2</code>。</li>
+<li><strong>作る。</strong>
+変数を3つ使います。好きなゲームの中の場所の名前、そこに隠されている宝の数、いちばんの宝の名前です。レッスン1.2のように言葉と箱を混ぜて、それについての文をひとつC64に表示させましょう。先に3つとも、データ型と一緒に変数の辞書に書いておきます。</li>
+</ol>
+<h2 id="クイズ-1">クイズ</h2>
+<ol type="1">
+<li><code>X = 4</code> のあとに <code>X = X * 5</code>
+とすると、<code>PRINT X</code> は何を表示しますか？ (a) 4 (b) 9 (c) 20
+(d) エラー</li>
+<li><code>G% = 9.99</code> のあと、<code>PRINT G%</code>
+は何を表示しますか？ (a) 9.99 (b) 10 (c) 9 (d) エラー</li>
+<li>GOOD JOBという言葉を入れられる変数はどれですか？ (a) <code>W</code>
+(b) <code>W%</code> (c) <code>W$</code> (d) どれでも</li>
+<li>いつでも安全な名前はどれですか？ (a) <code>DEFENSE</code> (b)
+<code>HP</code> (c) <code>TO</code> (d) <code>STARS</code></li>
+<li>あるプログラムがMAGICとMANAを使っています。何がおかしくなりますか？
+(a) 何も (b) 2つでひとつの箱、MAを使ってしまう (c) MANAは命令だから (d)
+<code>?TYPE MISMATCH  ERROR</code></li>
 </ol>
 </main>
 </body>
