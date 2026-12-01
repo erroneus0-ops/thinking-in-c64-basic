@@ -1,0 +1,165 @@
+[
+ {
+  "n": 0,
+  "title": "はじめに",
+  "status": "final",
+  "lessons": [
+   {
+    "id": "00-0-foreword",
+    "title": "まえがき"
+   },
+   {
+    "id": "00-a-maze-in-two-lines",
+    "title": "2行で描く迷路"
+   },
+   {
+    "id": "00-how-this-book-works",
+    "title": "この本の使い方"
+   }
+  ],
+  "exercises": [
+   {
+    "n": 1,
+    "id": "ex1-7ee9d9",
+    "title": "場所を空ける。",
+    "text": "10 PRNT \"READY\" と入力してRETURNキーを押します。次に、行を打ち直さず*に*、抜けた文字を直しましょう。カーソルを N の上に移動し、Insertキーを押して I を入力し、RETURNキーを押します。LIST と RUN で確かめましょう。",
+    "program": false,
+    "slot_id": "ch00-ex1"
+   },
+   {
+    "n": 2,
+    "id": "ex2-6d76bc",
+    "title": "保存、リセット、ロード。",
+    "text": "練習問題1のプログラムをスロットに保存します（練習リストで「はじめに 練習2」を選びます）。C64をリセットを押してから、スロットのロードボタンでプログラムを戻し、実行しましょう。",
+    "program": true,
+    "slot_id": "ch00-ex2"
+   },
+   {
+    "n": 3,
+    "id": "ex3-645d27",
+    "title": "上手に聞く。",
+    "text": "「行き詰まったら」の4つのステップに従って、この本の内容について無料のAIにひとつ質問してみましょう。した質問、もらったヒント、そしてC64が同じ答えだったかどうかを書き留めます。",
+    "program": false,
+    "slot_id": "ch00-ex3"
+   }
+  ],
+  "quiz": [
+   {
+    "n": 1,
+    "question": "コードの行の最後にある↵は何を意味しますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "↵の記号を入力する"
+     },
+     {
+      "letter": "b",
+      "text": "RETURNキーを押す"
+     },
+     {
+      "letter": "c",
+      "text": "行が次の段に続く"
+     },
+     {
+      "letter": "d",
+      "text": "何も意味しない"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 2,
+    "question": "残しておきたいプログラムを入力しました。リセットを押す前に何をすべきですか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "NEWと入力する"
+     },
+     {
+      "letter": "b",
+      "text": "画面をクリアする"
+     },
+     {
+      "letter": "c",
+      "text": "新しいスロットに保存する"
+     },
+     {
+      "letter": "d",
+      "text": "何もしない"
+     }
+    ],
+    "answer": "c"
+   },
+   {
+    "n": 3,
+    "question": "行の中の単語に文字がひとつ抜けています。いちばん早い直し方は？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "カーソルをその場所に置き、Insertキーを押して文字を入力する"
+     },
+     {
+      "letter": "b",
+      "text": "行全体を打ち直す"
+     },
+     {
+      "letter": "c",
+      "text": "画面をクリアする"
+     },
+     {
+      "letter": "d",
+      "text": "LISTと入力する"
+     }
+    ],
+    "answer": "a"
+   },
+   {
+    "n": 4,
+    "question": "AIが ELSE を使うように言い、C64は ?SYNTAX  ERROR と答えました。正しいのはどちら？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "AI"
+     },
+     {
+      "letter": "b",
+      "text": "両方"
+     },
+     {
+      "letter": "c",
+      "text": "どちらでもない"
+     },
+     {
+      "letter": "d",
+      "text": "C64"
+     }
+    ],
+    "answer": "d"
+   },
+   {
+    "n": 5,
+    "question": "レッスンごとのメモはどこに書きますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "C64の画面"
+     },
+     {
+      "letter": "b",
+      "text": "「章の課題」のページ"
+     },
+     {
+      "letter": "c",
+      "text": "セーブスロット"
+     },
+     {
+      "letter": "d",
+      "text": "本"
+     }
+    ],
+    "answer": "b"
+   }
+  ],
+  "questions": []
+ }
+]

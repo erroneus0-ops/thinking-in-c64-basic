@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C64 BASICで考える</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f8fb;
+  --ink: #1d2142;
+  --muted: #5a5f80;
+  --rule: #d7d9e6;
+  --accent: #40318d;        /* C64 blue */
+  --tint: #ebe9f8;
+  --screen: #40318d;        /* C64 screen blue */
+  --screen-text: #c4bdf7;   /* brightened C64 light blue, for legibility */
+  --screen-frame: #7869c4;  /* C64 light blue border */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #17162a; --ink: #e6e4f6; --muted: #a9a6c9; --rule: #34325a;
+    --accent: #a99ff0; --tint: #26244a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17162a; --ink: #e6e4f6; --muted: #a9a6c9; --rule: #34325a;
+  --accent: #a99ff0; --tint: #26244a;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 "Atkinson Hyperlegible", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+}
+main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+.edition { color: var(--muted); font-size: 0.875rem; margin: 0 0 2.5rem; }
+.book-title { font-weight: 700; font-size: 2.6rem; line-height: 1.05; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+
+.tour-link { margin: 0.75rem 0 1.75rem; }
+.tour-link a { display: block; padding: 0.7rem 0.9rem; border-radius: 8px; background: var(--tint);
+  color: var(--ink); text-decoration: none; border-left: 4px solid var(--accent); }
+.tour-link span { color: var(--accent); font-weight: 700; white-space: nowrap; }
+details.toc { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; margin-bottom: 3rem; }
+details.toc summary { cursor: pointer; font-weight: 700; }
+details.toc ul { padding-left: 1.1rem; margin: 0.5rem 0 0; }
+details.toc li { margin: 0.2rem 0; }
+details.toc ul ul { font-size: 0.95rem; }
+
+h1 { font-size: 2rem; line-height: 1.15; margin: 4rem 0 1rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 2.75rem 0 0.75rem; padding-top: 1rem; border-top: 3px solid var(--accent); }
+p, ul, ol { margin: 0 0 1rem; }
+li { margin: 0.25rem 0; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+strong { font-weight: 700; }
+
+/* Code typed into the C64 looks like the C64 screen */
+pre {
+  background: var(--screen);
+  color: var(--screen-text);
+  border: 0.75rem solid var(--screen-frame);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  font: 600 0.95rem/1.45 "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+/* A RETURN keycap after each line to type: press RETURN (Enter) at the end of every line */
+pre code .ln::after { content: "\21B5"; display: inline-block; margin-left: 0.6em; padding: 0 0.3em;
+  font: 400 0.9em/1.15 "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols", "Arial Unicode MS", sans-serif;
+  border: 1px solid currentColor; border-radius: 3px; opacity: 0.75; vertical-align: 0.05em; }
+/* Diagrams are pictures, not something to type */
+/* Code must never be reshaped: no ligatures (an IJ ligature once made "GHIJKL" read as "GHUKL"). */
+pre, code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; }
+/* Reference blocks that are read, not typed: syntax, variables used, and the C64's output */
+pre.syntax, pre.vars { background: var(--tint); color: var(--ink); border: 1.5px solid var(--rule); font-weight: 500; }
+pre.vars { border-style: dashed; }
+pre.output { border-color: var(--screen); border-width: 0.4rem; position: relative; padding-top: 1.6rem; }
+pre.output::before { content: "Output"; position: absolute; top: 0.35rem; left: 0.9rem; font: 700 0.7rem "Atkinson Hyperlegible", sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+:lang(ja) div.good-to-know::before { content: "知っておくと便利"; }
+:lang(ja) div.testing-banner::before { content: "テスト中"; }
+:lang(ja) pre.output::before { content: "出力"; }
+pre.diagram { background: var(--tint); color: var(--ink); border: 2px dashed var(--rule); font-weight: 500; }
+pre code { font: inherit; background: none; padding: 0; color: inherit; white-space: pre; }  /* never wrap a line of code: it would look like two lines */
+code { white-space: pre-wrap; font: 500 0.92em "IBM Plex Mono", Consolas, monospace; background: var(--tint); padding: 0.05em 0.3em; border-radius: 3px; }
+
+/* "Good to know" boxes: optional clarifying details, safe to skip on a first read */
+/* Chapters still in testing: amber, so it's obvious they may change */
+:root { --testing: #b45309; --testing-tint: #fff4e0; }
+@media (prefers-color-scheme: dark) { :root { --testing: #f0b35a; --testing-tint: #2e2414; } }
+div.testing { border-left: 5px solid var(--testing); padding-left: 1.25rem; }
+div.testing-banner { background: var(--testing-tint); border: 1.5px solid var(--testing); border-radius: 8px;
+  padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
+div.testing-banner::before { content: "In testing"; display: block; font-weight: 700; color: var(--testing); margin-bottom: 0.25rem; }
+div.testing-banner > :last-child { margin-bottom: 0; }
+.badge { display: inline-block; font-size: 0.5em; font-weight: 700; vertical-align: middle; letter-spacing: 0.02em;
+  padding: 0.15em 0.6em; border-radius: 999px; background: var(--testing); color: #fff; }
+@media (prefers-color-scheme: dark) { .badge { color: #2e2414; } }
+div.good-to-know { border-left: 4px solid var(--accent); background: var(--tint);
+  padding: 0.75rem 1rem; margin: 0 0 1.25rem; border-radius: 0 6px 6px 0; }
+div.good-to-know::before { content: "Good to know"; display: block; font-weight: 700;
+  color: var(--accent); margin-bottom: 0.25rem; }
+div.good-to-know > :last-child { margin-bottom: 0; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 1rem; max-width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--rule); }
+th { border-bottom: 2px solid var(--ink); }
+
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #40318d; --tint: #eee; }
+  details.toc, .tour-link { display: none; }
+  h1 { break-before: page; margin-top: 0; }
+  pre, table { break-inside: avoid; }
+  pre { font-size: 0.78rem; }   /* the page can't scroll, so make long lines fit */
+}
+@page { size: letter; margin: 2cm 2cm 2.2cm; }
+</style>
+</head>
+<body>
+<main>
+<p class="edition">日本語版, built Dec 01, 2026</p>
+<p class="book-title">C64 BASICで考える</p>
+<p class="tour-link"><a href="../tour/">New to the Commodore 64 and the emulator? <span>Take the quick tour →</span></a></p>
+<details class="toc">
+<summary>Contents</summary>
+<ul>
+<li><a href="#まえがき" id="toc-まえがき">まえがき</a></li>
+<li><a href="#行で描く迷路" id="toc-行で描く迷路">2行で描く迷路</a></li>
+<li><a href="#この本の使い方" id="toc-この本の使い方">この本の使い方</a>
+<ul>
+<li><a href="#自分のペースで"
+id="toc-自分のペースで">自分のペースで</a></li>
+<li><a href="#必要なもの" id="toc-必要なもの">必要なもの</a></li>
+<li><a href="#コードの読み方"
+id="toc-コードの読み方">コードの読み方</a></li>
+<li><a href="#レッスンの流れ"
+id="toc-レッスンの流れ">レッスンの流れ</a></li>
+<li><a href="#章の進め方" id="toc-章の進め方">章の進め方</a></li>
+<li><a href="#役に立つ道具" id="toc-役に立つ道具">役に立つ道具</a></li>
+<li><a href="#行き詰まったら"
+id="toc-行き詰まったら">行き詰まったら</a></li>
+<li><a href="#ベータテスターへのひとこと"
+id="toc-ベータテスターへのひとこと">ベータテスターへのひとこと</a></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a></li>
+<li><a href="#クイズ" id="toc-クイズ">クイズ</a></li>
+</ul></li>
+</ul>
+</details>
+<!-- status: final -->
+<h1 id="まえがき">まえがき</h1>
+<p>この本では、1982年のコンピューター「コモドール64」（C64）のプログラミングを学びます。ずいぶん変わった選択に思えるかもしれません。ポケットの中のスマートフォンは何千倍も高性能で、今のプログラミング言語はずっと多くのことを、ずっと簡単にこなせます。では、なぜここから始めるのでしょうか。</p>
+<p>それは、プログラミングの本質が言語ではなく、考え方にあるからです。優れたプログラマーは、何かを入力する前に、プログラムが何をすべきかを考え、仕事を小さな手順に分け、それぞれをどこに置くかを決めます。コードを書くのはそのあとです。<strong>計画し、整理し、それからコードを書く。</strong>
+この習慣は、これまでに作られたどのプログラミング言語でも同じように役立ちます。そして、それこそがこの本の本当のテーマです。</p>
+<p>C64はそれを学ぶのにぴったりの場所です。なぜなら、ほとんど手助けをしてくれないからです。C64のBASICは、間違いを直してくれませんし、プログラムを片付けてもくれませんし、名前を覚えておいてもくれません。プログラムが整理されているとしたら、それは<em>あなた</em>が整理したからです。大変そうに聞こえますが、それが狙いです。ここで身につける習慣は、すべて本物の習慣になります。</p>
+<p>今の言語は、もっと簡単で、もっと強力です。整理の多くを代わりにやってくれる道具もそろっています。でも、そういう言語から始めると、何百もの機能に一度に向き合うことになり、迷ってしまいがちです。土台がないと、その力に圧倒されてしまいます。土台があれば、新しい機能のひとつひとつに納得がいきます。「ああ、これは名前の付いたサブルーチンだ」「これはレコードだ。配列で作ったのと同じだ」と、何のためのものかがわかるからです。</p>
+<p>この本はそこを目指しています。最後には、本物のプログラムをいくつも作り上げているはずです。その中には、記録をディスクに保存する家計簿のようなプログラムもあります。その後、望むなら、同じ考え方を今の言語に持っていき、その家計簿を自分のスマートフォンで動くアプリにすることもできるでしょう。新しい言語は、新しい本になります。でも、考え方は一緒についてきます。そしてそれは、ゼロからのやり直しではなく、もうやり方を知っている仕事のために、より良い道具を手に入れるような感覚になるはずです。</p>
+<p>最後にひとつ。あなたは間違いをします。それもたくさん。プログラマーなら誰でもそうです。この本では、間違いは<strong>失敗ではなく、発見</strong>です。ひとつひとつの間違いが、機械の仕組みについて、そして自分の考え方について、何かを教えてくれます。</p>
+<p>では、見る価値のあるものから始めましょう。</p>
+<!-- status: final -->
+<h1 id="行で描く迷路">2行で描く迷路</h1>
+<p>何よりも先に、C64に見る価値のあることをさせてみましょう。</p>
+<p>C64の画面をクリックしてください。次の2行を、書いてあるとおりに入力し、それぞれの行の最後でRETURNキーを押します。Caps
+Lockはオフのままにしてください。普通の小文字で入力すれば、C64が大文字で表示してくれます。</p>
+<pre><code><span class="ln">10 PRINT CHR$(205.5 + RND(1));</span>
+<span class="ln">20 GOTO 10</span></code></pre>
+<p>次に、これを入力してRETURNキーを押します。</p>
+<pre><code><span class="ln">RUN</span></code></pre>
+<p>画面が迷路で埋まっていきます。一行、また一行と、止まることなく続きます。止めてからもう一度実行すると、違う迷路ができます。（「ランダム」という言葉には驚きが隠れています。第3章で、自分の手で見つけることになります。）</p>
+<p>止めるには<strong>RUN/STOP</strong>キーを押します。PCのキーボードでは<strong>Esc</strong>キーです。C64は
+<code>BREAK IN 10</code>（または <code>20</code>）と <code>READY.</code>
+と答えます。</p>
+<p>今はまるで魔法のように見えるでしょう。でも、魔法ではありません。どの部分にもちゃんと意味があり、この本でひとつずつ学んでいきます。</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>何をするか</th>
+<th>学ぶ章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10</code> と <code>20</code></td>
+<td>行番号：手順の順番</td>
+<td>第2章</td>
+</tr>
+<tr>
+<td><code>PRINT</code></td>
+<td>画面に何かを表示する</td>
+<td>第1章</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>次のものを同じ行に続ける</td>
+<td>第1章</td>
+</tr>
+<tr>
+<td><code>RND(1)</code></td>
+<td>ランダムな数を選ぶ</td>
+<td>第3章</td>
+</tr>
+<tr>
+<td><code>CHR$( )</code></td>
+<td>数を文字に変える</td>
+<td>第4章</td>
+</tr>
+<tr>
+<td><code>GOTO 10</code></td>
+<td>10行目に戻る</td>
+<td>第9章</td>
+</tr>
+</tbody>
+</table>
+<p>第9章を終えたら、このページに戻ってきてください。ここにあるすべての文字を説明できるようになっているはずです。</p>
+<div class="good-to-know">
+<p>プログラマーは、この同じ迷路を、とても短い1行に詰め込むことがあります。一種のパズルです。それでも動きますが、読みにくくなります。この本では、プログラムは必ず読めるように書きます。読めるプログラムは、直せるプログラムだからです。</p>
+</div>
+<!-- status: final -->
+<h1 id="この本の使い方">この本の使い方</h1>
+<p>この本では、コモドール64のプログラミングを学びます。そして、それよりも大きなことも学びます。計画の立て方、物事を整理しておく方法、大きな仕事を小さな仕事に分ける方法です。プログラマーはこれを<em>整理された思考</em>と呼びます。C64はそれを学ぶのに良い場所です。C64のBASICはほとんど手助けをしてくれないので、プログラムの中の秩序は、すべてあなた自身が作ることになるからです。</p>
+<h2 id="自分のペースで">自分のペースで</h2>
+<p>この本は<strong>自分のペースで</strong>進めるものです。締め切りもなければ、急ぐ必要もありません。どのレッスンでも、慣れるまで、好きなだけ戻って読み直し、練習してください。準備ができたら次へ進みましょう。</p>
+<h2 id="必要なもの">必要なもの</h2>
+<ul>
+<li><strong>コースサイト：</strong>
+この本、C64のページ、そして「章の課題」のページ。（パソコンにVICEがあれば、それでも大丈夫です。）</li>
+<li><strong>紙のノートと鉛筆。</strong>
+これがあなたの<strong>プログラマー・ノート</strong>です。入力する前に、ここに表や地図を描きます。どんなノートでもかまいません。ノートが手に入るまでは、紙一枚でも十分です。</li>
+<li><strong>30分ほどの時間。</strong>
+どのレッスンも、一度に終えられる長さです。</li>
+</ul>
+<h2 id="コードの読み方">コードの読み方</h2>
+<p>このような濃い青の画面に表示されているものは、入力するものです。</p>
+<pre><code><span class="ln">PRINT &quot;HELLO&quot;</span></code></pre>
+<p>行の最後にある小さな<strong>↵</strong>キーは、「RETURNキーを押す」という意味です（PCのキーボードではEnterキー）。RETURNキーを押すまで、C64はその行に何もしません。この記号そのものは入力しません。</p>
+<h2 id="レッスンの流れ">レッスンの流れ</h2>
+<p>どのレッスンも同じ7つのステップでできているので、今どこにいるのかいつもわかります。</p>
+<ol type="1">
+<li><strong>目標</strong>：終わったときにできるようになること。</li>
+<li><strong>イメージ</strong>：考え方を絵にしたもの。</li>
+<li><strong>やってみよう</strong>：短いものを入力して実行する。</li>
+<li><strong>予想しよう</strong>：ひとつだけ変えて、何が起こるか書き留めてから実行する。</li>
+<li><strong>なぜそうなるのか</strong>：短い説明。</li>
+<li><strong>整理しよう</strong>：ノートに加える習慣をひとつ。</li>
+<li><strong>練習問題とクイズ</strong>：練習のあと、短い問題が5つ。</li>
+</ol>
+<p>予想が外れても、失敗ではありません。コンピューターが本当は何をするのかを知る方法です。エラーメッセージも普通のことです。どの章でも、少なくとも一度はわざとエラーを出します。</p>
+<h2 id="章の進め方">章の進め方</h2>
+<p>どの章も、取り組むのは<strong>一度だけ</strong>で十分です。順番は次のとおりです。</p>
+<ol type="1">
+<li><strong>レッスンを読み、すべての例をC64で試す。</strong>
+画面に本とC64を並べて表示する人がたくさんいます。</li>
+<li><strong>レッスンごとに、「章の課題」のページにメモを書く。</strong>
+大事な考え方を自分の言葉で説明し、驚いたこと、わかりにくかったこと、退屈だったことを書きます。</li>
+<li><strong>練習問題をする。</strong>
+プログラムを作る練習問題では、C64のページの練習リストでその問題を選び、<strong>新しいスロットに保存</strong>を押して保存します。保存するたびに新しいスロットに入り、上書きされることは決してありません。</li>
+<li><strong>クイズは最後に。</strong></li>
+</ol>
+<p>これで章はおしまいです。あとで章の中の何かが直されたり良くなったりしたときは、何が変わったかをお知らせしますが、もう一度取り組むように言われることはありません。それでも、いつでも自分から戻ってきてかまいません。クイズを受け直して点数を上げたり、例で遊んで他に何ができるか試したり。すべての挑戦は記録に残ります。戻ってくるのは義務ではなく、いつでも大歓迎です。</p>
+<h2 id="役に立つ道具">役に立つ道具</h2>
+<ul>
+<li><strong>学習ビュー</strong>（コースサイトのホームページから）は、C64と本をひとつの画面に並べて表示します。必要なときは、課題（練習問題、クイズ、メモ）が右からすべり出てきます。</li>
+<li><strong>変数を表示</strong>（C64の画面の下）は、C64が知っているすべての箱を、棚に分けて見せてくれます。</li>
+<li>C64の画面を<strong>Shiftキーを押しながらクリック</strong>すると、そこにカーソルが移動します。</li>
+<li><strong>Insertキー</strong>（または<strong>Shift +
+Backspace</strong>）は、抜けた文字のために場所を空けます。パソコンやスマートフォンでふだん使っている文字の編集と同じように、上書きせずに場所を空けてくれます。</li>
+<li><strong>画面をクリア</strong>（C64の画面の下）は、プログラムには触れずに画面だけを消します。</li>
+<li><strong>クイックツアー</strong>（本のページの上にリンクがあります）は、これらすべてを数枚のスライドで紹介します。</li>
+<li><strong><a href="../reference/">リファレンス</a></strong>
+は調べもの用の別冊です。C64
+BASICのすべてのキーワード、省略形、エラーメッセージを、わかりやすく正確に説明しています。（英語です。）</li>
+<li><strong>セーブスロットのガイド</strong>は、プログラムの保存、ロード、実行を一歩ずつ説明します。C64のページの保存ボタンの横にリンクがあります。</li>
+</ul>
+<h2 id="行き詰まったら">行き詰まったら</h2>
+<p>誰でも行き詰まります。そんなときは、次の順番で試してください。</p>
+<ol type="1">
+<li><strong>振り返る。</strong>
+今のレッスンを読み直し、第1章の名前のルールを確認しましょう。優れたプログラマーは何でも知っているわけではありません。どこを見ればいいかを知っているのです。</li>
+<li><strong>AIに上手に聞く。</strong>
+無料のAIチャットボットでも、上手に聞けばたいてい助けてくれます。
+<ul>
+<li><strong>毎回、機種の名前を言う。</strong> 「Commodore 64 BASIC
+V2で」と始めましょう。ほかのBASICは動き方が違うからです。</li>
+<li><strong>説明ではなく、その行とエラーをそのまま伝える。</strong>
+たとえば、<em>Commodore 64 BASIC V2で <code>PRINT "LEVEL: "+L</code>
+と入力したら <code>?TYPE MISMATCH  ERROR</code>
+が出ました。なぜですか？</em></li>
+<li><strong>まずはヒントを頼む。</strong>
+「直さないで、何が間違っているかだけ教えて」。そうすれば、発見はあなたのものです。</li>
+<li><strong>どの答えもC64で確かめる。</strong> AIはC64
+BASICについてよく間違えます。たとえば、C64にはない <code>ELSE</code>
+を勧めてくることがあります。最終的な判定はいつもC64です。AIの間違いを見つけるのも、立派な発見です。</li>
+</ul></li>
+</ol>
+<h2 id="ベータテスターへのひとこと">ベータテスターへのひとこと</h2>
+<p>この本は<strong>下書き</strong>で、あなたはその<strong>ベータテスター</strong>です。ゲームのベータテスターと同じように、あなたの仕事は、ほかの誰よりも先に問題を見つけることです。何かがわかりにくければ、それはあなたのせいではなく本のせいです。直すべきところを見つけたのです。上に挙げた道具のいくつかは、ベータテスターの希望から生まれました。</p>
+<h2 id="練習問題">練習問題</h2>
+<ol type="1">
+<li><strong>場所を空ける。</strong> <code>10 PRNT "READY"</code>
+と入力してRETURNキーを押します。次に、行を打ち直さず<em>に</em>、抜けた文字を直しましょう。カーソルを
+<code>N</code> の上に移動し、<strong>Insertキー</strong>を押して
+<code>I</code> を入力し、RETURNキーを押します。<code>LIST</code> と
+<code>RUN</code> で確かめましょう。</li>
+<li><strong>保存、リセット、ロード。</strong>
+練習問題1のプログラムをスロットに保存します（練習リストで「はじめに
+練習2」を選びます）。<strong>C64をリセット</strong>を押してから、スロットの<strong>ロード</strong>ボタンでプログラムを戻し、実行しましょう。</li>
+<li><strong>上手に聞く。</strong>
+「行き詰まったら」の4つのステップに従って、この本の内容について無料のAIにひとつ質問してみましょう。した質問、もらったヒント、そしてC64が同じ答えだったかどうかを書き留めます。</li>
+</ol>
+<h2 id="クイズ">クイズ</h2>
+<ol type="1">
+<li>コードの行の最後にある↵は何を意味しますか？ (a) ↵の記号を入力する
+(b) RETURNキーを押す (c) 行が次の段に続く (d) 何も意味しない</li>
+<li>残しておきたいプログラムを入力しました。リセットを押す前に何をすべきですか？
+(a) NEWと入力する (b) 画面をクリアする (c) 新しいスロットに保存する (d)
+何もしない</li>
+<li>行の中の単語に文字がひとつ抜けています。いちばん早い直し方は？ (a)
+カーソルをその場所に置き、Insertキーを押して文字を入力する (b)
+行全体を打ち直す (c) 画面をクリアする (d) LISTと入力する</li>
+<li>AIが <code>ELSE</code> を使うように言い、C64は
+<code>?SYNTAX  ERROR</code> と答えました。正しいのはどちら？ (a) AI (b)
+両方 (c) どちらでもない (d) C64</li>
+<li>レッスンごとのメモはどこに書きますか？ (a) C64の画面 (b)
+「章の課題」のページ (c) セーブスロット (d) 本</li>
+</ol>
+</main>
+</body>
+</html>
