@@ -64,6 +64,7 @@ printing them; keep replies short when the answer is simple.
 
 ## Pitfalls that already cost time (don't repeat them)
 
+- **The build bot commits after every push** of sources, so the next push is refused unless you `git pull --rebase` first. Always pull right before pushing.
 - **Never verify by typing through vc64web**: `wasm_auto_type` garbles shifted characters in some
   sequences, and Playwright key events drop RETURNs. Use the harness (memory poke + `run`).
 - When reading the screen after typing, the **typed line** appears before `LIST`'s output: take the last match.
