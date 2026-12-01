@@ -125,7 +125,19 @@ Here's what each test is for:
 - **Test 5, a negative number of friends.** Nobody can have −2 friends, so the right answer is "that makes no sense". The program says `EACH GETS-51` and `LEAVING-1 ON THE TABLE`: everyone *owes* coins, and the table is short one. That's worse than a crash, because nothing warns you. (Why −51 and not −50? 101 ÷ −2 is −50.5, and `INT` always rounds *down*, toward the smaller number, just as Lesson 3.3 showed.) **Failed.**
 - **Test 6, two negatives.** `EACH GETS 50` looks perfectly sensible: the two minus signs cancel out in the division. But the next line says `LEAVING-1 ON THE TABLE`. A test that half-passes is the most dangerous kind, because a quick glance at the first line would have called it working. Always check *every* line of the result. **Failed.**
 
-So the score is 3 passes and 3 failures: one crash (test 3) and two wrong answers (tests 5 and 6). Every one of those failures is a bug you'll fix in Chapter 7.
+So the score is 3 passes and 3 failures: one crash (test 3) and two wrong answers (tests 5 and 6). You can fix all three right now.
+
+**Fix it.** Add two lines. They're two different *kinds* of fix:
+
+```
+25 C=ABS(C):F=ABS(F)
+27 IF F=0 THEN PRINT "THERE MUST BE AT LEAST ONE FRIEND":GOTO 20
+```
+
+- **Line 25 corrects the answer.** `ABS` is a function that gives a number without its minus sign: `ABS(-2)` is 2, and `ABS(2)` is 2 too. Now −2 friends become 2, and tests 5 and 6 give `EACH GETS 50` and `LEAVING 1 ON THE TABLE`. But ask yourself: is turning −2 friends into 2 a *fix*, or a *guess*? If someone typed the minus sign by accident, it's a fix. If something else went wrong, it hides the mistake. Choosing is part of the programmer's job.
+- **Line 27 refuses the answer.** With zero friends it says so, then jumps back to line 20 to ask again. It's the same `IF` pattern you met in Lesson 5.4; Chapter 7 explains exactly how `IF` works.
+
+**Then test everything again.** Run all six tests, not just the three that failed. All six pass now. Rerunning every test after a fix is called **regression testing**, and it's how programmers make sure a fix didn't break something that already worked.
 
 **Your turn: break it.** The list above is just the start. Invent tests it doesn't cover, and try every kind of answer you can think of: half a friend, a huge number of coins, more friends than coins. Some answers make the C64 stop with an error; others are worse, because the program carries on happily and gives an answer that makes no sense. Add every new test to your list, with what should have happened.
 
