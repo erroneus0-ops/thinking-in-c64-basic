@@ -4,6 +4,7 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-11-30
 
+- [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): why test 3 printed `EACH GETS` before crashing, and how `+` makes a line all or nothing.
 - [Chapter 4](/book/#chapter-4-words-as-data) is **final**: your testing and notes shaped it, so the amber "In testing" look is gone.
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): **Fix it**, two ways (`ABS` corrects an answer, `IF` refuses one), then **test everything again**.
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): the testing list now has six tests, with what each one is for. Tests 5 and 6 (negative friends) show the sneakiest kind of bug: an answer that *looks* right.

@@ -137,6 +137,16 @@ So the score is 3 passes and 3 failures: one crash (test 3) and two wrong answer
 - **Line 25 corrects the answer.** `ABS` is a function that gives a number without its minus sign: `ABS(-2)` is 2, and `ABS(2)` is 2 too. Now −2 friends become 2, and tests 5 and 6 give `EACH GETS 50` and `LEAVING 1 ON THE TABLE`. But ask yourself: is turning −2 friends into 2 a *fix*, or a *guess*? If someone typed the minus sign by accident, it's a fix. If something else went wrong, it hides the mistake. Choosing is part of the programmer's job.
 - **Line 27 refuses the answer.** With zero friends it says so, then jumps back to line 20 to ask again. It's the same `IF` pattern you met in Lesson 5.4; Chapter 7 explains exactly how `IF` works.
 
+::: good-to-know
+Why did test 3 print `EACH GETS` before crashing? Because `PRINT` works one item at a time (Lesson 3.2): `"EACH GETS"` was printed before `INT(C/F)` was worked out. Join the pieces with `+` instead, and they become a single item:
+
+```
+30 PRINT "EACH GETS"+STR$(INT(C/F))
+```
+
+With ordinary numbers it looks exactly the same. But with zero friends, *nothing* is printed, only the error, because the whole line has to be worked out before any of it appears. So `+` makes a line **all or nothing**, while `;` shows you how far BASIC got before it failed, which helps when you're hunting a bug.
+:::
+
 **Then test everything again.** Run all six tests, not just the three that failed. All six pass now. Rerunning every test after a fix is called **regression testing**, and it's how programmers make sure a fix didn't break something that already worked.
 
 **Your turn: break it.** The list above is just the start. Invent tests it doesn't cover, and try every kind of answer you can think of: half a friend, a huge number of coins, more friends than coins. Some answers make the C64 stop with an error; others are worse, because the program carries on happily and gives an answer that makes no sense. Add every new test to your list, with what should have happened.
