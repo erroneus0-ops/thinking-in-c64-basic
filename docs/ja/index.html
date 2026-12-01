@@ -175,6 +175,27 @@ id="toc-レッスン-1.5-整理しよう変数の辞書">レッスン 1.5 —
 <li><a href="#練習問題-1" id="toc-練習問題-1">練習問題</a></li>
 <li><a href="#クイズ-1" id="toc-クイズ-1">クイズ</a></li>
 </ul></li>
+<li><a href="#第2章コンピューターと話す"
+id="toc-第2章コンピューターと話す">第2章：コンピューターと話す</a>
+<ul>
+<li><a href="#レッスン-2.1-今すぐかあとでか"
+id="toc-レッスン-2.1-今すぐかあとでか">レッスン 2.1 —
+今すぐか、あとでか</a></li>
+<li><a href="#レッスン-2.2-行は自分の場所を知っている"
+id="toc-レッスン-2.2-行は自分の場所を知っている">レッスン 2.2 —
+行は自分の場所を知っている</a></li>
+<li><a href="#レッスン-2.3-気が変わったら"
+id="toc-レッスン-2.3-気が変わったら">レッスン 2.3 —
+気が変わったら</a></li>
+<li><a href="#レッスン-2.4-画面の上で行を直す"
+id="toc-レッスン-2.4-画面の上で行を直す">レッスン 2.4 —
+画面の上で行を直す</a></li>
+<li><a href="#レッスン-2.5-整理しよう計画してから番号を付ける"
+id="toc-レッスン-2.5-整理しよう計画してから番号を付ける">レッスン 2.5 —
+整理しよう：計画してから、番号を付ける</a></li>
+<li><a href="#練習問題-2" id="toc-練習問題-2">練習問題</a></li>
+<li><a href="#クイズ-2" id="toc-クイズ-2">クイズ</a></li>
+</ul></li>
 </ul>
 </details>
 <!-- status: final -->
@@ -688,6 +709,251 @@ href="../reference/#keyword-index">リファレンス</a>にすべて載って�
 <li>あるプログラムがMAGICとMANAを使っています。何がおかしくなりますか？
 (a) 何も (b) 2つでひとつの箱、MAを使ってしまう (c) MANAは命令だから (d)
 <code>?TYPE MISMATCH  ERROR</code></li>
+</ol>
+<!-- status: final -->
+<h1 id="第2章コンピューターと話す">第2章：コンピューターと話す</h1>
+<p>第1章では、RETURNキーを押した瞬間に、C64がひとつずつ実行しました。今度は、あとで、順番に、何度でも実行させるための手順のリストを渡す方法を学びます。そのリストが<strong>プログラム</strong>です。</p>
+<h2 id="レッスン-2.1-今すぐかあとでか">レッスン 2.1 —
+今すぐか、あとでか</h2>
+<p><strong>目標：</strong>
+C64に、何かを今すぐさせるか、あとのためにとっておくかを伝える。</p>
+<p><strong>イメージ：</strong>
+レシピカードです。レシピカードを読んでも、料理はできあがりません。まず手順を書いておき、料理するときにそれに従います。ビデオゲームのステージも同じです。ステージは前もって作られていて、スタートボタンを押すと動き出します。</p>
+<p><strong>やってみよう。</strong>
+これを入力してRETURNキーを押します。</p>
+<pre><code><span class="ln">PRINT &quot;GAME ON&quot;</span></code></pre>
+<p>C64はすぐに <code>GAME ON</code>
+と表示します。これが<strong>ダイレクトモード</strong>、第1章でのやり方です。</p>
+<p>次は、前に数を付けてこれを入力し、RETURNキーを押します。</p>
+<pre><code><span class="ln">10 PRINT &quot;GAME ON&quot;</span></code></pre>
+<p><strong>予想しよう。</strong>
+見る前に、何が起こったと思うか書き留めましょう。</p>
+<p><strong>なぜそうなるのか。</strong>
+何も表示されませんでした。先頭の数が、C64にこう伝えたのです。「これは今やらないで、プログラムの10行目として<em>しまっておいて</em>」。これが<strong>プログラムモード</strong>です。しまっておいた手順を実行するには、こう入力します。</p>
+<pre><code><span class="ln">RUN</span></code></pre>
+<p>今度は <code>GAME ON</code>
+が表示されます。しまってあるプログラムを見るには、こう入力します。</p>
+<pre><code><span class="ln">LIST</span></code></pre>
+<div class="good-to-know">
+<p><code>PRINT</code>、<code>RUN</code>、<code>LIST</code>、<code>NEW</code>
+は<strong>命令</strong>です。C64に何かを<em>させる</em>言葉です。入力するどの行も、C64に何をするかを伝えることから始まります。命令で始めるか、箱に何かを入れる（<code>G = 5</code>）かのどちらかです。<code>HELLO</code>
+のように、それ以外のもので始まる行は、何をしてほしいのかC64にわからないので
+<code>?SYNTAX  ERROR</code>
+になります。第3章では、2番目の種類の言葉、<strong>関数</strong>が加わります。関数は、何かをするのではなく、質問に答えます。</p>
+</div>
+<h2 id="レッスン-2.2-行は自分の場所を知っている">レッスン 2.2 —
+行は自分の場所を知っている</h2>
+<p><strong>目標：</strong>
+行番号がプログラムの順番をどう保つのかを理解する。</p>
+<p><strong>やってみよう。</strong>
+次の3行を、この順番どおりに入力します。</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">30 PRINT &quot;FINISH LINE&quot;</span>
+<span class="ln">10 PRINT &quot;START&quot;</span>
+<span class="ln">20 PRINT &quot;HALFWAY&quot;</span></code></pre>
+<p><code>NEW</code>
+は、しまってあるプログラムを消すので、まっさらな状態から始められます。</p>
+<p><strong>予想しよう。</strong>
+30、10、20の順に入力しました。<code>LIST</code>
+はどの順番で表示するでしょう？ <code>RUN</code> は何を表示するでしょう？
+両方を書き留めてから試しましょう。</p>
+<p><strong>なぜそうなるのか。</strong>
+C64は、入力された順番に関係なく、すべての行を番号順に整理します。箱の中で並べ替えられた索引カードのようにです。</p>
+<pre class="diagram"><code>  入力した順：               C64がしまう順：
+  30 PRINT &quot;FINISH LINE&quot;      10 PRINT &quot;START&quot;
+  10 PRINT &quot;START&quot;        -&gt;  20 PRINT &quot;HALFWAY&quot;
+  20 PRINT &quot;HALFWAY&quot;          30 PRINT &quot;FINISH LINE&quot;</code></pre>
+<p><code>RUN</code>
+はいつも、いちばん小さい番号から始めて、順に大きい番号へ進みます。</p>
+<div class="good-to-know">
+<p>後ろに何も付けない <code>PRINT</code>
+は、空の行を表示します。表示と表示の間にすき間を入れて、画面が窮屈に見えないようにする簡単な方法です。</p>
+</div>
+<p>すき間に気づきましたか。1、2、3ではなく、10、20、30です。あとでSTARTとHALFWAYの間に手順が必要になっても、ちゃんと場所があります。</p>
+<pre><code><span class="ln">15 PRINT &quot;QUARTER WAY&quot;</span></code></pre>
+<p><code>LIST</code>
+して、どこに入ったか見てみましょう。行番号は0から63999までどれでも使えるので、場所はたっぷりあります。</p>
+<div class="good-to-know">
+<p>のちのバージョンのBASICには、プログラム全体の番号を付け直してくれる命令があるものもあります。C64のBASICにはありません。1おきに番号を付けて場所がなくなると、行を打ち直すしかありません。10おきに番号を付けるのは、C64のプログラマーがそれを避けるための方法なのです。</p>
+</div>
+<h2 id="レッスン-2.3-気が変わったら">レッスン 2.3 — 気が変わったら</h2>
+<p><strong>目標：</strong>
+プログラムの一部を置き換えたり、消したり、見たりする。</p>
+<p><strong>やってみよう。</strong>
+レッスン2.2の4行のプログラムがしまってあるまま、こう入力します。</p>
+<pre><code><span class="ln">20 PRINT &quot;HALFWAY THERE!&quot;</span></code></pre>
+<p><strong>予想してから</strong>、<code>LIST</code> しましょう。</p>
+<p><strong>なぜそうなるのか。</strong>
+すでにある番号の行を入力すると、古い行を<strong>置き換え</strong>ます。C64がしまっておく20行目はひとつだけです。</p>
+<p>今度は番号だけを入力して、RETURNキーを押します。</p>
+<pre><code><span class="ln">15</span></code></pre>
+<p>もう一度 <code>LIST</code>
+しましょう。15行目がなくなっています。後ろに何もない行番号は、その行を<strong>消し</strong>ます。</p>
+<p>プログラムが長くなると、一度に全部を見たくはなくなります。<code>LIST</code>
+はプログラムの一部だけを表示することもできます。</p>
+<table>
+<thead>
+<tr>
+<th>入力するもの</th>
+<th>C64が表示するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LIST</code></td>
+<td>すべての行</td>
+</tr>
+<tr>
+<td><code>LIST 20</code></td>
+<td>20行目だけ</td>
+</tr>
+<tr>
+<td><code>LIST 10-20</code></td>
+<td>10行目から20行目まで</td>
+</tr>
+<tr>
+<td><code>LIST -20</code></td>
+<td>20行目までのすべて</td>
+</tr>
+<tr>
+<td><code>LIST 20-</code></td>
+<td>20行目とそれより後ろのすべて</td>
+</tr>
+</tbody>
+</table>
+<p><code>RUN</code> も途中から始められます。<code>RUN 20</code>
+は、プログラムを最初からではなく20行目から始めます。</p>
+<p>そして <code>NEW</code>
+はプログラム全体を消します。元に戻す方法はないので、使う前によく確かめましょう。</p>
+<h2 id="レッスン-2.4-画面の上で行を直す">レッスン 2.4 —
+画面の上で行を直す</h2>
+<p><strong>目標：</strong> 行全体を打ち直さずに、間違いを直す。</p>
+<p><strong>イメージ：</strong>
+C64の画面を、ウェブのフォームのように思うかもしれません。枠に入力して、「送信」を押すものです。そのとおりなのですが、ひとつひねりがあります。<em>画面全体</em>がフォームで、画面のどの行にも、目に見えない「送信」ボタンがそれぞれ付いているのです。RETURNキーは、最後に入力した行ではなく、カーソルがある行を送信します。</p>
+<p><strong>やってみよう。</strong>
+間違いも含めて、このプログラムを入力します。</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 PRINT &quot;TODAY&#39;S TARGET:&quot;</span>
+<span class="ln">20 PRITN &quot;500 POINTS&quot;</span>
+<span class="ln">30 PRINT &quot;LET&#39;S GO&quot;</span>
+<span class="ln">RUN</span></code></pre>
+<p>C64は最初の行を表示してから、<code>?SYNTAX  ERROR IN 20</code>
+で止まります。ありがたいことに、どの行に問題があるかを教えてくれるのです。（そう、C64は本当にERRORという言葉の前に空白を2つ表示します。）</p>
+<p><strong>なぜそうなるのか。</strong> <code>PRITN</code>
+はC64の知らない言葉です。最後の2文字が入れ替わっています。20行目を全部打ち直して直すこともできます。でも、もっと早い方法があります。C64では、画面の上のどこでも編集できるからです。</p>
+<ol type="1">
+<li><code>LIST</code> と入力して、20行目を画面に出します。</li>
+<li><strong>矢印キー</strong>でカーソルを20行目まで上げ、<code>PRITN</code>
+の <code>T</code> の上に来るまで右へ動かします。</li>
+<li><code>NT</code>
+と入力します。入力した文字はカーソルの下の文字を置き換えるので、<code>TN</code>
+が <code>NT</code> になり、行は <code>20 PRINT "500 POINTS"</code>
+になります。</li>
+<li>カーソルがその行のどこかにある状態でRETURNキーを押します。これがその行の「送信」ボタンです。</li>
+</ol>
+<p>RETURNキーを押すと、C64は画面からその行全体を読み取ってしまいます。新しく入力したのとまったく同じです。<code>LIST</code>
+と <code>RUN</code> で確かめましょう。</p>
+<p><strong>場所を空ける。</strong>
+上から入力しても、文字が置き換わるだけです。文字が<em>抜けて</em>いるときは、そのための場所が必要です。抜けた文字が入るところにカーソルを置き、SHIFT
++
+INST/DELを押します。これが<strong>インサート</strong>です。カーソルから後ろがすべて1文字分右へずれて、空白ができます。インサートは、パソコンやスマートフォンでふだん使っている文字の編集と同じです。上書きしてしまうC64のくせのほうが変わっているのです。空いたところに抜けた文字を入力して、RETURNキーを押します。PCのキーボードでは、<strong>Insert</strong>キーか<strong>Shift
++ Backspace</strong>を使います。</p>
+<p>たとえば20行目が <code>20 PRIT "500 POINTS"</code>
+だったら、カーソルを <code>T</code> の上に置き、インサートを1回押して
+<code>N</code> と入力します。</p>
+<div class="good-to-know">
+<p>コースサイトのC64のページでは、<strong>Shift</strong>キーを押しながらC64の画面をクリックすると、矢印キーを使わずに、クリックしたところへカーソルが直接移動します。</p>
+</div>
+<div class="good-to-know">
+<p>画面を消すには、SHIFTを押しながら<strong>CLR/HOME</strong>を押します。PCのキーボードでは<strong>Shift
++ Home</strong>です。（多くのノートパソコンでは、Homeは<strong>Fn +
+左矢印</strong>なので、Shift + Fn +
+左矢印になります。コースサイトのC64のページには、画面のすぐ下に「画面をクリア」ボタンもあります。）SHIFTなしのCLR/HOMEは、何も消さずに、カーソルを左上の角へ動かすだけです。</p>
+<p>画面を消しても、プログラムには何の影響もありません。<code>LIST</code>
+と入力すれば、全部ちゃんと残っています。（ほかのBASICを使ったことがあれば
+<code>CLS</code> を探すかもしれませんが、C64にはありません。）</p>
+</div>
+<div class="good-to-know">
+<p>C64のプログラマーは、プログラムの<em>中から</em>画面を消すとき、こうします。行を開きの引用符まで入力してから、SHIFT
++ CLR/HOMEを押すのです。</p>
+<pre><code><span class="ln">10 PRINT &quot;{clr}ROUND 1&quot;</span></code></pre>
+<p>引用符の中では、SHIFT +
+CLR/HOMEは何も消しません。かわりに、画面を消すコードを文の中に入力し、C64はそれを<strong>反転したハート</strong>として表示します。プログラムを実行すると、PRINTがそのコードを送り、画面が消えてからROUND
+1が表示されます。ハートは紙に印刷しにくいので、この本では反転したハートを
+<code>{clr}</code> と書きます。</p>
+</div>
+<div class="good-to-know">
+<p><code>PRINT</code>
+は、画面にすでにあるものの上に1文字ずつ書き、行の残りを消すことは決してありません。READY!の上にREADYと表示すると、READY!と見えます。「!」には一度も触れていないからです。古い文字を消すには、先に画面を消すか、上から空白を表示します。引用符の中の空白は、ちゃんと上書きします。1行だけを消すコードはありません。</p>
+</div>
+<div class="good-to-know">
+<p>多くのC64のプログラマーは、使う制御コードに、プログラムの最初で名前を付けます。そうすると、残りの部分が読みやすくなります。</p>
+<pre><code><span class="ln">10 CS$=&quot;{clr}&quot;</span>
+<span class="ln">20 PRINT CS$;&quot;LEVEL 1&quot;</span></code></pre>
+<p>毎回コードを直接引用符の中に入力する人もいます。練習すれば、反転したハートを見ただけでわかるようになります。どちらでも動きますが、名前を付けたコードのほうが、あとで読みやすくなります。</p>
+</div>
+<div class="good-to-know">
+<p>プログラムの1行は画面の2行分まで使えますが、<strong>80文字より短く</strong>しておきましょう。80文字目を入力すると、カーソルが新しい行へ飛び、そこでRETURNキーを押すと、あなたの行ではなくその空の行を送ってしまうので、あなたの行はしまわれません。長い行は読みにくくもあるので、この本では行を短くしています。</p>
+</div>
+<h2 id="レッスン-2.5-整理しよう計画してから番号を付ける">レッスン 2.5 —
+整理しよう：計画してから、番号を付ける</h2>
+<p><strong>目標：</strong>
+どのプログラムも、キーボードではなく紙の上から始める。</p>
+<p>プログラムは、順番に並んだ手順のリストです。入力する前に、ノートに手順を普通の言葉で、1行にひとつずつ、レシピを書くように書きましょう。それから、10おきに数えながら、それぞれの手順に行番号を付けます。</p>
+<table>
+<thead>
+<tr>
+<th>普通の言葉での手順</th>
+<th>行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>タイトルを表示する</td>
+<td>10</td>
+</tr>
+<tr>
+<td>今日の目標を表示する</td>
+<td>20</td>
+</tr>
+<tr>
+<td>達成したときの応援を表示する</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>これで入力は写すだけになり、考えることはもう済んでいます。</p>
+<p><strong>ノートのルール2：</strong>
+まず紙の上で、手順を順番に計画しましょう。行番号は10おきに付けて、あとで手順を足せる場所をいつも残しておきます。</p>
+<h2 id="練習問題-2">練習問題</h2>
+<ol type="1">
+<li><strong>順番を予想する。</strong> <code>NEW</code>
+と入力してから、次の行をこの順番で入力します：<code>30 PRINT "BLUE"</code>、<code>10 PRINT "RED"</code>、<code>40 PRINT "VIOLET"</code>、<code>20 PRINT "GREEN"</code>。<code>LIST</code>
+と <code>RUN</code>
+を入力する前に、それぞれが何を表示するか書き留めましょう。</li>
+<li><strong>2つの方法で直す。</strong> レッスン2.4のTODAY’S
+TARGETのプログラムを入力します。20行目を、一度は行全体を打ち直して直し、もう一度わざと間違えてから、画面エディターで直しましょう。どちらが早かったですか？</li>
+<li><strong>作る。</strong>
+短い「ゲームオーバー」画面を紙の上で計画しましょう。タイトル、最終スコア、メッセージを1行にひとつずつ、変数の辞書にある変数を使って書きます。行番号を10おきに付けて入力し、実行しましょう。それから、ほかを何も打ち直さ<em>ずに</em>、スコアとメッセージの間に新しい行を加えます。</li>
+</ol>
+<h2 id="クイズ-2">クイズ</h2>
+<ol type="1">
+<li><code>20 PRINT "SAVED"</code>
+と入力してRETURNキーを押しました。何が起こりますか？ (a)
+SAVEDが表示される (b) 行がしまわれ、何も表示されない (c)
+<code>?SYNTAX  ERROR</code> (d) プログラムが実行される</li>
+<li>60行目、30行目、50行目の順に入力しました。<code>LIST</code>
+が最初に表示するのは？ (a) 60行目 (b) 50行目 (c) 最後に入力した行 (d)
+30行目</li>
+<li><code>30</code> だけを入力してRETURNキーを押すと、どうなりますか？
+(a) 30行目が消える (b) 30行目が実行される (c) 30行目が表示される (d)
+何も起こらない</li>
+<li>1、2、3ではなく、10、20、30と番号を付けるのはなぜですか？ (a)
+速く動くから (b) C64がそれを求めるから (c) 間に行を足す場所が残るから
+(d) メモリーの節約になるから</li>
+<li>20行目から40行目までだけを表示する命令はどれですか？ (a)
+<code>LIST 20-40</code> (b) <code>RUN 20</code> (c) <code>LIST 40</code>
+(d) <code>LIST -20</code></li>
 </ol>
 </main>
 </body>
