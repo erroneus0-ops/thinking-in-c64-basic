@@ -233,6 +233,18 @@ Conventions in chapter files:
 
 ## Beta test log
 
+- 30 Nov, Ch 5 (draft 1, in testing), 11:17-19:00, 8 programs, quiz 5/5 first try. ATTRIBUTION
+  (editor): the Y/N GET prompt and the remainder line (C-INT(C/F)*F) were the EDITOR'S coaching, for
+  a "something useful" boost ("someone will put the leftover coins in their pocket!"). HIS OWN: after
+  that, testing -1 friends ("a stupid answer") and asking "what else does it break?"; the title
+  screen (named codes CL$/CR$, his centering SPC(40/2-LEN(G$)/2), GET wait, three versions);
+  replicate-the-run exact. Notes: 5.2 felt like 5.1 again (consider merging); IF in 5.4 was the
+  interesting part; "dragged" by the editor's interruptions. Slot 6 tried INPUT "COINS";C=100 (a
+  default value; INPUT can't): candidate Good to know in 5.1. Saved everything under Free practice
+  again. Asked to remove slots: HIDE built (editor: "he just wants it out of his face"; never
+  deleted; hidden column; /api/slot-hide only for your own slots; Editor's view sees all).
+  Idea for 5.5: "Who gets the leftover coins?" (the editor's pocket line) as an extension.
+
 - 26-27 Nov, Ch 4 (in testing), editor's observations while the tester works:
   * WORD WRAP BUG: code blocks inherited inline code's pre-wrap, so a long line wrapped and "?" sat
     alone on a row. Fixed: pre code { white-space: pre } (blocks scroll sideways); smaller block font

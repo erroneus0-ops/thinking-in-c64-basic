@@ -95,6 +95,13 @@ function handle_api(string $route, string $root): void {
             return;
         }
 
+        if ($route === 'slot-hide' && $method === 'POST') {   // hide or show one of your own slots
+            $in = json_decode(file_get_contents('php://input'), true) ?: [];
+            $q = db($root)->prepare('UPDATE submissions SET hidden = ? WHERE id = ? AND user = ?');
+            $q->execute([empty($in['hidden']) ? 0 : 1, (int)($in['id'] ?? 0), $c['user']]);
+            json_out(['ok' => $q->rowCount() === 1]);
+            return;
+        }
         if ($route === 'submit' && $method === 'POST') {
             $in = json_decode(file_get_contents('php://input'), true) ?: [];
             $exercise = (string)($in['exercise'] ?? '');
@@ -135,13 +142,14 @@ function handle_api(string $route, string $root): void {
         }
 
         if ($route === 'versions' && $method === 'GET') {
-            $q = db($root)->prepare('SELECT id, version, created_at, listing, note FROM submissions WHERE user = ? AND exercise = ? ORDER BY version DESC');
+            $q = db($root)->prepare('SELECT id, version, created_at, listing, note, hidden FROM submissions WHERE user = ? AND exercise = ? ORDER BY version DESC');
             $q->execute([$c['user'], (string)($_GET['exercise'] ?? '')]);
             $rows = array_map(fn($r) => [
                 'id' => (int)$r['id'], 'version' => (int)$r['version'], 'created_at' => $r['created_at'],
                 'lines' => $r['listing'] === '' ? 0 : substr_count($r['listing'], "\n") + 1,
                 'first' => strtok($r['listing'], "\n") ?: '',   // first line, so the workbook can show what was saved
                 'note' => $r['note'],
+                'hidden' => (int)$r['hidden'] === 1,
             ], $q->fetchAll());
             json_out($rows);
             return;

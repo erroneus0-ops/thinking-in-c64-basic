@@ -430,7 +430,17 @@ async function showVersions() {
   const res = await fetch('/api/versions?exercise=' + encodeURIComponent(exerciseEl.value));
   const rows = await res.json();
   versionsEl.replaceChildren();
+  document.querySelectorAll('.hidden-slots').forEach(e => e.remove());
   emptyEl.hidden = rows.length > 0;
+  // Hidden slots are out of the way, not gone: they collapse into a list at the bottom.
+  const hiddenRows = rows.filter(r => r.hidden);
+  const hiddenBox = document.createElement('details'); hiddenBox.className = 'hidden-slots';
+  const hiddenList = document.createElement('ul'); hiddenList.className = 'versions';
+  hiddenBox.append(Object.assign(document.createElement('summary'), { textContent: `Hidden slots (${hiddenRows.length})` }), hiddenList);
+  const setHidden = async (id, hidden) => {
+    await fetch('/api/slot-hide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, hidden }) });
+    showVersions();
+  };
   for (const r of rows) {
     const li = document.createElement('li');
     const what = document.createElement('span');
@@ -447,9 +457,12 @@ async function showVersions() {
     li.append(what,
       mk('Run', () => putBack(r.id, 'RUN')),
       mk('Load', () => putBack(r.id, 'LIST')),
-      mk('Listing', () => showListing(r.id, r.version)));
-    versionsEl.append(li);
+      mk('Listing', () => showListing(r.id, r.version)),
+      r.hidden ? mk('Show', () => setHidden(r.id, false)) : mk('Hide', () => setHidden(r.id, true)));
+    (r.hidden ? hiddenList : versionsEl).append(li);
   }
+  if (hiddenRows.length) versionsEl.after(hiddenBox);
+  else document.querySelectorAll('.hidden-slots').forEach(e => e.remove());
 }
 
 async function loadExercises() {

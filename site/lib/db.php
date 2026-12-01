@@ -82,6 +82,9 @@ function upgrade_tables(PDO $pdo): void {
             $pdo->exec("ALTER TABLE $t ADD COLUMN device TEXT NOT NULL DEFAULT ''");
         }
     }
+    if (!has_column($pdo, 'submissions', 'hidden')) {   // a slot the student moved out of the way (never deleted)
+        $pdo->exec("ALTER TABLE submissions ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0");
+    }
     if (!has_column($pdo, 'submissions', 'note')) {
         $pdo->exec("ALTER TABLE submissions ADD COLUMN note TEXT NOT NULL DEFAULT ''");
     }

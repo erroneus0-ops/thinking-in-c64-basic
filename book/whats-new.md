@@ -4,6 +4,7 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-11-30
 
+- **Save slots can be hidden.** Each slot has a **Hide** button: hidden slots move into a "Hidden slots" list at the bottom, out of your way, and **Show** brings one back.
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): a preview at the end. Never trust an answer someone types, and how you'll fix that in Chapter 7.
 
 ## 2026-11-29
