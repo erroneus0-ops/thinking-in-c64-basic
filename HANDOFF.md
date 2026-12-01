@@ -684,6 +684,13 @@ JAPANESE STRUCTURE MARKERS: "# 第N章：title", "## レッスン N.N — title"
 "**答え: a**" (tools/build.py MARK table). Build: python tools/build.py --lang ja --student (the workflow
 does it when book/ja exists). Code, keywords and C64 output stay English capitals. Tours, reference
 and the C64 stay English. Template: lang attribute, Noto Sans JP fallback, Japanese box labels.
+DONE 30 Nov: all six parts translated (book/ja/chapters, all marked final as a snapshot), structure
+checked against the English (lesson ids, save checks, all 30 quiz answers identical). Site wording:
+site/assets/i18n.js (loaded on index, login, c64, work, study, new): exact-text map for labels, a
+data-i18n key + full Japanese HTML for formatted paragraphs (slot-help, keys-help, c64-help,
+testing-note, exercises-help), and patterns for messages with numbers; a MutationObserver translates
+what scripts add later. What's new is hidden for Japanese readers (it describes the English book).
+New site wording in English must get a Japanese entry in i18n.js, or it shows in English for her.
 
 ## Editor's view access (editor's design)
 

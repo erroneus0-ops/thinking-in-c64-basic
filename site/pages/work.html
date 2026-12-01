@@ -60,11 +60,11 @@
     <label for="chapter"><strong>Chapter</strong></label>
     <select id="chapter"></select>
   </div>
-  <p id="testing-note" hidden><strong>In testing.</strong> This chapter is still being tried out. Your notes on it decide what changes before it’s final.</p>
+  <p id="testing-note" data-i18n="testing-note" hidden><strong>In testing.</strong> This chapter is still being tried out. Your notes on it decide what changes before it’s final.</p>
 
   <section id="exercises-section">
     <h2>Exercises</h2>
-    <p class="quiet">Each time through, the boxes start empty. Your answer from last time is shown underneath, so you can compare. Write your answer, or what happened when you tried it. If an exercise asks for a program, also save it to a slot on the <a href="/c64">C64 page</a>.</p>
+    <p class="quiet" data-i18n="exercises-help">Each time through, the boxes start empty. Your answer from last time is shown underneath, so you can compare. Write your answer, or what happened when you tried it. If an exercise asks for a program, also save it to a slot on the <a href="/c64">C64 page</a>.</p>
     <div id="exercises"></div>
   </section>
 
@@ -82,6 +82,7 @@
   </section>
 </main>
 <script src="/assets/work.js"></script>
+<script src="/assets/i18n.js"></script>
 <script src="/assets/who.js"></script>
 </body>
 </html>

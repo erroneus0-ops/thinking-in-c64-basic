@@ -56,7 +56,7 @@ def extract_content(chapters, lang="en"):
         if ex:
             for num, body in re.findall(r"^(\d+)\. (.+?)(?=^\d+\. |\Z)", ex.group(1), re.M | re.S):
                 t = re.match(r"\*\*(.+?)\*\*\s*(.*)", body.strip(), re.S)
-                title = plain(t.group(1)).rstrip(".") if t else ""
+                title = plain(t.group(1)).rstrip(".。") if t else ""
                 ex_text = plain(t.group(2) if t else body)   # not `text`: that's the whole chapter
                 # The id carries a fingerprint of the wording: rewrite an exercise and it starts
                 # fresh on the course site, instead of showing answers to a different question.
