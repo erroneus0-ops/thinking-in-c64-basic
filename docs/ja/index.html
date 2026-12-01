@@ -239,6 +239,25 @@ id="toc-レッスン-4.5-合体ネーム">レッスン 4.5 — 合体ネーム</
 <li><a href="#練習問題-4" id="toc-練習問題-4">練習問題</a></li>
 <li><a href="#クイズ-4" id="toc-クイズ-4">クイズ</a></li>
 </ul></li>
+<li><a href="#第5章質問する" id="toc-第5章質問する">第5章：質問する</a>
+<ul>
+<li><a href="#レッスン-5.1-inputでたずねる"
+id="toc-レッスン-5.1-inputでたずねる">レッスン 5.1 —
+INPUTでたずねる</a></li>
+<li><a href="#レッスン-5.2-言葉か数か"
+id="toc-レッスン-5.2-言葉か数か">レッスン 5.2 — 言葉か数か</a></li>
+<li><a href="#レッスン-5.3-答えがひとつより多いとき"
+id="toc-レッスン-5.3-答えがひとつより多いとき">レッスン 5.3 —
+答えがひとつより多いとき</a></li>
+<li><a href="#レッスン-5.4-キーをひとつずつ"
+id="toc-レッスン-5.4-キーをひとつずつ">レッスン 5.4 —
+キーをひとつずつ</a></li>
+<li><a href="#レッスン-5.5-整理しよう壊してみよう"
+id="toc-レッスン-5.5-整理しよう壊してみよう">レッスン 5.5 —
+整理しよう：壊してみよう！</a></li>
+<li><a href="#練習問題-5" id="toc-練習問題-5">練習問題</a></li>
+<li><a href="#クイズ-5" id="toc-クイズ-5">クイズ</a></li>
+</ul></li>
 </ul>
 </details>
 <!-- status: final -->
@@ -1531,6 +1550,277 @@ FIREB (c) FIRE (d) EBAL</li>
 エラー</li>
 <li><code>? VAL("42 GEMS")</code> は何を表示しますか？ (a) 0 (b) 42 GEMS
 (c) エラー (d) 42</li>
+</ol>
+<!-- status: final -->
+<h1 id="第5章質問する">第5章：質問する</h1>
+<p>これまでは、プログラムが一方的に話してきました。この章では、プログラムが質問を始めます。名前、数、選択、ひとつのキー。質問するプログラムは、実行するたびに違う動きができます。そして、思ってもみない答えを渡されることもあります。だからこの章の最後では、わざとプログラムを壊してみます。</p>
+<h2 id="レッスン-5.1-inputでたずねる">レッスン 5.1 —
+INPUTでたずねる</h2>
+<p><strong>目標：</strong> プログラムに質問させ、答えを箱にしまう。</p>
+<p><strong>イメージ：</strong>
+空欄がひとつだけの申込書です。プログラムが質問を表示し、あなたが入力するのを待ち、RETURNキーを押すと答えを箱に入れます。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;HOW MANY GEMS&quot;;G</span>
+<span class="ln">20 PRINT &quot;YOU HAVE&quot;;G;&quot;GEMS&quot;</span>
+<span class="ln">RUN</span></code></pre>
+<p>プログラムは <code>HOW MANY GEMS?</code>
+と表示し、カーソルを点滅させて待ちます。<code>12</code>
+と入力してRETURNキーを押すと、<code>YOU HAVE 12 GEMS</code>
+と表示されます。</p>
+<p><code>INPUT</code> をうまく使うための3つのルールがあります。</p>
+<ul>
+<li><strong>質問と箱の間にはセミコロンを入れます。</strong>
+コンマを使った <code>INPUT "HOW MANY GEMS",G</code> は
+<code>?SYNTAX  ERROR</code> になります。</li>
+<li><strong><code>INPUT</code>
+は自分で疑問符と空白を付け足します。</strong>
+だから、質問の文には疑問符を入れないでおきましょう。<code>10 INPUT "NAME?";N$</code>
+を試すと、<code>NAME??</code> と表示されます。</li>
+<li><strong><code>INPUT</code>
+はプログラムの中でしか使えません。</strong>
+行番号なしでそれだけ入力すると、<code>?ILLEGAL DIRECT  ERROR</code>
+になります。（<em>ダイレクト</em>は「今すぐ」という意味で、第2章で出てきた1番目の種類の命令の仕方です。）</li>
+</ul>
+<h2 id="レッスン-5.2-言葉か数か">レッスン 5.2 — 言葉か数か</h2>
+<p><strong>目標：</strong>
+答えに合った種類の箱を選び、違う種類のものが入力されたらどうなるかを見る。</p>
+<p><strong>イメージ：</strong>
+ひとつの形しか入らない差し込み口です。数の箱には数しか入りませんが、<code>$</code>
+の箱には何でも入ります。</p>
+<p><strong>予想してから、試しましょう。</strong>
+宝石のプログラムをもう一度実行し、今度は数のかわりに <code>LOTS</code>
+と入力します。</p>
+<p><strong>なぜそうなるのか。</strong> C64は
+<code>?REDO FROM START</code>
+と答え、同じ質問をもう一度します。数の箱に文字は入らないので、丁寧に断って、もう一度チャンスをくれるのです。今度は
+<code>12</code>
+と入力すると、プログラムは何事もなかったかのように続きます。</p>
+<p><code>$</code> の箱は、数字も含めて何でも受け取ります。</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;YOUR HERO&#39;S NAME&quot;;N$</span>
+<span class="ln">20 PRINT &quot;WELCOME, &quot;;N$;&quot;!&quot;</span>
+<span class="ln">RUN</span></code></pre>
+<p><strong>整理しよう。</strong>
+答えで何を<em>する</em>かによって箱を選びましょう。計算に使うなら、数の箱です。表示したり、ほかの文字とつなげたりするだけなら、<code>$</code>
+の箱です。</p>
+<h2 id="レッスン-5.3-答えがひとつより多いとき">レッスン 5.3 —
+答えがひとつより多いとき</h2>
+<p><strong>目標：</strong>
+2つの答えを一度にたずね、コンマのわなを知る。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;TWO SCORES&quot;;A,B</span>
+<span class="ln">20 PRINT &quot;TOTAL:&quot;;A+B</span>
+<span class="ln">RUN</span></code></pre>
+<p><code>3,4</code> と入力してRETURNキーを押すと、<code>7</code>
+になります。ひとつの <code>INPUT</code>
+で、いくつもの箱を埋められます。プログラムの中でも答えの中でも、コンマで区切ります。</p>
+<p><strong>予想しよう：</strong> <code>3</code>
+だけを入力してRETURNキーを押したら、どうなるでしょう？</p>
+<p><strong>なぜそうなるのか。</strong> C64は <code>??</code>
+と表示して待ちます。まだ2つ目の答えが必要なのです。<code>4</code>
+と入力すると、続きます。逆に <code>3,4,5</code>
+のように多すぎる答えを入力すると、最初の2つを使って
+<code>?EXTRA IGNORED</code> と表示します。</p>
+<p><strong>コンマのわな。</strong>
+コンマが答えと答えを区切るので、答えの<em>中に</em>コンマがあると、答えがそこで切れてしまいます。名前をたずねて
+<code>SMITH, JO</code> と入力すると、箱には <code>SMITH</code>
+だけが入り、<code>?EXTRA IGNORED</code>
+と表示されます。質問を書くときは、答えにコンマを入力する人がいないか考えましょう。</p>
+<h2 id="レッスン-5.4-キーをひとつずつ">レッスン 5.4 —
+キーをひとつずつ</h2>
+<p><strong>目標：</strong>
+RETURNキーを待たずに、押された瞬間にひとつのキーを読み取る。</p>
+<p><strong>イメージ：</strong>
+ゲームのコントローラーです。ゲームは、言葉を入力してRETURNキーを押すようには求めません。押したキーにすぐ気づきます。</p>
+<p><code>GET</code> は、キーが押されていれば、そのキーをひとつ
+<code>$</code>
+の箱に読み込みます。キーが押されていなければ、箱には<strong>空の文字列</strong>、つまり文字がひとつもないものが入ります。<code>INPUT</code>
+と同じように、<code>GET</code> もプログラムの中でしか使えません。</p>
+<p><code>GET</code>
+は待ってくれないので、キーを待つときは、プログラムでこの決まった行を使います。</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 PRINT &quot;PRESS ANY KEY&quot;</span>
+<span class="ln">20 GET K$:IF K$=&quot;&quot; THEN 20</span>
+<span class="ln">30 PRINT &quot;GAME ON! YOU PRESSED &quot;;K$</span>
+<span class="ln">RUN</span></code></pre>
+<p><strong>20行目の仕組み：</strong> <code>GET K$</code>
+がキーを探します。次の <code>IF K$="" THEN 20</code>
+は、<em>箱がまだ空なら、20行目に戻ってもう一度探す</em>という意味です。プログラムはキーが来るまで20行目をぐるぐる回り、来たら30行目へ進みます。<code>IF</code>
+は第7章でちゃんと学びます。今は、20行目を、待つ必要があるどのプログラムにも写して使える、できあいの型だと思ってください。</p>
+<h2 id="レッスン-5.5-整理しよう壊してみよう">レッスン 5.5 —
+整理しよう：壊してみよう！</h2>
+<p><strong>目標：</strong>
+本当の使い手がするように、プログラムを壊そうとしてテストする。</p>
+<p>友だちの間でコインを公平に分けるプログラムです。</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 INPUT &quot;COINS&quot;;C</span>
+<span class="ln">20 INPUT &quot;FRIENDS&quot;;F</span>
+<span class="ln">30 PRINT &quot;EACH GETS&quot;;INT(C/F)</span>
+<span class="ln">40 PRINT &quot;LEAVING&quot;;C-INT(C/F)*F;&quot;ON THE TABLE&quot;</span>
+<span class="ln">RUN</span></code></pre>
+<p><strong>なぜ40行目があるの？</strong>
+学校で習った、余りのあるわり算を覚えていますか？ 100 ÷
+3は33余り1です。プログラムが33ずつ配るだけだと、最後の1枚は消えてしまい、誰かがポケットに入れてしまうかもしれません！
+40行目は残りを求めます。<code>INT(C/F)*F</code>
+は配ったコインの数（ひとり33枚 ×
+3人で99枚）で、それを全部のコインから引くと（100 − 99）1枚残ります。</p>
+<p><strong>テストのリスト。</strong>
+テストをする人は、ただプログラムをつつくだけではありません。リストに沿って進め、それぞれのテストで、実行する<strong>前に</strong>何が起こる<em>べき</em>かを書き留めます。このリストをノートに写し、それぞれの答えを自分で求めてから、テストごとにプログラムを実行して比べましょう。</p>
+<table>
+<thead>
+<tr>
+<th>テスト</th>
+<th>コイン</th>
+<th>友だち</th>
+<th>表示されるべきもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100</td>
+<td>3</td>
+<td><code>EACH GETS 33</code> と
+<code>LEAVING 1 ON THE TABLE</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>1000</td>
+<td>15</td>
+<td><code>EACH GETS 66</code> と
+<code>LEAVING 10 ON THE TABLE</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>200</td>
+<td>0</td>
+<td>?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>101</td>
+<td>2</td>
+<td><code>EACH GETS 50</code> と
+<code>LEAVING 1 ON THE TABLE</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>101</td>
+<td>−2</td>
+<td>?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>−101</td>
+<td>−2</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<p>それぞれのテストの目的はこうです。</p>
+<ul>
+<li><strong>テスト1、普通の場合。</strong> 手で確かめましょう。3人 ×
+33枚 =
+99枚配って、1枚残ります。プログラムも同じ答えなので、このテストは<strong>合格</strong>です。</li>
+<li><strong>テスト2、大きな数。</strong> 同じように確かめます。15 × 66 =
+990なので、10枚残ります。大きな数は、小さな数では隠れてしまう間違いを見つけてくれます。</li>
+<li><strong>テスト3、ありえない場合。</strong>
+誰もいないところにコインを分けることはできません。では、何が起こる<em>べき</em>でしょう？
+少なくとも、<code>EACH GETS</code> のあとに
+<code>?DIVISION BY ZERO  ERROR IN 30</code>
+となることではありません。答え自体がおかしかったとしても、止まってしまうのは<strong>不合格</strong>のテストです。プログラムは、そのかわりに何か筋の通ったことを言うべきでした。これはバグのリストに入ります。</li>
+<li><strong>テスト4、奇数。</strong>
+101枚を2人で分けると、ひとり50枚で1枚残ります。このテストは40行目そのもの、いちばん間違いが入りやすい行を確かめます。</li>
+<li><strong>テスト5、友だちの数がマイナス。</strong>
+マイナス2人の友だちなんていないので、正しい答えは「意味が通らない」です。プログラムは
+<code>EACH GETS-51</code> と <code>LEAVING-1 ON THE TABLE</code>
+と言います。みんながコインを<em>借りて</em>いて、テーブルは1枚足りないのです。これは止まるよりも悪いことです。何も警告してくれないからです。（なぜ−50ではなく−51なのでしょう？
+101 ÷ −2は−50.5で、レッスン3.3で見たように、<code>INT</code>
+はいつも<em>下</em>、小さいほうの数へ向かうからです。）<strong>不合格。</strong></li>
+<li><strong>テスト6、マイナスが2つ。</strong> <code>EACH GETS 50</code>
+はまったく筋が通って見えます。わり算で2つのマイナス記号が打ち消し合うからです。でも、次の行は
+<code>LEAVING-1 ON THE TABLE</code>
+です。半分だけ合格するテストがいちばん危険です。最初の行をちらっと見ただけなら、ちゃんと動いていると思ってしまうからです。結果は必ず<em>すべての</em>行を確かめましょう。<strong>不合格。</strong></li>
+</ul>
+<p>というわけで、結果は合格3つ、不合格3つです。止まってしまったもの（テスト3）がひとつと、間違った答え（テスト5と6）が2つ。この3つは、今すぐ全部直せます。</p>
+<p><strong>直そう。</strong>
+2行を加えます。2つの違う<em>種類</em>の直し方です。</p>
+<pre><code><span class="ln">25 C=ABS(C):F=ABS(F)</span>
+<span class="ln">27 IF F=0 THEN PRINT &quot;THERE MUST BE AT LEAST ONE FRIEND&quot;:GOTO 20</span></code></pre>
+<ul>
+<li><strong>25行目は答えを正します。</strong> <code>ABS</code>
+は、数からマイナス記号を取ったものを返す関数です。<code>ABS(-2)</code>
+は2で、<code>ABS(2)</code>
+も2です。これでマイナス2人の友だちは2人になり、テスト5と6は
+<code>EACH GETS 50</code> と <code>LEAVING 1 ON THE TABLE</code>
+になります。でも、考えてみてください。マイナス2人を2人にするのは<em>修正</em>でしょうか、それとも<em>推測</em>でしょうか？
+うっかりマイナス記号を入力したのなら修正です。ほかの何かがおかしかったのなら、間違いを隠してしまいます。どちらを選ぶかは、プログラマーの仕事の一部です。</li>
+<li><strong>27行目は答えを断ります。</strong>
+友だちが0人ならそう伝えてから、20行目に戻ってもう一度たずねます。レッスン5.4で出会ったのと同じ
+<code>IF</code> の型です。<code>IF</code>
+がどう動くのかは、第7章でくわしく説明します。</li>
+</ul>
+<div class="good-to-know">
+<p>テスト3では、なぜ止まる前に <code>EACH GETS</code>
+が表示されたのでしょう？ <code>PRINT</code>
+は項目をひとつずつ扱うからです（レッスン3.2）。<code>"EACH GETS"</code>
+は、<code>INT(C/F)</code> が求められる前に表示されたのです。かわりに
+<code>+</code> で断片をつなげると、全体がひとつの項目になります。</p>
+<pre><code><span class="ln">30 PRINT &quot;EACH GETS&quot;+STR$(INT(C/F))</span></code></pre>
+<p>普通の数なら、見た目はまったく同じです。でも友だちが0人だと、エラーだけで、<em>何も</em>表示されません。行全体を求め終わるまで、どの部分も表示されないからです。つまり
+<code>+</code> は行を<strong>全部か無か</strong>にし、<code>;</code>
+はBASICが失敗する前にどこまで進んだかを見せてくれます。バグを探すときには、それが役に立ちます。</p>
+</div>
+<p><strong>そして、全部をもう一度テストする。</strong>
+不合格だった3つだけでなく、6つのテストを全部実行しましょう。今度は6つとも合格です。直したあとにすべてのテストをもう一度実行することを<strong>回帰テスト</strong>といいます。直したことで、もともと動いていたものが壊れていないかを、プログラマーはこうして確かめるのです。</p>
+<p><strong>あなたの番：壊してみよう。</strong>
+上のリストは始まりにすぎません。リストにないテストを考え出し、思いつくかぎりの答えを試しましょう。半分の友だち、とても大きなコインの数、コインより多い友だち。答えによってはC64がエラーで止まりますし、もっと悪いことに、プログラムが平気で続けて、意味の通らない答えを出すこともあります。新しいテストは全部、何が起こるべきだったかと一緒にリストに加えましょう。</p>
+<p><strong>整理しよう。</strong>
+ノートに<strong>テストのリスト</strong>と<strong>バグのリスト</strong>をつけましょう。壊れるたびに、何を入力したか、何が起こったか、何が起こる<em>べき</em>だったかを書きます。プログラマーはこれを<strong>テスト</strong>と呼びます。最高のテスターは、わざと物を壊そうとする人です。第7章では、プログラムが答えを使う前に確かめる方法を学びます。そのとき、バグのリストはやることリストになります。</p>
+<p><strong>ノートのルール5：</strong>
+プログラムが完成したと言う前に、壊そうとしてみましょう。見つけた壊れ方は、全部書き留めます。</p>
+<div class="good-to-know">
+<p><strong>もうすぐ：答えを信じない。</strong>
+人は何でも入力できます。0人の友だち、9999人の友だち、名前の途中のコンマ。<code>INPUT</code>
+は、数が数<em>らしく</em>見えるかしか確かめません。だから、人に質問するプログラムはどれも、答えによって壊されてしまう可能性があります。直し方は、C64から今のウェブサイトまで、プログラマーがどこでも使う習慣です。答えを文字として受け取り、確かめて、意味が通るときだけ受け入れるのです。第7章で、プログラムが判断できるようになったら、その方法を学びます。</p>
+</div>
+<h2 id="練習問題-5">練習問題</h2>
+<ol type="1">
+<li><p><strong>予想してから、実行する。</strong>
+実行せずに、<code>10 INPUT "LEVEL?";L</code>
+で画面に何が表示されるかを正確に予想しましょう。実行して確かめてから、質問が正しく見えるようにプログラムを直します。</p></li>
+<li><p><strong>実行画面を再現する。</strong>
+あるプログラムの画面です。疑問符のあとに使う人の答えが入力されています。</p>
+<pre class="output"><code>WHAT&#39;S YOUR NAME? NOVA
+HOW OLD ARE YOU? 20
+HELLO NOVA! IN 10 YEARS YOU&#39;LL BE 30.</code></pre>
+<p>どんな名前と年齢でも、ちょうどこのとおりに表示するプログラムを書きましょう。最後の行の空白をよく確かめます。プログラムはスロットに保存しましょう。</p></li>
+<li><p><strong>どれかキーを押してください。</strong>
+タイトル画面のプログラムを書きましょう。画面を消し、ゲームの名前と
+<code>PRESS ANY KEY</code> を表示し、キーを待ってから
+<code>GAME ON!</code> と表示します。スロットに保存しましょう。</p></li>
+</ol>
+<h2 id="クイズ-5">クイズ</h2>
+<ol type="1">
+<li>名前を正しくたずねている行はどれですか？ (a)
+<code>INPUT "NAME",N$</code> (b) <code>INPUT N$;"NAME"</code> (c)
+<code>INPUT "NAME";N$</code> (d) <code>INPUT "NAME"+N$</code></li>
+<li>プログラムが <code>INPUT "LEVEL";L</code> を実行し、あなたは
+<code>BLUE</code> と入力しました。どうなりますか？ (a)
+<code>?REDO FROM START</code> と表示され、もう一度たずねられる (b)
+Lが0になる (c) プログラムが止まる (d) LがBLUEになる</li>
+<li><code>INPUT "READY?";A$</code> は、画面に何を表示しますか？ (a)
+<code>READY?</code> (b) <code>?READY</code> (c) <code>READY</code> (d)
+<code>READY??</code></li>
+<li>キーが押されていないときに <code>GET K$</code>
+が実行されました。K$には何が入っていますか？ (a) 空白 (b) 空の文字列 (c)
+<code>0</code> (d) エラーになる</li>
+<li>プログラムが <code>INPUT "TWO SCORES";A,B</code> とたずね、あなたは
+<code>3,4,5</code> と入力しました。どうなりますか？ (a)
+プログラムがエラーで止まる (b) もう一度たずねられる (c) Aが345になる (d)
+<code>?EXTRA IGNORED</code> と表示され、Aが3、Bが4になる</li>
 </ol>
 </main>
 </body>

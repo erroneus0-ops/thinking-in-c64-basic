@@ -849,5 +849,176 @@
    }
   ],
   "questions": []
+ },
+ {
+  "n": 5,
+  "title": "質問する",
+  "status": "final",
+  "lessons": [
+   {
+    "id": "5.1",
+    "title": "INPUTでたずねる"
+   },
+   {
+    "id": "5.2",
+    "title": "言葉か数か"
+   },
+   {
+    "id": "5.3",
+    "title": "答えがひとつより多いとき"
+   },
+   {
+    "id": "5.4",
+    "title": "キーをひとつずつ"
+   },
+   {
+    "id": "5.5",
+    "title": "整理しよう：壊してみよう！"
+   }
+  ],
+  "exercises": [
+   {
+    "n": 1,
+    "id": "ex1-657587",
+    "title": "予想してから、実行する。",
+    "text": "実行せずに、10 INPUT \"LEVEL?\";L で画面に何が表示されるかを正確に予想しましょう。実行して確かめてから、質問が正しく見えるようにプログラムを直します。",
+    "program": false,
+    "slot_id": "ch05-ex1"
+   },
+   {
+    "n": 2,
+    "id": "ex2-b6562a",
+    "title": "実行画面を再現する。",
+    "text": "あるプログラムの画面です。疑問符のあとに使う人の答えが入力されています。\n\n    {.output}\n    WHAT'S YOUR NAME? NOVA\n    HOW OLD ARE YOU? 20\n    HELLO NOVA! IN 10 YEARS YOU'LL BE 30.\n    \n\n    どんな名前と年齢でも、ちょうどこのとおりに表示するプログラムを書きましょう。最後の行の空白をよく確かめます。プログラムはスロットに保存しましょう。",
+    "program": true,
+    "slot_id": "ch05-ex2"
+   },
+   {
+    "n": 3,
+    "id": "ex3-4b88f8",
+    "title": "どれかキーを押してください。",
+    "text": "タイトル画面のプログラムを書きましょう。画面を消し、ゲームの名前と PRESS ANY KEY を表示し、キーを待ってから GAME ON! と表示します。スロットに保存しましょう。",
+    "program": true,
+    "slot_id": "ch05-ex3"
+   }
+  ],
+  "quiz": [
+   {
+    "n": 1,
+    "question": "名前を正しくたずねている行はどれですか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "INPUT \"NAME\",N$"
+     },
+     {
+      "letter": "b",
+      "text": "INPUT N$;\"NAME\""
+     },
+     {
+      "letter": "c",
+      "text": "INPUT \"NAME\";N$"
+     },
+     {
+      "letter": "d",
+      "text": "INPUT \"NAME\"+N$"
+     }
+    ],
+    "answer": "c"
+   },
+   {
+    "n": 2,
+    "question": "プログラムが INPUT \"LEVEL\";L を実行し、あなたは BLUE と入力しました。どうなりますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "?REDO FROM START と表示され、もう一度たずねられる"
+     },
+     {
+      "letter": "b",
+      "text": "Lが0になる"
+     },
+     {
+      "letter": "c",
+      "text": "プログラムが止まる"
+     },
+     {
+      "letter": "d",
+      "text": "LがBLUEになる"
+     }
+    ],
+    "answer": "a"
+   },
+   {
+    "n": 3,
+    "question": "INPUT \"READY?\";A$ は、画面に何を表示しますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "READY?"
+     },
+     {
+      "letter": "b",
+      "text": "?READY"
+     },
+     {
+      "letter": "c",
+      "text": "READY"
+     },
+     {
+      "letter": "d",
+      "text": "READY??"
+     }
+    ],
+    "answer": "d"
+   },
+   {
+    "n": 4,
+    "question": "キーが押されていないときに GET K$ が実行されました。K$には何が入っていますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "空白"
+     },
+     {
+      "letter": "b",
+      "text": "空の文字列"
+     },
+     {
+      "letter": "c",
+      "text": "0"
+     },
+     {
+      "letter": "d",
+      "text": "エラーになる"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 5,
+    "question": "プログラムが INPUT \"TWO SCORES\";A,B とたずね、あなたは 3,4,5 と入力しました。どうなりますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "プログラムがエラーで止まる"
+     },
+     {
+      "letter": "b",
+      "text": "もう一度たずねられる"
+     },
+     {
+      "letter": "c",
+      "text": "Aが345になる"
+     },
+     {
+      "letter": "d",
+      "text": "?EXTRA IGNORED と表示され、Aが3、Bが4になる"
+     }
+    ],
+    "answer": "d"
+   }
+  ],
+  "questions": []
  }
 ]
