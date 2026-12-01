@@ -30,6 +30,7 @@ as they are verified. String-function edge cases live in `reference/entries/20-s
 | RND after reset | first three `RND(1)`: .185564016, .0468986348, .827743801, identical every reset |
 | Seeding | `X=RND(-TI)` then `RND(1)` differs across resets |
 | FRE(0) at boot | -26627 (add 65536 → 38909) |
+| Coin-sharing tests (Ch 5.5) | `INT(C/F)` and `C-INT(C/F)*F`: 100/3 → 33, 1; 1000/15 → 66, 10; 200/0 → EACH GETS then ?DIVISION BY ZERO  ERROR IN 30; 101/2 → 50, 1; 101/−2 → EACH GETS-51, LEAVING-1 (no space before a negative); −101/−2 → 50, -1 |
 | A lone period | `?.` → 0 |
 | TI and TI$ are one clock | (verified by the editor, 28 Nov) Setting TI$ resets TI too: `10 TI$="000000"` / `20 IF TI<100 THEN 20` / `30 ?TI,TI$` → 100  000001. Later readings 1044 / 000017 and 1356 / 000022: TI$ truncates to whole seconds. GOTO 30 reads without resetting; RUN resets. TI itself is read-only. Editor's direct-mode edges: `?TI:TI=0:?TI` prints TI then ?SYNTAX  ERROR; `TI$="0"` → ?ILLEGAL QUANTITY  ERROR (six digits required); `TI$="000000":?TI` → 0 |
 

@@ -113,6 +113,8 @@ RUN
 | 2 | 1000 | 15 | `EACH GETS 66` and `LEAVING 10 ON THE TABLE` |
 | 3 | 200 | 0 | ? |
 | 4 | 101 | 2 | `EACH GETS 50` and `LEAVING 1 ON THE TABLE` |
+| 5 | 101 | −2 | ? |
+| 6 | −101 | −2 | ? |
 
 Here's what each test is for:
 
@@ -120,8 +122,12 @@ Here's what each test is for:
 - **Test 2, bigger numbers.** Same check: 15 × 66 = 990, so 10 are left. Big numbers catch mistakes that small ones can hide.
 - **Test 3, an impossible case.** You can't share coins among nobody, so what *should* happen? Certainly not this: `EACH GETS`, then `?DIVISION BY ZERO  ERROR IN 30`. Even though the answer was silly, a crash is a **failed** test: the program should have said something sensible instead. That goes in your bug list.
 - **Test 4, an odd number.** 101 coins between 2 friends is 50 each with 1 left. This test checks line 40 itself, the line most likely to have a mistake in it.
+- **Test 5, a negative number of friends.** Nobody can have −2 friends, so the right answer is "that makes no sense". The program says `EACH GETS-51` and `LEAVING-1 ON THE TABLE`: everyone *owes* coins, and the table is short one. That's worse than a crash, because nothing warns you. (Why −51 and not −50? 101 ÷ −2 is −50.5, and `INT` always rounds *down*, toward the smaller number, just as Lesson 3.3 showed.) **Failed.**
+- **Test 6, two negatives.** `EACH GETS 50` looks perfectly sensible: the two minus signs cancel out in the division. But the next line says `LEAVING-1 ON THE TABLE`. A test that half-passes is the most dangerous kind, because a quick glance at the first line would have called it working. Always check *every* line of the result. **Failed.**
 
-**Your turn: break it.** The list above is just the start. Invent tests it doesn't cover, and try every kind of answer you can think of. Some answers make the C64 stop with an error; others are worse, because the program carries on happily and gives an answer that makes no sense. (Hint: what about a negative number of friends?) Add every new test to your list, with what should have happened.
+So the score is 3 passes and 3 failures: one crash (test 3) and two wrong answers (tests 5 and 6). Every one of those failures is a bug you'll fix in Chapter 7.
+
+**Your turn: break it.** The list above is just the start. Invent tests it doesn't cover, and try every kind of answer you can think of: half a friend, a huge number of coins, more friends than coins. Some answers make the C64 stop with an error; others are worse, because the program carries on happily and gives an answer that makes no sense. Add every new test to your list, with what should have happened.
 
 **Organize it.** Keep your **testing list** and a **bug list** in your notebook: for each break, write what you typed, what happened, and what *should* have happened. Programmers call this **testing**, and the best testers are the ones who try to break things on purpose. In Chapter 7 you'll learn how a program can check its answers before using them, and your bug list becomes a to-do list.
 
