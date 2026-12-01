@@ -678,5 +678,176 @@
    }
   ],
   "questions": []
+ },
+ {
+  "n": 4,
+  "title": "データとしての言葉",
+  "status": "final",
+  "lessons": [
+   {
+    "id": "4.1",
+    "title": "言葉をつなげる"
+   },
+   {
+    "id": "4.2",
+    "title": "言葉の長さは？"
+   },
+   {
+    "id": "4.3",
+    "title": "一部を取り出す"
+   },
+   {
+    "id": "4.4",
+    "title": "数と言葉"
+   },
+   {
+    "id": "4.5",
+    "title": "合体ネーム"
+   }
+  ],
+  "exercises": [
+   {
+    "n": 1,
+    "id": "ex1-b39cab",
+    "title": "つなげる。",
+    "text": "SKYとKNIGHTのような2つの言葉を、2つの文字の箱に入れましょう。間に空白を入れてつなげ、結果を表示します。それから LEN を表示して、空白も数えられていることを確かめましょう。",
+    "program": false,
+    "slot_id": "ch04-ex1"
+   },
+   {
+    "n": 2,
+    "id": "ex2-776b55",
+    "title": "2つの方法で直す。",
+    "text": "L = 5 のあとに PRINT \"LEVEL: \"+L とするとエラーになります。なぜかを説明してから、一度はセミコロンを使って、もう一度は STR$ を使って直しましょう。2つ目の直し方では、かっこを使って空白を確かめます。",
+    "program": false,
+    "slot_id": "ch04-ex2"
+   },
+   {
+    "n": 3,
+    "id": "ex3-6d7366",
+    "title": "作る：時計。",
+    "text": "ダイレクトモードで、TI$ = \"093000\" と一度だけC64の時計を合わせます。次に、TI$ を 09:30:00 のように、時・分・秒の間にコロンを入れて表示する1行のプログラムを書きましょう。レッスン4.3の道具（LEFT$、MID$、RIGHT$ を、好きな組み合わせで）を使います。実行して、1分待ってから、もう一度実行しましょう。C64のページでスロットに保存します。",
+    "program": true,
+    "slot_id": "ch04-ex3"
+   }
+  ],
+  "quiz": [
+   {
+    "n": 1,
+    "question": "? LEN(\"GAME ON\") は何を表示しますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "6"
+     },
+     {
+      "letter": "b",
+      "text": "7"
+     },
+     {
+      "letter": "c",
+      "text": "2"
+     },
+     {
+      "letter": "d",
+      "text": "エラー"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 2,
+    "question": "? LEFT$(\"FIREBALL\",4) は何を表示しますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "BALL"
+     },
+     {
+      "letter": "b",
+      "text": "FIREB"
+     },
+     {
+      "letter": "c",
+      "text": "FIRE"
+     },
+     {
+      "letter": "d",
+      "text": "EBAL"
+     }
+    ],
+    "answer": "c"
+   },
+   {
+    "n": 3,
+    "question": "? \"HP: \"+20 はどうなりますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "HP: 20"
+     },
+     {
+      "letter": "b",
+      "text": "?TYPE MISMATCH  ERROR"
+     },
+     {
+      "letter": "c",
+      "text": "HP:"
+     },
+     {
+      "letter": "d",
+      "text": "20"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 4,
+    "question": "PRINT \"[\";STR$(5);\"]\" は何を表示しますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "[ 5]"
+     },
+     {
+      "letter": "b",
+      "text": "[5]"
+     },
+     {
+      "letter": "c",
+      "text": "[05]"
+     },
+     {
+      "letter": "d",
+      "text": "エラー"
+     }
+    ],
+    "answer": "a"
+   },
+   {
+    "n": 5,
+    "question": "? VAL(\"42 GEMS\") は何を表示しますか？",
+    "options": [
+     {
+      "letter": "a",
+      "text": "0"
+     },
+     {
+      "letter": "b",
+      "text": "42 GEMS"
+     },
+     {
+      "letter": "c",
+      "text": "エラー"
+     },
+     {
+      "letter": "d",
+      "text": "42"
+     }
+    ],
+    "answer": "d"
+   }
+  ],
+  "questions": []
  }
 ]

@@ -220,6 +220,25 @@ id="toc-レッスン-3.5-ランダムの秘密">レッスン 3.5 —
 <li><a href="#練習問題-3" id="toc-練習問題-3">練習問題</a></li>
 <li><a href="#クイズ-3" id="toc-クイズ-3">クイズ</a></li>
 </ul></li>
+<li><a href="#第4章データとしての言葉"
+id="toc-第4章データとしての言葉">第4章：データとしての言葉</a>
+<ul>
+<li><a href="#レッスン-4.1-言葉をつなげる"
+id="toc-レッスン-4.1-言葉をつなげる">レッスン 4.1 —
+言葉をつなげる</a></li>
+<li><a href="#レッスン-4.2-言葉の長さは"
+id="toc-レッスン-4.2-言葉の長さは">レッスン 4.2 —
+言葉の長さは？</a></li>
+<li><a href="#レッスン-4.3-一部を取り出す"
+id="toc-レッスン-4.3-一部を取り出す">レッスン 4.3 —
+一部を取り出す</a></li>
+<li><a href="#レッスン-4.4-数と言葉"
+id="toc-レッスン-4.4-数と言葉">レッスン 4.4 — 数と言葉</a></li>
+<li><a href="#レッスン-4.5-合体ネーム"
+id="toc-レッスン-4.5-合体ネーム">レッスン 4.5 — 合体ネーム</a></li>
+<li><a href="#練習問題-4" id="toc-練習問題-4">練習問題</a></li>
+<li><a href="#クイズ-4" id="toc-クイズ-4">クイズ</a></li>
+</ul></li>
 </ul>
 </details>
 <!-- status: final -->
@@ -1287,6 +1306,231 @@ C64での「ランダム」が本当は何を意味するのかを知る。</p>
 C64がリセットされる</li>
 <li>リセットした直後、<code>? RND(1)</code> は… (a) 毎回同じ数になる (b)
 毎回違う数になる (c) いつも0になる (d) エラーになる</li>
+</ol>
+<!-- status: final -->
+<h1 id="第4章データとしての言葉">第4章：データとしての言葉</h1>
+<p>プログラムが扱うのは数だけではありません。名前、タイトル、メッセージ、コードも情報です。C64はそれをつなげたり、長さを測ったり、切り分けたりできます。この章ではその方法を学び、最後には新しいモンスターの名前を作り出します。ここで使うものは、ほとんどが<strong>関数</strong>です。関数とは何だったか思い出したいときは、レッスン3.0を見直しましょう。</p>
+<h2 id="レッスン-4.1-言葉をつなげる">レッスン 4.1 — 言葉をつなげる</h2>
+<p><strong>目標：</strong> 文字の断片をつなげて、ひとつにする。</p>
+<p><strong>イメージ：</strong>
+ブロックをカチッとはめ合わせるところです。2つのブロックが1本の長いブロックになり、さらにつなげていくこともできます。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">A$ = &quot;GOLD&quot;</span>
+<span class="ln">B$ = &quot;EN&quot;</span>
+<span class="ln">? A$+B$</span></code></pre>
+<p>C64は <code>GOLDEN</code> と答えます。文字では、<strong>+</strong>
+の記号は足し算ではなく、つなげることを意味します。プログラマーは、文字をつなげることを<strong>連結</strong>と呼びます。ブロックをはめ合わせることの、ちょっと難しい言い方です。</p>
+<p>引用符で囲んだ文字も含めて、好きなだけつなげられます。</p>
+<pre><code><span class="ln">? &quot;SKY&quot;+&quot; &quot;+&quot;KNIGHT&quot;</span></code></pre>
+<p>これで <code>SKY KNIGHT</code>
+になります。真ん中の空白もひとつの文字の断片なので、ほかと同じようにつなげられます。</p>
+<p><strong>予想してから、試しましょう。</strong></p>
+<pre><code><span class="ln">? &quot;SCORE: &quot;+5</span></code></pre>
+<p><strong>なぜうまくいかないのか。</strong> C64は
+<code>?TYPE MISMATCH  ERROR</code>
+と答えます。文字と文字はつなげられますし、数と数は足せます。でも
+<code>+</code>
+は、その2つを混ぜられません。「つなげる」のか「足す」のか、わからないからです。（数を文字に変えてつなげる方法は、レッスン4.4で紹介します。）</p>
+<h2 id="レッスン-4.2-言葉の長さは">レッスン 4.2 — 言葉の長さは？</h2>
+<p><strong>目標：</strong> <code>LEN</code>
+で文字の長さを測り、それを使ってタイトルを中央に置く。</p>
+<p><strong>イメージ：</strong>
+言葉のゲームでタイルを数えるところです。文字はひとつひとつがタイルで、空白もタイルです。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">? LEN(&quot;DRAGON&quot;)</span>
+<span class="ln">? LEN(&quot;GAME ON&quot;)</span></code></pre>
+<p>C64は <code>6</code> と <code>7</code> と答えます。<code>LEN</code>
+は文字の数を数え、GAME ONの空白もひとつと数えます。</p>
+<p><strong>タイトルを中央に置く。</strong>
+C64の画面の幅は40文字です。タイトルを真ん中に置くには、余った場所の半分だけ右へずらします。<code>SPC(n)</code>
+はカーソルをn文字分右へ動かします（そこにあるものを消すのではなく飛び越えるので、何もない行で使うのがいちばんです）。</p>
+<pre><code><span class="ln">T$ = &quot;GAME OVER&quot;</span>
+<span class="ln">PRINT SPC(INT((40-LEN(T$))/2));T$</span></code></pre>
+<p>タイトルを何文字分ずらすか<strong>予想しましょう</strong>。GAME
+OVERは9文字なので、残りは40 − 9 = 31文字です。その半分を
+<code>INT</code>
+で切り捨てると15になります。タイトルは画面の真ん中に来ます。<code>T$</code>
+にどんなタイトルを入れても、同じようにうまくいきます。</p>
+<h2 id="レッスン-4.3-一部を取り出す">レッスン 4.3 — 一部を取り出す</h2>
+<p><strong>目標：</strong>
+<code>LEFT$</code>、<code>RIGHT$</code>、<code>MID$</code>
+で、文字の一部を切り出す。</p>
+<p><strong>イメージ：</strong>
+文字タイルを1列に並べたものです。左の端から何枚か、右の端から何枚か、または真ん中から何枚か取り出せます。</p>
+<p><strong>やってみよう。</strong></p>
+<pre><code><span class="ln">? LEFT$(&quot;DRAGONFIRE&quot;,6)</span>
+<span class="ln">? RIGHT$(&quot;DRAGONFIRE&quot;,4)</span></code></pre>
+<p>C64は <code>DRAGON</code> と <code>FIRE</code>
+と答えます。<code>LEFT$(文字, n)</code>
+は左からn文字を取り出し、<code>RIGHT$(文字, n)</code>
+は右からn文字を取り出します。</p>
+<p><strong>予想しよう。</strong> <code>MID$(文字, 開始, n)</code>
+は、<code>開始</code>
+の位置からn文字を取り出します。これは何を表示するでしょう？</p>
+<pre><code><span class="ln">? MID$(&quot;DRAGONFIRE&quot;,4,3)</span></code></pre>
+<p><strong>なぜそうなるのか。</strong>
+C64と同じように、1から始めてタイルに番号を付けてみましょう。</p>
+<pre class="diagram"><code>番号:    1  2  3  4  5  6  7  8  9 10
+文字:    D  R  A  G  O  N  F  I  R  E
+                  └──┴──┘
+                  4番目から始めて、3枚取る</code></pre>
+<p>答えは <code>GON</code>
+です。4番目の文字のGから始めて、3文字を取り出します。最後の数を省くと、<code>MID$</code>
+は最後まで全部を取り出します：<code>MID$("DRAGONFIRE",7)</code> は
+<code>FIRE</code> になります。</p>
+<table>
+<thead>
+<tr>
+<th>関数</th>
+<th>取り出すもの</th>
+<th>例</th>
+<th>答え</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEFT$(T$,n)</code></td>
+<td>左からn文字</td>
+<td><code>LEFT$("DRAGONFIRE",6)</code></td>
+<td>DRAGON</td>
+</tr>
+<tr>
+<td><code>RIGHT$(T$,n)</code></td>
+<td>右からn文字</td>
+<td><code>RIGHT$("DRAGONFIRE",4)</code></td>
+<td>FIRE</td>
+</tr>
+<tr>
+<td><code>MID$(T$,s,n)</code></td>
+<td>位置sからn文字</td>
+<td><code>MID$("DRAGONFIRE",4,3)</code></td>
+<td>GON</td>
+</tr>
+</tbody>
+</table>
+<p>3つとも <code>$</code>
+で終わっています。返してくれるものが文字だからです。</p>
+<div class="good-to-know">
+<p><code>MID$</code>
+は、ほかの2つの仕事もできます。<code>MID$("DRAGONFIRE",1,6)</code> は
+<code>LEFT$("DRAGONFIRE",6)</code>
+と同じようにDRAGONになり、<code>MID$("DRAGONFIRE",7,4)</code> は
+<code>RIGHT$("DRAGONFIRE",4)</code>
+と同じようにFIREになります。では、なぜ3つもあるのでしょう？
+<code>LEFT$</code> と <code>RIGHT$</code>
+は、「最初の6文字」「最後の4文字」と、意図をそのまま表してくれるからです。どこでも
+<code>MID$</code>
+を使えばそろって見えますし、3つを使い分ければ読みやすくなります。どちらも正解です。正しい答えの中から選ぶのも、プログラミングの一部なのです。</p>
+</div>
+<h2 id="レッスン-4.4-数と言葉">レッスン 4.4 — 数と言葉</h2>
+<p><strong>目標：</strong>
+数を文字に、文字を数に変え、文字の中に何が入っているかを正確に見られるようになる。</p>
+<p><strong>やってみよう。</strong> <code>STR$</code>
+は数を文字に変えるので、つなげられるようになります。</p>
+<pre><code><span class="ln">L = 5</span>
+<span class="ln">? &quot;LEVEL &quot;+STR$(L)</span></code></pre>
+<p>空白も含めて、何が表示されるか正確に<strong>予想しましょう</strong>。</p>
+<p><strong>なぜおかしく見えるのか。</strong> C64は空白を2つはさんで
+<code>LEVEL  5</code> と答えます。ひとつは <code>"LEVEL "</code>
+から来ましたが、もうひとつはどこから来たのでしょう？
+中をのぞいてみましょう。</p>
+<pre><code><span class="ln">? &quot;[&quot;;STR$(42);&quot;]&quot;</span>
+<span class="ln">? LEN(STR$(42))</span></code></pre>
+<p>答えは <code>[ 42]</code> と <code>3</code> です。<code>STR$</code>
+は、C64がいつも正の数の前にマイナス記号のために空けておく空白を、そのまま残すのです。だから、LEVELの後ろに空白を入れない
+<code>"LEVEL"+STR$(L)</code> なら、<code>LEVEL 5</code> になります。</p>
+<p><strong>整理しよう。</strong>
+文字には、最初や最後の空白のような、目に見えないものが隠れていることがあります。文字がおかしく見えたら、上のようにかっこで囲んで、そこに何があるのかを正確に見ましょう。</p>
+<p><strong>ノートのルール4：</strong>
+文字がおかしく見えたら、かっこではさんで表示しましょう。かっこの中にあるものが、箱の中身そのものです。</p>
+<p><strong>反対の向き。</strong> <code>VAL</code>
+は文字を数に変えます。</p>
+<pre><code><span class="ln">? VAL(&quot;123&quot;)+1</span>
+<span class="ln">? VAL(&quot;42 GEMS&quot;)</span>
+<span class="ln">? VAL(&quot;GEMS&quot;)</span></code></pre>
+<p>C64は <code>124</code>、<code>42</code>、<code>0</code>
+と答えます。<code>VAL</code>
+は文字の最初から数字を読み、数の一部でないものが出てきたところで止まります。最初に数字がなければ0になります。</p>
+<h2 id="レッスン-4.5-合体ネーム">レッスン 4.5 — 合体ネーム</h2>
+<p><strong>目標：</strong>
+この章で学んだことを全部組み合わせて、新しいモンスターの名前を作り出す。</p>
+<p><strong>イメージ：</strong>
+2匹のモンスターを1匹に合体させるところです。片方の前半分と、もう片方の後ろ半分です。</p>
+<p><strong>一歩ずつ、やってみよう。</strong>
+どの行もひとつの仕事をし、途中の答えは箱にしまっておきます（<strong>変数を表示</strong>を開くと、箱が埋まっていくのが見えます）。</p>
+<pre><code><span class="ln">A$ = &quot;DRAGON&quot;</span>
+<span class="ln">B$ = &quot;KITTEN&quot;</span>
+<span class="ln">H1 = INT(LEN(A$)/2)</span>
+<span class="ln">H2 = INT(LEN(B$)/2)</span>
+<span class="ln">F$ = LEFT$(A$,H1) + RIGHT$(B$,H2)</span>
+<span class="ln">PRINT F$</span></code></pre>
+<p>最後の行の前に、合体した名前を<strong>予想しましょう</strong>。DRAGONは6文字なので
+<code>H1</code> は3、KITTENの半分の <code>H2</code> も3です。</p>
+<p><strong>今度はまとめて。</strong>
+それぞれの段階に納得したら、同じことが1行に収まります。箱のかわりに、箱を埋めた計算をそのまま入れるのです。</p>
+<pre><code><span class="ln">A$ = &quot;DRAGON&quot;</span>
+<span class="ln">B$ = &quot;KITTEN&quot;</span>
+<span class="ln">? LEFT$(A$,INT(LEN(A$)/2))+RIGHT$(B$,INT(LEN(B$)/2))</span></code></pre>
+<p><strong>なぜそうなるのか。</strong> C64は <code>DRATEN</code>
+と答えます。<code>LEN</code>
+がそれぞれの名前を測り、2で割って半分を求め、<code>INT</code>
+がそれを整数にし、<code>LEFT$</code> と <code>RIGHT$</code>
+が切り出し、<code>+</code>
+がはめ合わせます。この章の道具が全部、1行に入っています。</p>
+<p>今度は自分で試しましょう。<code>A$ = "PHOENIX"</code> と
+<code>B$ = "TIGER"</code> で <code>PHOER</code>
+になります。<code>INT</code>
+がそれぞれの半分を切り捨てるので、文字数が奇数の名前でもうまくいきます。2つの名前を入れ替えると、まったく違うモンスターになります。</p>
+<div class="good-to-know">
+<p>ひとつのプログラムに、別々の2つの仕事を入れて、<code>END</code>
+で分けておくことができます。</p>
+<pre><code><span class="ln">10 TI$=&quot;093000&quot;</span>
+<span class="ln">20 END</span>
+<span class="ln">30 PRINT LEFT$(TI$,2);&quot;:&quot;;MID$(TI$,3,2);&quot;:&quot;;RIGHT$(TI$,2)</span></code></pre>
+<p><code>RUN</code>
+は1つ目の仕事（時計を合わせる）をして、20行目で止まります。<code>RUN 30</code>
+か <code>GOTO 30</code>
+は2つ目の仕事（時刻を表示する）を、何度でもします。ここではどちらでも動きます。<code>RUN</code>
+はプログラムの箱を空にしますが、<code>TI$</code>
+はあなたの箱ではありません。C64自身の時計で、ずっと動き続けているのです。</p>
+<p><code>END</code> のいとこが <code>STOP</code> です。<code>STOP</code>
+は <code>BREAK IN 20</code>
+と表示してプログラムを一時停止し、<code>CONT</code>
+と入力すると、そこから30行目へと続けます。プログラマーが
+<code>STOP</code> と <code>CONT</code>
+を使うのは、たいてい間違いを探すときです。あとでちゃんと紹介します。</p>
+</div>
+<h2 id="練習問題-4">練習問題</h2>
+<ol type="1">
+<li><strong>つなげる。</strong>
+SKYとKNIGHTのような2つの言葉を、2つの文字の箱に入れましょう。間に空白を入れてつなげ、結果を表示します。それから
+<code>LEN</code>
+を表示して、空白も数えられていることを確かめましょう。</li>
+<li><strong>2つの方法で直す。</strong> <code>L = 5</code> のあとに
+<code>PRINT "LEVEL: "+L</code>
+とするとエラーになります。なぜかを説明してから、一度はセミコロンを使って、もう一度は
+<code>STR$</code>
+を使って直しましょう。2つ目の直し方では、かっこを使って空白を確かめます。</li>
+<li><strong>作る：時計。</strong>
+ダイレクトモードで、<code>TI$ = "093000"</code>
+と一度だけC64の時計を合わせます。次に、<code>TI$</code> を
+<code>09:30:00</code>
+のように、時・分・秒の間にコロンを入れて表示する1行のプログラムを書きましょう。レッスン4.3の道具（<code>LEFT$</code>、<code>MID$</code>、<code>RIGHT$</code>
+を、好きな組み合わせで）を使います。実行して、1分待ってから、もう一度実行しましょう。C64のページでスロットに保存します。</li>
+</ol>
+<h2 id="クイズ-4">クイズ</h2>
+<ol type="1">
+<li><code>? LEN("GAME ON")</code> は何を表示しますか？ (a) 6 (b) 7 (c) 2
+(d) エラー</li>
+<li><code>? LEFT$("FIREBALL",4)</code> は何を表示しますか？ (a) BALL (b)
+FIREB (c) FIRE (d) EBAL</li>
+<li><code>? "HP: "+20</code> はどうなりますか？ (a) HP: 20 (b)
+<code>?TYPE MISMATCH  ERROR</code> (c) HP: (d) 20</li>
+<li><code>PRINT "[";STR$(5);"]"</code> は何を表示しますか？ (a)
+<code>[ 5]</code> (b) <code>[5]</code> (c) <code>[05]</code> (d)
+エラー</li>
+<li><code>? VAL("42 GEMS")</code> は何を表示しますか？ (a) 0 (b) 42 GEMS
+(c) エラー (d) 42</li>
 </ol>
 </main>
 </body>
