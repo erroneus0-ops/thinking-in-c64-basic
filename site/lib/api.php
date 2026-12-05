@@ -245,9 +245,23 @@ function handle_api(string $route, string $root): void {
             if (!in_array($kind, ['exercise', 'note'], true) || !preg_match('/^[\w.:-]{1,40}$/', $item) || strlen($text) > 20000) {
                 json_out(['error' => 'That couldn’t be saved'], 400); return;
             }
-            db($root)->prepare('INSERT INTO responses (chapter, kind, item, text, user, ip, device) VALUES (?, ?, ?, ?, ?, ?, ?)')
-                     ->execute([(int)($in['chapter'] ?? 0), $kind, $item, $text, $c['user'], $c['ip'], $c['device']]);
-            json_out(['saved' => true]);
+            // Autosave (draft) updates the item's current, unfinished record; Save finishes it, so the
+            // next change starts a new record. History = the finished records.
+            $pdo = db($root); $chapter = (int)($in['chapter'] ?? 0); $draft = !empty($in['draft']);
+            $q = $pdo->prepare('SELECT id, finished FROM responses WHERE user = ? AND chapter = ? AND kind = ? AND item = ? ORDER BY id DESC LIMIT 1');
+            $q->execute([$c['user'], $chapter, $kind, $item]);
+            $cur = $q->fetch();
+            $open = $cur && (int)$cur['finished'] === 0;
+            if ($draft && $text === '') {   // the box was emptied: drop the unfinished record
+                if ($open) $pdo->prepare('DELETE FROM responses WHERE id = ?')->execute([$cur['id']]);
+            } elseif ($open) {
+                $pdo->prepare("UPDATE responses SET text = ?, finished = ?, ip = ?, device = ?, created_at = datetime('now', 'localtime') WHERE id = ?")
+                    ->execute([$text, $draft ? 0 : 1, $c['ip'], $c['device'], $cur['id']]);
+            } elseif ($text !== '') {
+                $pdo->prepare('INSERT INTO responses (chapter, kind, item, text, user, ip, device, finished) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+                    ->execute([$chapter, $kind, $item, $text, $c['user'], $c['ip'], $c['device'], $draft ? 0 : 1]);
+            }
+            json_out(['saved' => true, 'draft' => $draft]);
             return;
         }
 
@@ -255,12 +269,16 @@ function handle_api(string $route, string $root): void {
             // Newest version of each item, or the full history with ?all=1.
             $ch = isset($_GET['chapter']) ? (int)$_GET['chapter'] : -1;
             // Newest version of each item: your own, or everyone's with ?everyone=1.
-            $sql = 'SELECT r.* FROM responses r JOIN (SELECT MAX(id) id FROM responses
-                      WHERE (? < 0 OR chapter = ?) AND (? = 1 OR user = ?) GROUP BY user, chapter, kind, item) m
-                    ON r.id = m.id ORDER BY r.user, r.chapter, r.kind, r.item';
+            // Newest FINISHED record of each item, plus any unfinished (autosaved) record, which is
+            // always the newest. Each row says which it is (finished = 1 or 0).
+            $sql = 'SELECT * FROM (SELECT r.* FROM responses r JOIN (SELECT MAX(id) id FROM responses
+                      WHERE (:ch < 0 OR chapter = :ch) AND (:all = 1 OR user = :u) AND finished = 1 GROUP BY user, chapter, kind, item) m
+                    ON r.id = m.id
+                    UNION ALL SELECT * FROM responses WHERE (:ch < 0 OR chapter = :ch) AND (:all = 1 OR user = :u) AND finished = 0)
+                    ORDER BY user, chapter, kind, item, finished DESC';
             $q = db($root)->prepare($sql);
-            $q->bindValue(1, $ch, PDO::PARAM_INT); $q->bindValue(2, $ch, PDO::PARAM_INT);
-            $q->bindValue(3, isset($_GET['everyone']) ? 1 : 0, PDO::PARAM_INT); $q->bindValue(4, $c['user']);
+            $q->bindValue(':ch', $ch, PDO::PARAM_INT);
+            $q->bindValue(':all', isset($_GET['everyone']) ? 1 : 0, PDO::PARAM_INT); $q->bindValue(':u', $c['user']);
             $q->execute();
             json_out($q->fetchAll());
             return;

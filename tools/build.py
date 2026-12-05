@@ -38,6 +38,8 @@ def extract_content(chapters, lang="en"):
         if path.stem.startswith("9"):   # appendices: reference pages, no lessons or quizzes
             continue
         text = path.read_text(encoding="utf-8")
+        if chapter_status(text) == "coming":   # a preview: nothing to do in the workbook yet
+            continue
         M = MARK[lang]
         m = re.search(M["chapter"], text, re.M)
         if m:
@@ -127,6 +129,8 @@ def without_tester_questions(text):
 def with_testing_theme(text):
     """Chapters in testing get an "In testing" badge on their title (shown in the contents too),
     a banner under the title, and a section the template styles in the testing colors."""
+    if chapter_status(text) == "coming":
+        return with_coming_theme(text)
     if chapter_status(text) != "testing":
         return text
     # Keep the heading's link anchor the same as it will be once the chapter is final.
@@ -138,18 +142,82 @@ def with_testing_theme(text):
                   r"Tell us what works and what doesn't in your notes.\n:::\n", text, count=1, flags=re.M)
     return text   # the amber border is drawn around the finished chapter by wrap_testing_chapters()
 
+def with_coming_theme(text):
+    """A chapter still being written: a "Coming soon" badge, a banner saying there's nothing to do
+    yet, and grey styling. It stays out of the workbook (extract_content skips it)."""
+    def badge(m):
+        slug = re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", m.group(1).lower()).strip())
+        return f"{m.group(0)} [Coming soon]{{.badge .soon}} {{#{slug} .coming-chapter}}"
+    text = re.sub(r"^# (Chapter \d+: .+)$", badge, text, count=1, flags=re.M)
+    text = re.sub(r"^(# Chapter \d+: .+\n)", r"\1\n::: coming-banner\nThis chapter is still being written. Here's a preview of "
+                  r"what's coming. There's nothing to do here yet: no exercises, no quiz, and nothing to type.\n:::\n", text, count=1, flags=re.M)
+    return text
+
 def wrap_testing_chapters(html):
     """Wrap each testing chapter, from its title to the next top-level heading, in a div the template
     draws in amber. Done on the finished HTML: wrapping the Markdown would hide the chapter's
     headings from the table of contents."""
     out, pos = [], 0
-    for m in re.finditer(r'<h1 [^>]*class="testing-chapter"[^>]*>', html):
+    for m in re.finditer(r'<h1 [^>]*class="(testing|coming)-chapter"[^>]*>', html):
         nxt = html.find("<h1 ", m.end())
         end = nxt if nxt != -1 else html.find("</main>", m.end())
         if end == -1: end = len(html)
-        out += [html[pos:m.start()], '<div class="testing">', html[m.start():end], "</div>\n"]
+        out += [html[pos:m.start()], f'<div class="{m.group(1)}">', html[m.start():end], "</div>\n"]
         pos = end
     return "".join(out) + html[pos:]
+
+KANJI = re.compile(r"[\u3400-\u9fff\u3005]")
+def _hira(t):   # katakana -> hiragana, for matching readings
+    return "".join(chr(ord(c) - 0x60) if "\u30a1" <= c <= "\u30f6" else c for c in t)
+
+# Readings the analyzer gets wrong in this book's context: a kanji run -> its reading here, unless
+# the kana right after it are a verb ending (行き, 行って, 行います keep the analyzer's reading).
+FURIGANA_FIX = {"行": ("ぎょう", "いきくけこっか"), "弾": ("たま", "")}
+
+def _fix(run, after, reading):
+    if run in FURIGANA_FIX:
+        fixed, verb = FURIGANA_FIX[run]
+        if not (after and after[0] in verb):
+            return fixed
+    return reading
+
+def _ruby(orig, reading):
+    """Ruby for one word: readings only over the kanji runs, kana left plain (読み直し -> 読(よ)み直(なお)し)."""
+    runs = re.findall(r"[\u3400-\u9fff\u3005]+|[^\u3400-\u9fff\u3005]+", orig)
+    pattern = "".join("(.+?)" if KANJI.match(r) else re.escape(_hira(r)) for r in runs)
+    m = re.fullmatch(pattern, reading)
+    if not m:
+        return f"<ruby>{orig}<rt>{_fix(orig, '', reading)}</rt></ruby>"
+    out, g = [], iter(m.groups())
+    for i, r in enumerate(runs):
+        after = runs[i + 1] if i + 1 < len(runs) else ""
+        out.append(f"<ruby>{r}<rt>{_fix(r, after, next(g))}</rt></ruby>" if KANJI.match(r) else r)
+    return "".join(out)
+
+def add_furigana(html):
+    """Readings over every kanji word in the page text (never inside code, titles or tags). The
+    template hides them unless the reader turns furigana on."""
+    import pykakasi
+    kk = pykakasi.kakasi()
+    parts = re.split(r"(<[^>]+>)", html)
+    skip, out = 0, []
+    for part in parts:
+        if part.startswith("<"):
+            tag = re.match(r"</?(\w+)", part)
+            if tag and tag.group(1).lower() in ("pre", "code", "script", "style", "title", "rt", "ruby", "head"):
+                skip += -1 if part.startswith("</") else 1
+            out.append(part)
+        elif skip or not KANJI.search(part):
+            out.append(part)
+        else:
+            pieces = []
+            for chunk in re.split(r"(\s+)", part):   # the analyzer drops line breaks: convert between them
+                words = kk.convert(chunk) if KANJI.search(chunk) else []
+                if not words or "".join(w["orig"] for w in words) != chunk:
+                    pieces.append(chunk); continue
+                pieces.append("".join(_ruby(w["orig"], w["hira"]) if KANJI.search(w["orig"]) else w["orig"] for w in words))
+            out.append("".join(pieces))
+    return "".join(out)
 
 def mark_return_keys(html):
     """Every line in a typed code block gets a RETURN keycap at its end (drawn by CSS, so it is
@@ -190,6 +258,7 @@ def main():
             f"--template={ROOT / 'tools' / 'template.html'}",
             f"--metadata=title:{'C64 BASICで考える' if ja else TITLE}",
             f"--metadata=lang:{args.lang}",
+            *([f"--metadata=furigana:true"] if ja else []),
             f"--metadata=edition:{edition}",
             f"--metadata=date:{datetime.date.today():%b %d, %Y}",
             # The tour link appears only in the published HTML (the student page at the site's root,
@@ -199,6 +268,8 @@ def main():
     )
     html = mark_return_keys(html)
     html = wrap_testing_chapters(html)
+    if ja:
+        html = add_furigana(html)
     html_path = out / ("index.html" if args.pages or ja else f"book-{suffix}.html")
     html_path.write_text(html, encoding="utf-8")
     print("wrote", html_path)

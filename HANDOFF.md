@@ -239,8 +239,8 @@ Conventions in chapter files:
   that, testing -1 friends ("a stupid answer") and asking "what else does it break?"; the title
   screen (named codes CL$/CR$, his centering SPC(40/2-LEN(G$)/2), GET wait, three versions);
   replicate-the-run exact. Notes: 5.2 felt like 5.1 again (consider merging); IF in 5.4 was the
-  interesting part; "dragged" by the editor's interruptions. Slot 6 tried INPUT "COINS";C=100 (a
-  default value; INPUT can't): candidate Good to know in 5.1. Saved everything under Free practice
+  interesting part; "dragged" by the editor's interruptions. Slot 6 (INPUT "COINS";C=100) was just a
+  typing mistake, NOT an attempt at a default value (editor's correction, 5 Dec): no lesson needed. Saved everything under Free practice
   again. Asked to remove slots: HIDE built (editor: "he just wants it out of his face"; never
   deleted; hidden column; /api/slot-hide only for your own slots; Editor's view sees all).
   Idea for 5.5: "Who gets the leftover coins?" (the editor's pocket line) as an extension.
@@ -598,6 +598,12 @@ slots and Editor's view need the local PHP server. A public version would need:
 
 ## Chapter status: final or in testing (editor's process)
 
+THIRD STATUS (5 Dec): `<!-- status: coming -->` = a PREVIEW of a chapter still being written: grey
+dashed border, "Coming soon" badge and banner ("nothing to do here yet"), lesson headings with a
+one-line "Coming:" each, no code blocks, and it is LEFT OUT of the workbook (extract_content skips
+it). Ch 6, Saving Your Work, is a preview: 6.1 SAVE, 6.2 LOAD, 6.3 the directory (and its trap),
+6.4 silent drive errors and VERIFY, 6.5 version names. Planned order kept (editor did not swap 6/7).
+
 Each chapter file starts with `<!-- status: final -->` or `<!-- status: testing -->` (a chapter with
 no marker counts as testing). Testing chapters get an "In testing" badge on the title (also in the
 contents), a banner, and an amber border down the chapter, drawn by wrap_testing_chapters() on the
@@ -629,6 +635,17 @@ question; clicking a ticked answer clears it. Never switch back to radio buttons
 
 ## Plan for Ch 8, Repetition (editor: cover more than FOR/NEXT)
 
+EDITOR'S PROGRESSION (5 Dec): (1) watch the counter: after the loop it sits one step PAST the limit in
+the step's direction (11 after 0 TO 10; 0 after 10 TO 1 STEP -1); (2) touch the counter inside the
+loop to end it early or run longer (NEXT just adds the step and checks); (3) bend it: STEP 0 as a
+repeat-until with no GOTO. NOT YET VERIFIED on the C64 (verify before publishing), from how NEXT
+works: with STEP 0 the loop ends only when the counter EQUALS the limit, so
+    10 FOR D=0 TO -1 STEP 0 / 20 GET K$ / 30 D=(K$<>"") / 40 NEXT
+waits for a key (true = -1 matches the limit). Exits through NEXT, so BASIC's loop record is cleaned
+up (jumping out with GOTO leaves it behind). Present as a C64 trick ("modern languages have a real
+repeat-until"), not as bad form. Foreshadow: "a FOR loop doesn't have to count things; it can walk
+through things" (FOR I=1 TO N: PRINT N$(I) arrives with arrays, Ch 12-13).
+
 BASIC V2 has NO WHILE/REPEAT/DO: FOR...NEXT is the only built-in loop; every "until" loop is built by
 hand from IF...THEN <line> plus a jump back (modern names while/until go in the "Where next?" page).
 Deciding question for the reader: do you know how many times? -> FOR; until something happens -> IF.
@@ -639,6 +656,16 @@ dice until 20: 10 G=0 / 20 G=G+INT(RND(1)*6)+1 / 30 ?G; / 40 IF G<20 THEN 20 / 5
 was one all along); habit: draw each loop on the program map with its stopping condition. Use only
 IF...THEN <line> in Ch 8; GOTO and its dangers stay in Ch 9. The editor already showed him a FOR
 countdown with STEP -1 (it made an impression; that version wasn't saved).
+
+## Autosave in Chapter work (editor's design, 5 Dec)
+
+"Autosave just saves what's current; the Save button saves what's current and advances a counter."
+responses.finished: 0 = the item's current record, updated in place by autosave (1.5 s after typing
+stops, and flushed with sendBeacon when the page is hidden or closed); Save sets finished = 1, so
+the next change starts a new record. Emptying the box deletes an unfinished record. /api/responses
+returns the newest FINISHED record per item plus any unfinished one (each row has finished); the
+workbook fills "Last time" from finished rows and refills the box from an unfinished one. Editor's
+view and the clipboard export mark unfinished rows "not yet saved". Quizzes unchanged.
 
 ## What's new (editor's idea)
 
@@ -675,6 +702,13 @@ untrusted until parsed and checked. Ch 5.5 has a PREVIEW only (problem named, fi
 the pattern: INPUT A$ as text, check (length, numeric, range), ask again, then VAL and accept.
 
 ## Japanese edition (editor, 30 Nov: a ONE-OFF for his wife; not kept in step afterwards)
+
+FURIGANA (5 Dec): Kenzo will teach Eri, so the Japanese book has a ふりがな toggle (top right; off by
+default; remembered per person by sign-in name in the browser). build.py add_furigana() puts <ruby>
+readings over every kanji outside code (pykakasi, in tools/requirements.txt; converted line by line,
+since it drops line breaks); FURIGANA_FIX corrects this book's vocabulary per kanji run (行 = ぎょう
+unless a verb ending follows; 弾 = たま): add entries when Eri spots a wrong reading. Web only: the
+PDF hides them. Kanji stay for Eri (all-kana text is harder for adult readers).
 
 Language is a personal setting: users.lang ('' until first sign-in, then guessed from the browser's
 Accept-Language; the header's 日本語 / English link saves the other one via POST /api/lang). /book/

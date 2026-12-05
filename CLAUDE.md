@@ -85,3 +85,4 @@ terminology and states what it is (no "what it's not"). Verify every example on 
 publishing. Exercises use only what's been taught. Positive-value examples, varied. Chapters are born
 "testing"; the editor declares them final. Each chapter is required once; coming back is welcome.
 Quiz answers are checkboxes that act like radio buttons (arrow keys must not change answers).
+Chapter statuses: final, testing (amber), coming (grey preview, kept out of the workbook). Chapter work autosaves an unfinished record per answer; Save finishes it (see HANDOFF).

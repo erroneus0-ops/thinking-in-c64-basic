@@ -115,14 +115,14 @@ const none = (box, what) => box.append(el('p', { className: 'quiet', textContent
     if (head !== last) { notes.append(el('h3', { textContent: head })); last = head; }
     notes.append(el('div', { className: 'entry' },
       el('div', {}, el('span', { className: 'tag ' + kind, textContent: ({ explain: 'In his own words', reaction: 'Surprised, confused or dragged' }[kind] || (kind[0].toUpperCase() + kind.slice(1))) + ': ' }), el('span', { className: 'text', textContent: r.text })),
-      el('div', { className: 'what', textContent: `${r.user} · ${r.device || 'unknown device'} · ${r.ip || 'no address'} · ${r.created_at}` })));
+      el('div', { className: 'what', textContent: `${r.user} · ${r.device || 'unknown device'} · ${r.ip || 'no address'} · ${r.created_at}` + (+r.finished === 0 ? ' · not yet saved (still being written)' : '') })));
   }
 
   const answers = document.getElementById('answers');
   const as = responses.filter(r => r.kind === 'exercise' && r.text);
   if (!as.length) none(answers, 'answers');
   for (const r of as) answers.append(el('div', { className: 'entry' },
-    el('div', { className: 'what', textContent: `${r.user} · Chapter ${r.chapter}, exercise ${exTitle(r.chapter, r.item)} · ${r.device || 'unknown device'} · ${r.created_at}` }),
+    el('div', { className: 'what', textContent: `${r.user} · Chapter ${r.chapter}, exercise ${exTitle(r.chapter, r.item)} · ${r.device || 'unknown device'} · ${r.created_at}` + (+r.finished === 0 ? ' · not yet saved (still being written)' : '') }),
     el('div', { className: 'text', textContent: r.text })));
 
   const quizzes = document.getElementById('quizzes');
@@ -153,10 +153,10 @@ const none = (box, what) => box.append(el('p', { className: 'quiet', textContent
       if (notes.length) out.push('Notes:', ...notes.map(r => {
         if (r.item.startsWith('ask:')) return `- Ch ${r.chapter} editor's question: ${r.text}`;
         const [lesson, kind] = r.item.split(':');
-        return `- Ch ${r.chapter} ${/^\d/.test(lesson) ? 'lesson ' + lesson : lessonTitle(r.chapter, lesson)}, ${KIND[kind] || kind}: ${r.text}`;
+        return `- Ch ${r.chapter} ${/^\d/.test(lesson) ? 'lesson ' + lesson : lessonTitle(r.chapter, lesson)}, ${KIND[kind] || kind}${+r.finished === 0 ? ' (not yet saved)' : ''}: ${r.text}`;
       }));
       const ex = responses.filter(r => mine(r) && r.kind === 'exercise' && r.text);
-      if (ex.length) out.push('Exercises:', ...ex.map(r => `- Ch ${r.chapter} exercise ${exTitle(r.chapter, r.item)}: ${r.text}`));
+      if (ex.length) out.push('Exercises:', ...ex.map(r => `- Ch ${r.chapter} exercise ${exTitle(r.chapter, r.item)}${+r.finished === 0 ? ' (not yet saved)' : ''}: ${r.text}`));
       const pr = programs.filter(mine);
       if (pr.length) out.push('Programs:', ...pr.flatMap(p => [`- ${p.exercise}, slot ${p.version} (${p.created_at.slice(5,16)})${p.note ? ': ' + p.note : ''}`, '```', p.listing.trimEnd(), '```']));
       const days = {};

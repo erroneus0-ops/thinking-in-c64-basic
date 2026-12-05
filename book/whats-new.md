@@ -2,6 +2,11 @@
 
 Each entry says what changed and where to look. The newest come first.
 
+## 2026-12-05
+
+- [Chapter 6](/book/#chapter-6-saving-your-work): a **preview** of what's coming next, saving your programs on a disk. It's still being written, so there's nothing to do there yet.
+- **Chapter work:** your notes and answers are now kept safe as you type, even before you press **Save**. Pressing **Save** still records each answer as a new version.
+
 ## 2026-11-30
 
 - [Lesson 5.5](/book/#lesson-5.5-organize-it-break-it): why test 3 printed `EACH GETS` before crashing, and how `+` makes a line all or nothing.

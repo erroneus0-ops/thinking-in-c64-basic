@@ -8,6 +8,8 @@ window.fetch = async (...a) => { const r = await _fetch(...a); if (r.status === 
 const chapterEl = document.getElementById('chapter');
 let chapters = [];
 let saved = {};   // latest save per kind:item: { text, at }
+let drafts = {};  // text kept as you typed but not yet saved with the Save button, per kind:item
+const pending = new Map();   // kind:item -> the draft waiting to be sent
 
 const el = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -23,7 +25,37 @@ async function save(chapter, kind, item, text) {
   });
   if (!res.ok) throw new Error('save failed');
   saved[kind + ':' + item] = { text, at: 'just now' };
+  delete drafts[kind + ':' + item]; pending.delete(kind + ':' + item);
 }
+
+// Autosave: a box keeps what's typed in it (its current, unfinished record), a moment after typing
+// stops and whenever the page is closed or hidden. The Save button is still what records a version.
+function draftBox(id, chapter, kind, item) {
+  const key = kind + ':' + item;
+  const ta = el('textarea', { id, value: drafts[key] || '' });
+  const status = el('span', { className: 'draft-status', textContent: drafts[key] ? 'Restored what you were writing. Press Save to keep it as a version.' : '' });
+  let timer;
+  ta.addEventListener('input', () => {
+    pending.set(key, { chapter, kind, item, text: ta.value, draft: true });
+    status.textContent = '';
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const body = pending.get(key); if (!body) return;
+      pending.delete(key);
+      try {
+        const r = await fetch('/api/response', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (r.ok && ta.value === body.text) status.textContent = body.text.trim() ? 'Kept as you type.' : '';
+      } catch (e) { pending.set(key, body); }
+    }, 1500);
+  });
+  return { ta, status };
+}
+function flushDrafts() {   // the page is closing or being hidden: send what's still waiting
+  for (const body of pending.values()) navigator.sendBeacon('/api/response', new Blob([JSON.stringify(body)], { type: 'application/json' }));
+  pending.clear();
+}
+addEventListener('pagehide', flushDrafts);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushDrafts(); });
 
 // Each pass starts with an empty box; the previous answer is shown underneath for comparison.
 function lastTime(key) {
@@ -77,14 +109,14 @@ function renderExercises(ch) {
   document.getElementById('exercises-section').hidden = !ch.exercises.length;
   for (const ex of ch.exercises) {
     const id = ex.id || `ex${ex.n}`;   // the id changes when the exercise is rewritten
-    const ta = el('textarea', { id: `t-${id}` });
+    const { ta, status } = draftBox(`t-${id}`, ch.n, 'exercise', id);
     box.append(el('div', { className: 'card' },
       el('h3', { textContent: `${ex.n}. ${ex.title}` }),
       el('p', { textContent: ex.text }),
       saved['exercise:' + id] && saved['exercise:' + id].text
         ? el('p', { className: 'again', textContent: 'You’ve solved this before. This time, find a different answer that still works.' })
         : el('span'),
-      el('label', { className: 'small', htmlFor: ta.id, textContent: 'Your answer' }), ta,
+      el('label', { className: 'small', htmlFor: ta.id, textContent: 'Your answer' }), ta, status,
       lastTime('exercise:' + id),
       saveRow(() => save(ch.n, 'exercise', id, ta.value)),
       ex.program ? slotStatus(ch, ex) : el('span')));
@@ -159,8 +191,8 @@ function renderNotes(ch) {
   if ((ch.questions || []).length) {
     const card = el('div', { className: 'card asks' }, el('h3', { textContent: 'Questions for you, from the editor' }));
     const fields = ch.questions.map(q => {
-      const ta = el('textarea', { id: `n-${q.id}` });
-      return { q, ta, nodes: [el('p', { textContent: `${q.n}. ${q.text}` }), ta, lastTime('note:' + q.id)] };
+      const { ta, status } = draftBox(`n-${q.id}`, ch.n, 'note', q.id);
+      return { q, ta, nodes: [el('p', { textContent: `${q.n}. ${q.text}` }), ta, status, lastTime('note:' + q.id)] };
     });
     fields.forEach(f => card.append(...f.nodes));
     card.append(saveRow(async () => { for (const f of fields) if (f.ta.value.trim()) await save(ch.n, 'note', f.q.id, f.ta.value); }));
@@ -171,11 +203,11 @@ function renderNotes(ch) {
     // Short questions that ask for a real answer, not a yes or no (editor's decision).
     const fields = ['explain', 'reaction'].map(kind => {
       const item = `${lesson.id}:${kind}`;
-      const ta = el('textarea', { id: `n-${item}` });
+      const { ta, status } = draftBox(`n-${item}`, ch.n, 'note', item);
       ta.style.minHeight = '3.6rem';
       const prompt = { explain: 'Explain this lesson’s big idea in your own words.',
                        reaction: 'What surprised you, confused you, or dragged? Tell me why.' }[kind];
-      return { item, ta, nodes: [el('label', { className: 'small', htmlFor: ta.id, textContent: prompt }), ta, lastTime('note:' + item)] };
+      return { item, ta, nodes: [el('label', { className: 'small', htmlFor: ta.id, textContent: prompt }), ta, status, lastTime('note:' + item)] };
     });
     box.append(el('div', { className: 'card' },
       el('h3', { textContent: label }),
@@ -188,7 +220,11 @@ async function show() {
   const ch = chapters.find(c => String(c.n) === chapterEl.value);
   const rows = await (await fetch('/api/responses?chapter=' + ch.n)).json();
   saved = {};
-  for (const r of rows) saved[r.kind + ':' + r.item] = { text: r.text, at: r.created_at };
+  saved = {}; drafts = {};
+  for (const r of rows) {
+    if (+r.finished === 0) drafts[r.kind + ':' + r.item] = r.text;
+    else saved[r.kind + ':' + r.item] = { text: r.text, at: r.created_at };
+  }
   document.body.classList.toggle('testing', ch.status === 'testing');
   document.getElementById('testing-note').hidden = ch.status !== 'testing';
   renderExercises(ch);

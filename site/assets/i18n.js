@@ -43,6 +43,8 @@ const JA = {
   'That quiz couldn’t be saved. Is start.bat still running?': 'クイズを保存できませんでした。start.batは動いていますか？',
   'Workbook ◂': '課題 ◂', 'Workbook ▸': '課題 ▸', 'Workbook': '課題', 'Close ▸': '閉じる ▸', 'The book': '本', 'The C64': 'C64',
   'Free practice': '自由練習',
+  'Kept as you type.': '入力中の内容は自動で保存されています。',
+  'Restored what you were writing. Press Save to keep it as a version.': '書きかけの内容を戻しました。保存を押すと、ひとつの版として残ります。',
 };
 const JA_HTML = {
   'slot-help': '<strong>実行</strong>はスロットのプログラムを戻して実行します。<strong>ロード</strong>は、続けて編集できるように戻します。そのあと新しいスロットに保存しましょう。<strong>リスト</strong>は表示するだけです。実行とロードはC64の今の中身を置き換えるので、残しておきたいものは先にスロットに保存しましょう。',

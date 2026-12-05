@@ -1,3 +1,4 @@
 pypandoc_binary
 weasyprint
 cryptography
+pykakasi

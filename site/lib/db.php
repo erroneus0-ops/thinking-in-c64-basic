@@ -82,6 +82,9 @@ function upgrade_tables(PDO $pdo): void {
             $pdo->exec("ALTER TABLE $t ADD COLUMN device TEXT NOT NULL DEFAULT ''");
         }
     }
+    if (!has_column($pdo, 'responses', 'finished')) {   // 0 = being written (autosaved); 1 = saved with the Save button
+        $pdo->exec("ALTER TABLE responses ADD COLUMN finished INTEGER NOT NULL DEFAULT 1");
+    }
     if (!has_column($pdo, 'users', 'lang')) {   // the person's language: '' until first set, then 'en' or 'ja'
         $pdo->exec("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT ''");
     }
