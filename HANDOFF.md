@@ -552,6 +552,13 @@ and precedence, ST/TI/TI$, every error message.
 
 ## Idea shelf (editor's ideas, not planned work)
 
+- THE JAPANESE C64 (editor, 5 Dec): Commodore's Japanese version used a different character ROM
+  (906143-02, the one setup REJECTS): katakana in place of part of the PETSCII graphics, katakana
+  keyboard legends, short-lived and poorly compatible. Not for the course (the book's verified
+  output assumes the standard ROM; it may even change the maze's characters: unchecked). Possible
+  extra for Eri: a short "The C64 in Japan" page or a demo in VICE with the Japanese ROM, kept
+  completely apart from the course site. Verify any claims before writing it.
+
 - "CVM": a lightweight emulator runtime per platform, with a program GLUED ONTO ITS END to make one
   runnable file with its own icon (runtime reads its own tail; a small "linker" does runtime +
   payload -> MYGAME.EXE). Payload = .prg, or disk/tape/cartridge images (.d64/.g64/.tap/.crt),
