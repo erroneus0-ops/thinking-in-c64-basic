@@ -40,7 +40,7 @@ lacks), the reference, and `site/content.json` / `site/exercises.json`, then com
 github-actions[bot], and Pages publishes. So push SOURCES ONLY and `git pull` before the next commit.
 The locked editor's edition is built there only once the owner adds the `C64BOOK_PASSWORD` secret;
 until then, build and lock it locally. Tour screenshots stay local (they need the emulator and ROMs).
-The machine account's token now includes `workflow` scope (granted deliberately by the editor).
+PUSH ACCESS (since 5 Dec): the editor installed the Claude GitHub app on erroneus0-ops, limited to this repo. In a new session, attach the repo with the add_repo tool (access: push) instead of the old machine-account device sign-in, which this environment's proxy refuses. If pushes are refused, check_repo_access says why; the fallback is a patch file (`git format-patch`) the editor applies with `git am`.
 
 ## Cost ladder: cheapest first
 
