@@ -98,6 +98,19 @@ pre code { font: inherit; background: none; padding: 0; color: inherit; white-sp
 code { white-space: pre-wrap; font: 500 0.92em "IBM Plex Mono", Consolas, monospace; background: var(--tint); padding: 0.05em 0.3em; border-radius: 3px; }
 
 /* "Good to know" boxes: optional clarifying details, safe to skip on a first read */
+/* Chapters still being written: grey, so it's obvious there's nothing to do yet */
+div.coming { border-left: 5px dashed var(--rule); padding-left: 1.25rem; opacity: 0.8; }
+div.coming-banner { background: var(--tint); border: 1.5px dashed var(--muted); border-radius: 8px; padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
+div.coming-banner::before { content: "Coming soon"; display: block; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+div.coming-banner > :last-child { margin-bottom: 0; }
+.badge.soon { background: var(--muted); }
+/* Furigana: readings over kanji in the Japanese edition, hidden unless the reader turns them on */
+html:not(.furigana) rt { display: none; }
+rt { font-size: 0.55em; }
+#furigana-toggle { position: fixed; top: 0.6rem; right: 0.6rem; z-index: 10; font: 700 0.9rem "Noto Sans JP", sans-serif;
+  padding: 0.35rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--paper); color: var(--accent); cursor: pointer; }
+html.furigana #furigana-toggle { background: var(--accent); color: var(--paper); }
+@media print { #furigana-toggle { display: none; } }
 /* Chapters still in testing: amber, so it's obvious they may change */
 :root { --testing: #b45309; --testing-tint: #fff4e0; }
 @media (prefers-color-scheme: dark) { :root { --testing: #f0b35a; --testing-tint: #2e2414; } }
@@ -130,7 +143,7 @@ th { border-bottom: 2px solid var(--ink); }
 </head>
 <body>
 <main>
-<p class="edition">Beta tester’s draft, built Dec 01, 2026</p>
+<p class="edition">Beta tester’s draft, built Dec 05, 2026</p>
 <p class="book-title">Thinking in C64 BASIC</p>
 <p class="tour-link"><a href="tour/">New to the Commodore 64 and the emulator? <span>Take the quick tour →</span></a></p>
 <details class="toc">
@@ -264,6 +277,25 @@ id="toc-lesson-5.5-organize-it-break-it">Lesson 5.5 — Organize it: break
 it!</a></li>
 <li><a href="#exercises-5" id="toc-exercises-5">Exercises</a></li>
 <li><a href="#quiz-5" id="toc-quiz-5">Quiz</a></li>
+</ul></li>
+<li><a href="#chapter-6-saving-your-work"
+id="toc-chapter-6-saving-your-work">Chapter 6: Saving Your Work <span
+class="badge soon">Coming soon</span></a>
+<ul>
+<li><a href="#lesson-6.1-saving-to-disk"
+id="toc-lesson-6.1-saving-to-disk">Lesson 6.1 — Saving to disk</a></li>
+<li><a href="#lesson-6.2-loading-it-back"
+id="toc-lesson-6.2-loading-it-back">Lesson 6.2 — Loading it
+back</a></li>
+<li><a href="#lesson-6.3-whats-on-the-disk"
+id="toc-lesson-6.3-whats-on-the-disk">Lesson 6.3 — What’s on the
+disk?</a></li>
+<li><a href="#lesson-6.4-when-the-drive-says-nothing"
+id="toc-lesson-6.4-when-the-drive-says-nothing">Lesson 6.4 — When the
+drive says nothing</a></li>
+<li><a href="#lesson-6.5-organize-it-version-names"
+id="toc-lesson-6.5-organize-it-version-names">Lesson 6.5 — Organize it:
+version names</a></li>
 </ul></li>
 <li><a href="#appendices-in-progress"
 id="toc-appendices-in-progress">Appendices (in progress)</a></li>
@@ -2150,6 +2182,46 @@ happens.</li>
 (b) The question is asked again (c) A is 345 (d)
 <code>?EXTRA IGNORED</code>, and A is 3 and B is 4.</li>
 </ol>
+<!-- status: coming -->
+</div>
+<div class="coming"><h1 class="coming-chapter" id="chapter-6-saving-your-work">Chapter 6:
+Saving Your Work <span class="badge soon">Coming soon</span></h1>
+<div class="coming-banner">
+<p>This chapter is still being written. Here’s a preview of what’s
+coming. There’s nothing to do here yet: no exercises, no quiz, and
+nothing to type.</p>
+</div>
+<p>Every program you’ve written so far has lived in the C64’s memory,
+and memory forgets: press Reset or switch off, and it’s gone. Save slots
+have been keeping copies for you on the course site, but a real C64 has
+its own way to keep programs: a <strong>disk drive</strong>. This
+chapter teaches you to save programs onto a disk, find them again, and
+load them back, the way every C64 owner did. It’s the same skill you’ll
+use on a real Commodore.</p>
+<h2 id="lesson-6.1-saving-to-disk">Lesson 6.1 — Saving to disk</h2>
+<p><strong>Coming:</strong> the <code>SAVE</code> command, which writes
+the program in memory onto a disk under a name you choose. And the
+difference between the two places your work can live now: a save slot
+keeps a copy on the course site, while <code>SAVE</code> writes to the
+C64’s own disk.</p>
+<h2 id="lesson-6.2-loading-it-back">Lesson 6.2 — Loading it back</h2>
+<p><strong>Coming:</strong> the <code>LOAD</code> command, which brings
+a saved program back into memory, and what happens to whatever was in
+memory before.</p>
+<h2 id="lesson-6.3-whats-on-the-disk">Lesson 6.3 — What’s on the
+disk?</h2>
+<p><strong>Coming:</strong> how to see the list of everything on a disk,
+called the <strong>directory</strong>. It comes with a surprise you’ll
+want to know about before it costs you a program.</p>
+<h2 id="lesson-6.4-when-the-drive-says-nothing">Lesson 6.4 — When the
+drive says nothing</h2>
+<p><strong>Coming:</strong> the mistakes a disk drive makes quietly,
+without a message on the screen, how to tell when one has happened, and
+how to check that a save really worked.</p>
+<h2 id="lesson-6.5-organize-it-version-names">Lesson 6.5 — Organize it:
+version names</h2>
+<p><strong>Coming:</strong> a naming habit that keeps every version of a
+program safe on the disk, the same idea as save slots, done by hand.</p>
 </div>
 <h1 id="appendices-in-progress">Appendices (in progress)</h1>
 <p>These reference pages will be added as the book grows. When a chapter

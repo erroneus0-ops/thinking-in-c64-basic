@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-05",
+  "html": "<a href=\"/book/#chapter-6-saving-your-work\">Chapter 6</a>: a\n<strong>preview</strong> of what’s coming next, saving your programs on\na disk. It’s still being written, so there’s nothing to do there\nyet."
+ },
+ {
+  "date": "2026-12-05",
+  "html": "<strong>Chapter work:</strong> your notes and answers are now kept\nsafe as you type, even before you press <strong>Save</strong>. Pressing\n<strong>Save</strong> still records each answer as a new version."
+ },
+ {
   "date": "2026-11-30",
   "html": "<a href=\"/book/#lesson-5.5-organize-it-break-it\">Lesson 5.5</a>: why\ntest 3 printed <code>EACH GETS</code> before crashing, and how\n<code>+</code> makes a line all or nothing."
  },
