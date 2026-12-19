@@ -864,3 +864,9 @@ identical program already stored is skipped. Save (no `auto`) finishes the open 
 one, so the next change starts a new slot. The list labels them "Slot N: TITLE (kept automatically)";
 Editor's view and the export show the title and the mark. Tested on the C64 page (auto, update in place,
 Save finishes, new change = new slot, another title = its own slot).
+
+**Title-line convention (19 Dec, editor's idea):** a program's title is `N REM ===== C.L NAME =====` with
+the lesson number (C.L) first; every type-in in Ch 2, 3 and 6 follows it. A block inside a program
+(the SCREEN WORDS block, the HOME COLORS line) uses dashes, `REM ----- NAME -----`, so it never becomes
+the slot's title (the slot title is the first `=====` line). Taught in a good-to-know in Lesson 2.1 and
+a sentence in 6.3. New type-ins must follow it.

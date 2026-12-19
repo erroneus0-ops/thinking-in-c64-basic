@@ -102,7 +102,7 @@ function handle_api(string $route, string $root): void {
             $out = [];
             foreach (glob("$root/site/snippets/*.bas") ?: [] as $f) {
                 $text = str_replace("\r", '', (string)file_get_contents($f));
-                $title = preg_match('/REM\s*=*\s*(.+?)\s*=*\s*$/m', $text, $m) ? ucfirst(strtolower($m[1])) : basename($f, '.bas');
+                $title = preg_match('/REM\s*[=-]*\s*(.+?)\s*[=-]*\s*$/m', $text, $m) ? ucfirst(strtolower($m[1])) : basename($f, '.bas');
                 $out[] = ['title' => $title, 'text' => trim($text)];
             }
             json_out($out);

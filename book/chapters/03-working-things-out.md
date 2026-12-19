@@ -36,14 +36,14 @@ The first line **shows** the answer: ` 7`. The second line **keeps** it in a box
 **Type it in, twice.** In both programs, `INT` answers a question and something else uses the answer: `PRINT` shows it, or a box keeps it.
 
 ```
-10 REM ===== CASH ONLY =====
+10 REM ===== 3.0 CASH ONLY =====
 20 PR=7.85:REM A PRICE WITH CENTS
 30 PRINT "PRICE:";PR
 40 PRINT "DOLLAR BILLS TO HAND OVER:";INT(PR)+1
 ```
 
 ```
-10 REM ===== HEALTH DISPLAY =====
+10 REM ===== 3.0 HEALTH DISPLAY =====
 20 HP=37.6:REM HEALTH CAN HAVE A FRACTION
 30 H=INT(HP):REM THE ANSWER GOES INTO A BOX
 40 PRINT "HEALTH SHOWN AS";H:REM THE BOX IS SHOWN
@@ -93,7 +93,7 @@ The C64 answers `?DIVISION BY ZERO  ERROR`. Nobody can split something into zero
 **Type it in, twice.** **Estimate** each answer roughly before you run it, the way you'd check a receipt.
 
 ```
-10 REM ===== LUNCH MATH =====
+10 REM ===== 3.1 LUNCH MATH =====
 20 SA=6.5:DR=1.75:REM A SANDWICH AND A DRINK
 30 T=SA+DR:REM LUNCH COSTS THIS MUCH
 40 PRINT "LUNCH:";T
@@ -102,7 +102,7 @@ The C64 answers `?DIVISION BY ZERO  ERROR`. Nobody can split something into zero
 ```
 
 ```
-10 REM ===== BATTLE MATH =====
+10 REM ===== 3.1 BATTLE MATH =====
 20 AT=12:REM ATTACK POWER
 30 PRINT "HIT:";AT
 40 PRINT "CRITICAL HIT:";AT*3:REM TRIPLE DAMAGE
@@ -169,14 +169,14 @@ The answers are ` 18` (12 divided by 2 is 6, then times 3, working left to right
 **Type it in, twice.** Each pair of lines looks almost the same. The order of operations makes them different:
 
 ```
-10 REM ===== PRICE WITH TAX =====
+10 REM ===== 3.2 PRICE WITH TAX =====
 20 PR=20:TX=8:REM A 20 DOLLAR ITEM, 8 PERCENT TAX
 30 PRINT PR+PR*TX/100:REM TAX IS WORKED OUT FIRST
 40 PRINT (PR+PR)*TX/100:REM NOW THE ADDING IS FIRST
 ```
 
 ```
-10 REM ===== BONUS XP =====
+10 REM ===== 3.2 BONUS XP =====
 20 BX=100:ML=2:REM BASE XP, AND A DOUBLE BONUS
 30 PRINT BX+50*ML:REM ONLY THE 50 IS DOUBLED
 40 PRINT (BX+50)*ML:REM EVERYTHING IS DOUBLED
@@ -216,7 +216,7 @@ P = 3
 **Type it in, twice.** `INT` and the remainder, saving for something real, and filling a quiver:
 
 ```
-10 REM ===== SAVING UP =====
+10 REM ===== 3.3 SAVING UP =====
 20 GL=250:WK=40:REM THE GOAL, AND SAVED EACH WEEK
 30 PRINT "FULL WEEKS:";INT(GL/WK)
 40 PRINT "STILL NEEDED:";GL-INT(GL/WK)*WK
@@ -224,7 +224,7 @@ P = 3
 ```
 
 ```
-10 REM ===== QUIVERS =====
+10 REM ===== 3.3 QUIVERS =====
 20 AR=100:QV=12:REM 100 ARROWS, 12 FIT IN A QUIVER
 30 PRINT "FULL QUIVERS:";INT(AR/QV)
 40 PRINT "LOOSE ARROWS:";AR-INT(AR/QV)*QV
@@ -266,13 +266,13 @@ Every answer is a whole number from 1 to 6. Change the 6 to 20, and you've built
 **Type it in, twice.** Random picks, for fun and for fairness:
 
 ```
-10 REM ===== WHO PICKS THE PIZZA? =====
+10 REM ===== 3.4 WHO PICKS THE PIZZA? =====
 20 F=INT(RND(1)*4)+1:REM ONE OF 4 FRIENDS, 1 TO 4
 30 PRINT "FRIEND NUMBER";F;"CHOOSES TONIGHT"
 ```
 
 ```
-10 REM ===== TREASURE ROLL =====
+10 REM ===== 3.4 TREASURE ROLL =====
 20 R=INT(RND(1)*100)+1:REM A ROLL FROM 1 TO 100
 30 PRINT "YOU ROLLED";R
 40 PRINT "OUT OF 100"
@@ -312,7 +312,7 @@ Repeatable "random" numbers aren't a flaw: game makers sometimes use them on pur
 **Type it in.** Three numbers from 1 to 50, different on every run:
 
 ```
-10 REM ===== LUCKY NUMBERS =====
+10 REM ===== 3.5 LUCKY NUMBERS =====
 20 X=RND(-TI):REM A NEW START EVERY TIME
 30 A=INT(RND(1)*50)+1:REM THE FIRST NUMBER
 40 B=INT(RND(1)*50)+1:REM THE SECOND

@@ -35,7 +35,7 @@ Everything you type is red, and so is the C64's answer. Try **Tab + 6** for gree
 **In a program,** colors come from codes you print. Each color has its own `CHR$` code:
 
 ```
-10 REM ===== A WARNING SIGN =====
+10 REM ===== 6.1 A WARNING SIGN =====
 20 PRINT CHR$(28);"DANGER!":REM 28 = RED
 30 PRINT CHR$(5);"(JUST KIDDING)":REM 5 = WHITE
 ```
@@ -80,7 +80,7 @@ Here the colors are numbered 0 to 15:
 **Type it in:**
 
 ```
-10 REM ===== MOOD LIGHTING =====
+10 REM ===== 6.2 MOOD LIGHTING =====
 20 INPUT "BORDER (0-15)";B:REM THE FRAME
 30 INPUT "BACKGROUND (0-15)";G:REM THE PAPER
 40 POKE 53280,B:REM PAINT THE FRAME
@@ -113,7 +113,7 @@ Type that line any time to go home to your colors. And the C64's own start-up co
 Lines 1 to 9 run first, before anything else, so they're the natural place to teach BASIC its new words. This block names the screen codes and the eight colors you can type with Tab:
 
 ```
-1 REM ===== SCREEN WORDS =====
+1 REM ----- SCREEN WORDS -----
 2 CL$=CHR$(147):HM$=CHR$(19):REM CLEAR, HOME
 3 RV$=CHR$(18):RO$=CHR$(146):REM REVERSE ON, OFF
 4 BK$=CHR$(144):WH$=CHR$(5):RD$=CHR$(28):REM BLACK WHITE RED
@@ -121,12 +121,12 @@ Lines 1 to 9 run first, before anything else, so they're the natural place to te
 6 BL$=CHR$(31):YE$=CHR$(158):REM BLUE YELLOW
 ```
 
-Every name was chosen with Chapter 1's rules in mind: no two share their first two letters, and none hides a reserved word.
+Every name was chosen with Chapter 1's rules in mind: no two share their first two letters, and none hides a reserved word. And the block's title line uses dashes, not equals signs: equals signs name a whole program (and its save slot), while dashes name a part inside one.
 
 **Type it in:**
 
 ```
-10 REM ===== TITLE SCREEN =====
+10 REM ===== 6.3 TITLE SCREEN =====
 20 PRINT CL$:REM A CLEAN SCREEN
 30 PRINT YE$;RV$;"  CAVERN QUEST  ":REM A YELLOW BANNER
 40 PRINT:PRINT WH$;"A GAME BY ME":REM WHITE TEXT BELOW
@@ -160,7 +160,7 @@ The C64's own operating system has a routine that places the cursor, and BASIC c
 **Type it in:**
 
 ```
-10 REM ===== SCOREBOARD =====
+10 REM ===== 6.4 SCOREBOARD =====
 20 PRINT CHR$(147):REM CLEAR THE SCREEN
 30 R=0:C=0:REM TOP LEFT CORNER
 40 POKE 781,R:POKE 782,C:POKE 783,0:SYS 65520
@@ -198,7 +198,7 @@ A box needs long lines of the same piece. Here's a trick with only what you alre
 **Type it in:**
 
 ```
-10 REM ===== TREASURE BOX =====
+10 REM ===== 6.5 TREASURE BOX =====
 20 PRINT CHR$(147):REM CLEAR THE SCREEN
 30 H$=CHR$(192):REM ONE LINE PIECE
 40 H$=H$+H$:H$=H$+H$:H$=H$+H$:H$=H$+H$:REM 16
@@ -216,7 +216,7 @@ A box needs long lines of the same piece. Here's a trick with only what you alre
 **Same box, different job.** A box doesn't care what's inside it. Change lines 10, 80 and 100, add line 105, and it becomes a receipt:
 
 ```
-10 REM ===== SHOPPING RECEIPT =====
+10 REM ===== 6.5 SHOPPING RECEIPT =====
 80 PRINT V$;"  CORNER STORE  ";V$:REM THE SHOP
 100 PRINT V$;" BREAD     2.49 ";V$
 105 PRINT V$;" MILK      3.79 ";V$
@@ -227,7 +227,7 @@ The box's lines stayed exactly the same; only the words changed. Once you can dr
 **Now bars.** Reverse a row of spaces, and you get a solid bar in the current text color. `LEFT$` from Chapter 4 makes it as long as you like:
 
 ```
-10 REM ===== HEALTH BAR =====
+10 REM ===== 6.5 HEALTH BAR =====
 20 S$="                    ":REM 20 SPACES
 30 INPUT "HP (0-100)";HP
 40 N=INT(HP/5):REM ONE BLOCK PER 5 HP
@@ -248,10 +248,10 @@ Good screens are drawn before they're typed. On graph paper, mark a grid of 40 c
 These last two type-ins put the whole chapter together: one for a game, one for real life. Type whichever you like, or both. Plan each one first: where would you put each part?
 
 ```
-1 REM ===== SCREEN WORDS =====
+1 REM ----- SCREEN WORDS -----
 2 CL$=CHR$(147):HM$=CHR$(19):RV$=CHR$(18):RO$=CHR$(146)
 3 WH$=CHR$(5):GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159)
-10 REM ===== HERO STATUS =====
+10 REM ===== 6.6 HERO STATUS =====
 20 POKE 53280,0:POKE 53281,0:REM A BLACK FRAME AND PAPER
 30 PRINT CL$;YE$;RV$;"            HERO STATUS            "
 40 PRINT:PRINT WH$;"NAME:  ";CY$;"NOVA"
@@ -262,7 +262,7 @@ These last two type-ins put the whole chapter together: one for a game, one for 
 90 PRINT:PRINT:PRINT CY$;"PRESS ANY KEY"
 100 GET K$:IF K$="" THEN 100:REM WAIT
 110 POKE 53280,14:POKE 53281,6:PRINT CL$;CHR$(154);
-120 REM ===== HOME COLORS: PUT YOURS IN LINE 110 =====
+120 REM ----- HOME COLORS: PUT YOURS IN LINE 110 -----
 ```
 
 When you press a key, the screen goes back to the C64's start-up colors. Put your own home colors in line 110 instead.
@@ -270,10 +270,10 @@ When you press a key, the screen goes back to the C64's start-up colors. Put you
 The second one splits a week's pay into parts. Bars make the split easy to see at a glance: one block for every $10.
 
 ```
-1 REM ===== SCREEN WORDS =====
+1 REM ----- SCREEN WORDS -----
 2 CL$=CHR$(147):RV$=CHR$(18):RO$=CHR$(146):WH$=CHR$(5)
 3 GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159):PU$=CHR$(156)
-10 REM ===== WEEKLY BUDGET =====
+10 REM ===== 6.6 WEEKLY BUDGET =====
 20 INPUT "THIS WEEK'S PAY IN DOLLARS";P
 30 F=INT(P*40/100):REM 40 PERCENT FOR FOOD
 40 N=INT(P*10/100):REM 10 PERCENT FOR SNACKS AND FUN

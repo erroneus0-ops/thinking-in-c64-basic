@@ -44,14 +44,14 @@ LIST
 **Type it in, twice.** Type `NEW` before each program. Every line has a line number, so nothing happens until you type `RUN`. And comments go on program lines just as they did in Chapter 1.
 
 ```
-10 REM ===== LEVEL START =====
+10 REM ===== 2.1 LEVEL START =====
 20 PRINT "LEVEL 1: THE CAVES":REM THE LEVEL'S NAME
 30 LV=1:REM REMEMBER WHICH LEVEL WE'RE ON
 40 PRINT "GOOD LUCK!":REM A SEND-OFF
 ```
 
 ```
-10 REM ===== SHOPPING LIST =====
+10 REM ===== 2.1 SHOPPING LIST =====
 20 PRINT "SHOPPING LIST":REM THE TITLE
 30 PRINT "BREAD":REM ONE THING PER LINE
 40 PRINT "MILK"
@@ -59,6 +59,10 @@ LIST
 ```
 
 Run each one twice. A program doesn't get used up: it's a recipe, ready whenever you are. Then type `LIST`, and you'll see the comments are kept as part of the program.
+
+::: good-to-know
+**The title line.** Every type-in starts with a title line, like `10 REM ===== 2.1 SHOPPING LIST =====`. The number says which lesson it comes from. The C64 skips it, but the course site reads it: on the C64 page, each titled program is kept in its own save slot, automatically, as you type. Start your own programs with a title line too, and they're kept the same way.
+:::
 
 ## Lesson 2.2 — Lines know their places
 
@@ -239,7 +243,7 @@ A program line can fill two rows of the screen, but keep it **shorter than 80 ch
 
 ```
 NEW
-10 REM ===== PAYDAY =====
+10 REM ===== 2.4 PAYDAY =====
 20 PRNT "PAYDAY!":REM A MISSING LETTER: USE INSERT
 30 PRINT "HOURS WORKED: 20":REM IT WAS REALLY 24
 40 PRINT "SAVE SOME OF IT!":REM THIS ONE IS FINE
