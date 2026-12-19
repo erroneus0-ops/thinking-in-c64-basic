@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-19",
-  "html": "<strong>Your programs keep themselves.</strong> On the C64 page,\nwhatever you type is kept every few seconds as a slot marked <em>kept\nautomatically</em>, so a type-in is never lost, even if you forget to\nsave. Each titled program (the <code>REM =====</code> line at the top)\ngets its own slot, updated as you go. <strong>Save to a new\nslot</strong> still marks a version you’re happy with; the next change\nafter that starts a fresh slot."
+  "html": "<strong>Your programs keep themselves.</strong> On the C64 page,\nwhatever you type is kept every few seconds as a slot marked <em>kept\nautomatically</em>, so a type-in is never lost, even if you forget to\nsave. Each titled program gets its own slot, updated as you go. Every\ntype-in’s <a href=\"/book/#lesson-2.1-now-or-later\">title line</a> now\ncarries its lesson number, like\n<code>REM ===== 3.2 LUNCH MATH =====</code>, so you can tell at a glance\nwhere each slot came from. <strong>Save to a new slot</strong> still\nmarks a version you’re happy with; the next change after that starts a\nfresh slot."
  },
  {
   "date": "2026-12-19",

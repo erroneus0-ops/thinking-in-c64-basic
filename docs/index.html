@@ -1116,11 +1116,11 @@ can’t tell what you want done. Chapter 3 adds a second kind of word,
 program. Every line has a line number, so nothing happens until you type
 <code>RUN</code>. And comments go on program lines just as they did in
 Chapter 1.</p>
-<pre><code><span class="ln">10 REM ===== LEVEL START =====</span>
+<pre><code><span class="ln">10 REM ===== 2.1 LEVEL START =====</span>
 <span class="ln">20 PRINT &quot;LEVEL 1: THE CAVES&quot;:REM THE LEVEL&#39;S NAME</span>
 <span class="ln">30 LV=1:REM REMEMBER WHICH LEVEL WE&#39;RE ON</span>
 <span class="ln">40 PRINT &quot;GOOD LUCK!&quot;:REM A SEND-OFF</span></code></pre>
-<pre><code><span class="ln">10 REM ===== SHOPPING LIST =====</span>
+<pre><code><span class="ln">10 REM ===== 2.1 SHOPPING LIST =====</span>
 <span class="ln">20 PRINT &quot;SHOPPING LIST&quot;:REM THE TITLE</span>
 <span class="ln">30 PRINT &quot;BREAD&quot;:REM ONE THING PER LINE</span>
 <span class="ln">40 PRINT &quot;MILK&quot;</span>
@@ -1128,6 +1128,14 @@ Chapter 1.</p>
 <p>Run each one twice. A program doesn’t get used up: it’s a recipe,
 ready whenever you are. Then type <code>LIST</code>, and you’ll see the
 comments are kept as part of the program.</p>
+<div class="good-to-know">
+<p><strong>The title line.</strong> Every type-in starts with a title
+line, like <code>10 REM ===== 2.1 SHOPPING LIST =====</code>. The number
+says which lesson it comes from. The C64 skips it, but the course site
+reads it: on the C64 page, each titled program is kept in its own save
+slot, automatically, as you type. Start your own programs with a title
+line too, and they’re kept the same way.</p>
+</div>
 <h2 id="lesson-2.2-lines-know-their-places">Lesson 2.2 — Lines know
 their places</h2>
 <p><strong>Goal:</strong> Understand how line numbers keep a program in
@@ -1345,7 +1353,7 @@ short.</p>
 mistakes on purpose. Type it exactly as shown, then fix both with the
 screen editor, without retyping a whole line:</p>
 <pre><code><span class="ln">NEW</span>
-<span class="ln">10 REM ===== PAYDAY =====</span>
+<span class="ln">10 REM ===== 2.4 PAYDAY =====</span>
 <span class="ln">20 PRNT &quot;PAYDAY!&quot;:REM A MISSING LETTER: USE INSERT</span>
 <span class="ln">30 PRINT &quot;HOURS WORKED: 20&quot;:REM IT WAS REALLY 24</span>
 <span class="ln">40 PRINT &quot;SAVE SOME OF IT!&quot;:REM THIS ONE IS FINE</span></code></pre>
@@ -1513,11 +1521,11 @@ answer.</p>
 <p><strong>Type it in, twice.</strong> In both programs,
 <code>INT</code> answers a question and something else uses the answer:
 <code>PRINT</code> shows it, or a box keeps it.</p>
-<pre><code><span class="ln">10 REM ===== CASH ONLY =====</span>
+<pre><code><span class="ln">10 REM ===== 3.0 CASH ONLY =====</span>
 <span class="ln">20 PR=7.85:REM A PRICE WITH CENTS</span>
 <span class="ln">30 PRINT &quot;PRICE:&quot;;PR</span>
 <span class="ln">40 PRINT &quot;DOLLAR BILLS TO HAND OVER:&quot;;INT(PR)+1</span></code></pre>
-<pre><code><span class="ln">10 REM ===== HEALTH DISPLAY =====</span>
+<pre><code><span class="ln">10 REM ===== 3.0 HEALTH DISPLAY =====</span>
 <span class="ln">20 HP=37.6:REM HEALTH CAN HAVE A FRACTION</span>
 <span class="ln">30 H=INT(HP):REM THE ANSWER GOES INTO A BOX</span>
 <span class="ln">40 PRINT &quot;HEALTH SHOWN AS&quot;;H:REM THE BOX IS SHOWN</span></code></pre>
@@ -1594,13 +1602,13 @@ split something into zero parts, not even a computer, so it stops and
 tells you.</p>
 <p><strong>Type it in, twice.</strong> <strong>Estimate</strong> each
 answer roughly before you run it, the way you’d check a receipt.</p>
-<pre><code><span class="ln">10 REM ===== LUNCH MATH =====</span>
+<pre><code><span class="ln">10 REM ===== 3.1 LUNCH MATH =====</span>
 <span class="ln">20 SA=6.5:DR=1.75:REM A SANDWICH AND A DRINK</span>
 <span class="ln">30 T=SA+DR:REM LUNCH COSTS THIS MUCH</span>
 <span class="ln">40 PRINT &quot;LUNCH:&quot;;T</span>
 <span class="ln">50 PRINT &quot;CHANGE FROM 10:&quot;;10-T:REM SUBTRACT</span>
 <span class="ln">60 PRINT &quot;A WEEK OF LUNCHES:&quot;;T*5:REM MULTIPLY</span></code></pre>
-<pre><code><span class="ln">10 REM ===== BATTLE MATH =====</span>
+<pre><code><span class="ln">10 REM ===== 3.1 BATTLE MATH =====</span>
 <span class="ln">20 AT=12:REM ATTACK POWER</span>
 <span class="ln">30 PRINT &quot;HIT:&quot;;AT</span>
 <span class="ln">40 PRINT &quot;CRITICAL HIT:&quot;;AT*3:REM TRIPLE DAMAGE</span>
@@ -1670,11 +1678,11 @@ answer and the C64’s disagree, one of you is wrong, and finding out
 which teaches you something either way.</p>
 <p><strong>Type it in, twice.</strong> Each pair of lines looks almost
 the same. The order of operations makes them different:</p>
-<pre><code><span class="ln">10 REM ===== PRICE WITH TAX =====</span>
+<pre><code><span class="ln">10 REM ===== 3.2 PRICE WITH TAX =====</span>
 <span class="ln">20 PR=20:TX=8:REM A 20 DOLLAR ITEM, 8 PERCENT TAX</span>
 <span class="ln">30 PRINT PR+PR*TX/100:REM TAX IS WORKED OUT FIRST</span>
 <span class="ln">40 PRINT (PR+PR)*TX/100:REM NOW THE ADDING IS FIRST</span></code></pre>
-<pre><code><span class="ln">10 REM ===== BONUS XP =====</span>
+<pre><code><span class="ln">10 REM ===== 3.2 BONUS XP =====</span>
 <span class="ln">20 BX=100:ML=2:REM BASE XP, AND A DOUBLE BONUS</span>
 <span class="ln">30 PRINT BX+50*ML:REM ONLY THE 50 IS DOUBLED</span>
 <span class="ln">40 PRINT (BX+50)*ML:REM EVERYTHING IS DOUBLED</span></code></pre>
@@ -1715,12 +1723,12 @@ and for a negative number, down means further from zero. So
 </div>
 <p><strong>Type it in, twice.</strong> <code>INT</code> and the
 remainder, saving for something real, and filling a quiver:</p>
-<pre><code><span class="ln">10 REM ===== SAVING UP =====</span>
+<pre><code><span class="ln">10 REM ===== 3.3 SAVING UP =====</span>
 <span class="ln">20 GL=250:WK=40:REM THE GOAL, AND SAVED EACH WEEK</span>
 <span class="ln">30 PRINT &quot;FULL WEEKS:&quot;;INT(GL/WK)</span>
 <span class="ln">40 PRINT &quot;STILL NEEDED:&quot;;GL-INT(GL/WK)*WK</span>
 <span class="ln">50 PRINT &quot;SO IT TAKES&quot;;INT(GL/WK)+1;&quot;WEEKS&quot;</span></code></pre>
-<pre><code><span class="ln">10 REM ===== QUIVERS =====</span>
+<pre><code><span class="ln">10 REM ===== 3.3 QUIVERS =====</span>
 <span class="ln">20 AR=100:QV=12:REM 100 ARROWS, 12 FIT IN A QUIVER</span>
 <span class="ln">30 PRINT &quot;FULL QUIVERS:&quot;;INT(AR/QV)</span>
 <span class="ln">40 PRINT &quot;LOOSE ARROWS:&quot;;AR-INT(AR/QV)*QV</span></code></pre>
@@ -1778,10 +1786,10 @@ paper:</p>
 you’ve built the 20-sided die from tabletop games.</p>
 <p><strong>Type it in, twice.</strong> Random picks, for fun and for
 fairness:</p>
-<pre><code><span class="ln">10 REM ===== WHO PICKS THE PIZZA? =====</span>
+<pre><code><span class="ln">10 REM ===== 3.4 WHO PICKS THE PIZZA? =====</span>
 <span class="ln">20 F=INT(RND(1)*4)+1:REM ONE OF 4 FRIENDS, 1 TO 4</span>
 <span class="ln">30 PRINT &quot;FRIEND NUMBER&quot;;F;&quot;CHOOSES TONIGHT&quot;</span></code></pre>
-<pre><code><span class="ln">10 REM ===== TREASURE ROLL =====</span>
+<pre><code><span class="ln">10 REM ===== 3.4 TREASURE ROLL =====</span>
 <span class="ln">20 R=INT(RND(1)*100)+1:REM A ROLL FROM 1 TO 100</span>
 <span class="ln">30 PRINT &quot;YOU ROLLED&quot;;R</span>
 <span class="ln">40 PRINT &quot;OUT OF 100&quot;</span></code></pre>
@@ -1822,7 +1830,7 @@ the same “random” world.</p>
 </div>
 <p><strong>Type it in.</strong> Three numbers from 1 to 50, different on
 every run:</p>
-<pre><code><span class="ln">10 REM ===== LUCKY NUMBERS =====</span>
+<pre><code><span class="ln">10 REM ===== 3.5 LUCKY NUMBERS =====</span>
 <span class="ln">20 X=RND(-TI):REM A NEW START EVERY TIME</span>
 <span class="ln">30 A=INT(RND(1)*50)+1:REM THE FIRST NUMBER</span>
 <span class="ln">40 B=INT(RND(1)*50)+1:REM THE SECOND</span>
@@ -2529,7 +2537,7 @@ light blue on blue. Your program is untouched. Learn this one by heart:
 whatever happens to the colors, RUN/STOP + RESTORE brings you home.</p>
 <p><strong>In a program,</strong> colors come from codes you print. Each
 color has its own <code>CHR$</code> code:</p>
-<pre><code><span class="ln">10 REM ===== A WARNING SIGN =====</span>
+<pre><code><span class="ln">10 REM ===== 6.1 A WARNING SIGN =====</span>
 <span class="ln">20 PRINT CHR$(28);&quot;DANGER!&quot;:REM 28 = RED</span>
 <span class="ln">30 PRINT CHR$(5);&quot;(JUST KIDDING)&quot;:REM 5 = WHITE</span></code></pre>
 <p><strong>Predict:</strong> when the program ends, what color will
@@ -2614,7 +2622,7 @@ color:</p>
 </tbody>
 </table>
 <p><strong>Type it in:</strong></p>
-<pre><code><span class="ln">10 REM ===== MOOD LIGHTING =====</span>
+<pre><code><span class="ln">10 REM ===== 6.2 MOOD LIGHTING =====</span>
 <span class="ln">20 INPUT &quot;BORDER (0-15)&quot;;B:REM THE FRAME</span>
 <span class="ln">30 INPUT &quot;BACKGROUND (0-15)&quot;;G:REM THE PAPER</span>
 <span class="ln">40 POKE 53280,B:REM PAINT THE FRAME</span>
@@ -2649,16 +2657,18 @@ means red. You’re teaching BASIC new words.</p>
 <p>Lines 1 to 9 run first, before anything else, so they’re the natural
 place to teach BASIC its new words. This block names the screen codes
 and the eight colors you can type with Tab:</p>
-<pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
+<pre><code><span class="ln">1 REM ----- SCREEN WORDS -----</span>
 <span class="ln">2 CL$=CHR$(147):HM$=CHR$(19):REM CLEAR, HOME</span>
 <span class="ln">3 RV$=CHR$(18):RO$=CHR$(146):REM REVERSE ON, OFF</span>
 <span class="ln">4 BK$=CHR$(144):WH$=CHR$(5):RD$=CHR$(28):REM BLACK WHITE RED</span>
 <span class="ln">5 CY$=CHR$(159):PU$=CHR$(156):GR$=CHR$(30):REM CYAN PURPLE GREEN</span>
 <span class="ln">6 BL$=CHR$(31):YE$=CHR$(158):REM BLUE YELLOW</span></code></pre>
 <p>Every name was chosen with Chapter 1’s rules in mind: no two share
-their first two letters, and none hides a reserved word.</p>
+their first two letters, and none hides a reserved word. And the block’s
+title line uses dashes, not equals signs: equals signs name a whole
+program (and its save slot), while dashes name a part inside one.</p>
 <p><strong>Type it in:</strong></p>
-<pre><code><span class="ln">10 REM ===== TITLE SCREEN =====</span>
+<pre><code><span class="ln">10 REM ===== 6.3 TITLE SCREEN =====</span>
 <span class="ln">20 PRINT CL$:REM A CLEAN SCREEN</span>
 <span class="ln">30 PRINT YE$;RV$;&quot;  CAVERN QUEST  &quot;:REM A YELLOW BANNER</span>
 <span class="ln">40 PRINT:PRINT WH$;&quot;A GAME BY ME&quot;:REM WHITE TEXT BELOW</span>
@@ -2696,7 +2706,7 @@ into 782, a 0 into 783, then call the routine with
 <code>SYS 65520</code>. <code>SYS</code> runs a routine built into the
 C64 itself, so you’re borrowing a skill the C64 already has.</p>
 <p><strong>Type it in:</strong></p>
-<pre><code><span class="ln">10 REM ===== SCOREBOARD =====</span>
+<pre><code><span class="ln">10 REM ===== 6.4 SCOREBOARD =====</span>
 <span class="ln">20 PRINT CHR$(147):REM CLEAR THE SCREEN</span>
 <span class="ln">30 R=0:C=0:REM TOP LEFT CORNER</span>
 <span class="ln">40 POKE 781,R:POKE 782,C:POKE 783,0:SYS 65520</span>
@@ -2760,7 +2770,7 @@ keys. Their codes are:</p>
 what you already know: start with one piece, then keep joining the
 string to itself. Each join doubles it: 1, 2, 4, 8, 16, 32.</p>
 <p><strong>Type it in:</strong></p>
-<pre><code><span class="ln">10 REM ===== TREASURE BOX =====</span>
+<pre><code><span class="ln">10 REM ===== 6.5 TREASURE BOX =====</span>
 <span class="ln">20 PRINT CHR$(147):REM CLEAR THE SCREEN</span>
 <span class="ln">30 H$=CHR$(192):REM ONE LINE PIECE</span>
 <span class="ln">40 H$=H$+H$:H$=H$+H$:H$=H$+H$:H$=H$+H$:REM 16</span>
@@ -2776,7 +2786,7 @@ Check by counting characters on the screen.</p>
 <p><strong>Same box, different job.</strong> A box doesn’t care what’s
 inside it. Change lines 10, 80 and 100, add line 105, and it becomes a
 receipt:</p>
-<pre><code><span class="ln">10 REM ===== SHOPPING RECEIPT =====</span>
+<pre><code><span class="ln">10 REM ===== 6.5 SHOPPING RECEIPT =====</span>
 <span class="ln">80 PRINT V$;&quot;  CORNER STORE  &quot;;V$:REM THE SHOP</span>
 <span class="ln">100 PRINT V$;&quot; BREAD     2.49 &quot;;V$</span>
 <span class="ln">105 PRINT V$;&quot; MILK      3.79 &quot;;V$</span></code></pre>
@@ -2786,7 +2796,7 @@ price tag.</p>
 <p><strong>Now bars.</strong> Reverse a row of spaces, and you get a
 solid bar in the current text color. <code>LEFT$</code> from Chapter 4
 makes it as long as you like:</p>
-<pre><code><span class="ln">10 REM ===== HEALTH BAR =====</span>
+<pre><code><span class="ln">10 REM ===== 6.5 HEALTH BAR =====</span>
 <span class="ln">20 S$=&quot;                    &quot;:REM 20 SPACES</span>
 <span class="ln">30 INPUT &quot;HP (0-100)&quot;;HP</span>
 <span class="ln">40 N=INT(HP/5):REM ONE BLOCK PER 5 HP</span>
@@ -2808,10 +2818,10 @@ you type it, with the row and column of every piece.</p>
 <p>These last two type-ins put the whole chapter together: one for a
 game, one for real life. Type whichever you like, or both. Plan each one
 first: where would you put each part?</p>
-<pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
+<pre><code><span class="ln">1 REM ----- SCREEN WORDS -----</span>
 <span class="ln">2 CL$=CHR$(147):HM$=CHR$(19):RV$=CHR$(18):RO$=CHR$(146)</span>
 <span class="ln">3 WH$=CHR$(5):GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159)</span>
-<span class="ln">10 REM ===== HERO STATUS =====</span>
+<span class="ln">10 REM ===== 6.6 HERO STATUS =====</span>
 <span class="ln">20 POKE 53280,0:POKE 53281,0:REM A BLACK FRAME AND PAPER</span>
 <span class="ln">30 PRINT CL$;YE$;RV$;&quot;            HERO STATUS            &quot;</span>
 <span class="ln">40 PRINT:PRINT WH$;&quot;NAME:  &quot;;CY$;&quot;NOVA&quot;</span>
@@ -2822,15 +2832,15 @@ first: where would you put each part?</p>
 <span class="ln">90 PRINT:PRINT:PRINT CY$;&quot;PRESS ANY KEY&quot;</span>
 <span class="ln">100 GET K$:IF K$=&quot;&quot; THEN 100:REM WAIT</span>
 <span class="ln">110 POKE 53280,14:POKE 53281,6:PRINT CL$;CHR$(154);</span>
-<span class="ln">120 REM ===== HOME COLORS: PUT YOURS IN LINE 110 =====</span></code></pre>
+<span class="ln">120 REM ----- HOME COLORS: PUT YOURS IN LINE 110 -----</span></code></pre>
 <p>When you press a key, the screen goes back to the C64’s start-up
 colors. Put your own home colors in line 110 instead.</p>
 <p>The second one splits a week’s pay into parts. Bars make the split
 easy to see at a glance: one block for every $10.</p>
-<pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
+<pre><code><span class="ln">1 REM ----- SCREEN WORDS -----</span>
 <span class="ln">2 CL$=CHR$(147):RV$=CHR$(18):RO$=CHR$(146):WH$=CHR$(5)</span>
 <span class="ln">3 GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159):PU$=CHR$(156)</span>
-<span class="ln">10 REM ===== WEEKLY BUDGET =====</span>
+<span class="ln">10 REM ===== 6.6 WEEKLY BUDGET =====</span>
 <span class="ln">20 INPUT &quot;THIS WEEK&#39;S PAY IN DOLLARS&quot;;P</span>
 <span class="ln">30 F=INT(P*40/100):REM 40 PERCENT FOR FOOD</span>
 <span class="ln">40 N=INT(P*10/100):REM 10 PERCENT FOR SNACKS AND FUN</span>
