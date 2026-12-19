@@ -174,7 +174,8 @@ id="toc-a-note-for-the-beta-tester">A note for the beta tester</a></li>
 <li><a href="#quiz" id="toc-quiz">Quiz</a></li>
 </ul></li>
 <li><a href="#chapter-1-this-is-a-variable"
-id="toc-chapter-1-this-is-a-variable">Chapter 1: This Is a Variable</a>
+id="toc-chapter-1-this-is-a-variable">Chapter 1: This Is a Variable
+<span class="badge">In testing</span></a>
 <ul>
 <li><a href="#lesson-1.1-boxes-with-labels"
 id="toc-lesson-1.1-boxes-with-labels">Lesson 1.1 — Boxes with
@@ -588,8 +589,13 @@ Neither (d) The C64.</li>
 <li>Where do your notes about each lesson go? (a) On the C64’s screen
 (b) On the Chapter work page (c) In a save slot (d) In the book.</li>
 </ol>
-<!-- status: final -->
-<h1 id="chapter-1-this-is-a-variable">Chapter 1: This Is a Variable</h1>
+<!-- status: testing -->
+<div class="testing"><h1 class="testing-chapter" id="chapter-1-this-is-a-variable">Chapter 1:
+This Is a Variable <span class="badge">In testing</span></h1>
+<div class="testing-banner">
+<p>It’s still being tried out, and it may change based on your feedback.
+Tell us what works and what doesn’t in your notes.</p>
+</div>
 <p>This chapter teaches two things. The first is the
 <strong>variable</strong>: how the C64 remembers numbers and words. The
 second is the C64’s <strong>rules</strong> about variables. Some of
@@ -662,6 +668,24 @@ type:</p>
 inside a program, <code>LIST</code> shows it spelled out as
 <code>PRINT</code>, because to the C64 they’re the same word.</p>
 </div>
+<p><strong>Type it in, twice.</strong> Here’s the same idea once in a
+game and once in real life. Type every line exactly, including the part
+after <code>REM</code>. That’s a <strong>comment</strong>: a note for
+you, which the C64 skips. Read each comment as you type it.</p>
+<pre><code><span class="ln">XP=0:REM A NEW HERO HAS NO EXPERIENCE YET</span>
+<span class="ln">XP=XP+25:REM THE FIRST QUEST PAYS 25</span>
+<span class="ln">XP=XP+40:REM THE SECOND QUEST PAYS 40</span>
+<span class="ln">PRINT XP:REM HOW MUCH IN ALL?</span></code></pre>
+<pre><code><span class="ln">SV=0:REM THE SAVINGS JAR STARTS EMPTY</span>
+<span class="ln">SV=SV+20:REM PUT IN 20 DOLLARS ON MONDAY</span>
+<span class="ln">SV=SV+15:REM AND 15 MORE ON FRIDAY</span>
+<span class="ln">SV=SV-12:REM TOOK OUT 12 FOR LUNCH</span>
+<span class="ln">PRINT SV:REM HOW MUCH IS LEFT?</span></code></pre>
+<p><strong>Predict</strong> each last line before you press RETURN. (The
+minus sign takes away, just as you’d expect.) Both follow the same
+pattern: a box starts with a value, and each line changes it. That
+pattern runs every score, every bank balance and every inventory you’ll
+ever program.</p>
 <h2 id="lesson-1.2-three-kinds-of-boxes">Lesson 1.2 — Three kinds of
 boxes</h2>
 <p><strong>Goal:</strong> Learn the three kinds of boxes, and prove
@@ -753,6 +777,19 @@ big to fit.</p>
 less room in memory. That won’t matter for single boxes, but much later
 in this book you’ll build long rows of boxes, and there it adds up.</p>
 </div>
+<p><strong>Type it in, twice.</strong> All three kinds of boxes, working
+together:</p>
+<pre><code><span class="ln">IT$=&quot;MILK&quot;:REM A WORD BOX: WHAT YOU&#39;RE BUYING</span>
+<span class="ln">QT%=2:REM A WHOLE-NUMBER BOX: HOW MANY</span>
+<span class="ln">PR=3.49:REM A NUMBER BOX: THE PRICE OF ONE</span>
+<span class="ln">PRINT QT%;IT$;&quot; AT&quot;;PR;&quot;EACH&quot;</span></code></pre>
+<pre><code><span class="ln">N$=&quot;NOVA&quot;:REM A WORD BOX: THE HERO&#39;S NAME</span>
+<span class="ln">LV%=7:REM A WHOLE-NUMBER BOX: THE LEVEL</span>
+<span class="ln">HP=95.5:REM A NUMBER BOX: HEALTH CAN HAVE A HALF</span>
+<span class="ln">PRINT N$;&quot; LEVEL&quot;;LV%;&quot;HP&quot;;HP</span></code></pre>
+<p><strong>Predict</strong> exactly what each <code>PRINT</code> shows,
+spaces included, before you run it. Which pieces bring their own
+spaces?</p>
 <h2 id="lesson-1.3-the-two-letter-trap">Lesson 1.3 — The two-letter
 trap</h2>
 <p><strong>Goal:</strong> Learn the C64’s naming rules, including the
@@ -778,6 +815,17 @@ can only print <strong>two letters</strong>. You ask for a label that
 says SHIELD, and the machine prints SH. Later you ask for SHOTS, and it
 prints SH again. Now the shelf has one box with the label SH, and both
 names lead to it.</p>
+<p><strong>Type it in.</strong> The same trap, with money:</p>
+<pre><code><span class="ln">PRICE=4:REM WHAT A SNACK COSTS</span>
+<span class="ln">PRIZE=100:REM WHAT A CONTEST PAYS</span>
+<span class="ln">PRINT PRICE:REM WHAT WILL THIS SAY?</span></code></pre>
+<p><strong>Predict</strong> first. The C64 says <code>100</code>: to the
+C64, PRICE and PRIZE are both PR, one box, and the prize landed on top
+of the price. Now the fix, with two names that differ in their first two
+letters:</p>
+<pre><code><span class="ln">PC=4:REM THE PRICE</span>
+<span class="ln">PZ=100:REM THE PRIZE</span>
+<span class="ln">PRINT PC;PZ:REM BOTH SURVIVE</span></code></pre>
 <h2 id="lesson-1.4-words-the-c64-has-already-claimed">Lesson 1.4 — Words
 the C64 has already claimed</h2>
 <p><strong>Goal:</strong> Know which names are taken, so you can pick
@@ -916,6 +964,16 @@ allowed.</li>
 <li>Two-letter names are always safe, except IF, ON, OR, TO, GO, FN, ST
 and TI.</li>
 </ul>
+<p><strong>Type it in.</strong> Two traps and their fixes. Type all five
+lines, and watch which ones the C64 refuses:</p>
+<pre><code><span class="ln">COST=5:REM WATCH: COS IS HIDING IN COST</span>
+<span class="ln">CT=5:REM A SAFE NAME FOR THE SAME THING</span>
+<span class="ln">TOTAL=CT+2:REM ANOTHER TRAP: TO IS HIDING</span>
+<span class="ln">TT=CT+2:REM SAFE AGAIN</span>
+<span class="ln">PRINT TT</span></code></pre>
+<p>The first and third lines get <code>?SYNTAX  ERROR</code>. The
+comments already told you why, and that’s exactly what comments are
+for.</p>
 <h2 id="lesson-1.5-organize-it-the-variable-dictionary">Lesson 1.5 —
 Organize it: the variable dictionary</h2>
 <p><strong>Goal:</strong> Start the habit that keeps every program in
@@ -972,17 +1030,27 @@ number was right. Nobody had written down which units they were in.</p>
 </div>
 <h2 id="exercises-1">Exercises</h2>
 <ol type="1">
-<li><strong>Type and predict.</strong> Put the points you scored in two
-rounds of a game into two variables. Before printing their total, write
-down what it will be.</li>
-<li><strong>Fix it.</strong> These commands don’t work. Find both
+<li><p><strong>Type and predict.</strong> Put the points you scored in
+two rounds of a game into two variables. Before printing their total,
+write down what it will be.</p></li>
+<li><p><strong>Fix it.</strong> These commands don’t work. Find both
 problems, explain each in one sentence, and fix them:
-<code>ARMOR = 30</code>, then <code>ENDURANCE = ARMOR * 2</code>.</li>
-<li><strong>Build it.</strong> Use three variables: the name of a place
-in a game you like, how many treasures are hidden there, and the name of
-the best treasure. Make the C64 print one sentence about it, mixing
-words and boxes the way Lesson 1.2 shows. Add all three to your variable
-dictionary first, with their data types.</li>
+<code>ARMOR = 30</code>, then
+<code>ENDURANCE = ARMOR + 10</code>.</p></li>
+<li><p><strong>Build it.</strong> Use three variables: the name of a
+place in a game you like, how many treasures are hidden there, and the
+name of the best treasure. Make the C64 print one sentence about it,
+mixing words and boxes the way Lesson 1.2 shows. Add all three to your
+variable dictionary first, with their data types.</p></li>
+<li><p><strong>Comment it.</strong> Type these lines. Then type each one
+again, adding a <code>:REM</code> comment that says what it does, in
+your own words, as if explaining it to someone who has never seen BASIC.
+Add the boxes to your variable dictionary too.</p>
+<pre><code><span class="ln">WK=0</span>
+<span class="ln">WK=WK+60</span>
+<span class="ln">WK=WK+75</span>
+<span class="ln">SN=10</span>
+<span class="ln">PRINT WK;SN</span></code></pre></li>
 </ol>
 <h2 id="quiz-1">Quiz</h2>
 <ol type="1">
@@ -999,6 +1067,7 @@ share one box, MA (c) MANA is a command (d)
 <code>?TYPE MISMATCH  ERROR</code>.</li>
 </ol>
 <!-- status: final -->
+</div>
 <h1 id="chapter-2-talking-to-the-computer">Chapter 2: Talking to the
 Computer</h1>
 <p>In Chapter 1, the C64 did each thing the moment you pressed RETURN.

@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-19",
+  "html": "<a href=\"/book/#chapter-1-this-is-a-variable\">Chapter 1</a> is a\n<strong>new version</strong>, back in testing: every lesson now has\nprograms to type in, each line with a comment explaining it, a game\nexample and a real-life one side by side, and a new exercise where you\nwrite the comments yourself. Chapters 2 to 5 get the same treatment\nnext."
+ },
+ {
+  "date": "2026-12-19",
   "html": "<a href=\"/book/#chapter-6-painting-the-screen\">Chapter 6: Painting\nthe Screen</a> is <strong>new, in testing</strong>: colors and how to\nget back, borders and backgrounds, teaching BASIC new words, printing at\nany row and column, boxes and bars, and a hero status screen to finish.\nEvery program is a type-in with comments on each line."
  },
  {

@@ -165,7 +165,7 @@
  {
   "n": 1,
   "title": "This Is a Variable",
-  "status": "final",
+  "status": "testing",
   "lessons": [
    {
     "id": "1.1",
@@ -199,9 +199,9 @@
    },
    {
     "n": 2,
-    "id": "ex2-06c778",
+    "id": "ex2-8ec571",
     "title": "Fix it",
-    "text": "These commands don't work. Find both problems, explain each in one sentence, and fix them: ARMOR = 30, then ENDURANCE = ARMOR * 2.",
+    "text": "These commands don't work. Find both problems, explain each in one sentence, and fix them: ARMOR = 30, then ENDURANCE = ARMOR + 10.",
     "program": false,
     "slot_id": "ch01-ex2"
    },
@@ -212,6 +212,14 @@
     "text": "Use three variables: the name of a place in a game you like, how many treasures are hidden there, and the name of the best treasure. Make the C64 print one sentence about it, mixing words and boxes the way Lesson 1.2 shows. Add all three to your variable dictionary first, with their data types.",
     "program": false,
     "slot_id": "ch01-ex3"
+   },
+   {
+    "n": 4,
+    "id": "ex4-826d76",
+    "title": "Comment it",
+    "text": "Type these lines. Then type each one again, adding a :REM comment that says what it does, in your own words, as if explaining it to someone who has never seen BASIC. Add the boxes to your variable dictionary too.\n\n    \n    WK=0\n    WK=WK+60\n    WK=WK+75\n    SN=10\n    PRINT WK;SN",
+    "program": false,
+    "slot_id": "ch01-ex4"
    }
   ],
   "quiz": [
