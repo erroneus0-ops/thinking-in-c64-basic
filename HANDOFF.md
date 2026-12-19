@@ -672,7 +672,7 @@ book better for Mom; the point is his second pass). Each lesson gains "Type it i
 :REM comment on every line (Ch 1 is direct mode, so commands with :REM), a game example AND a
 practical twin, and each chapter gains a "Comment it" exercise (he writes the comments himself).
 Fixes found on the way: Ch 1 exercise 2 used * before Ch 3 (now + 10). Every type-in verified.
-Done: Ch 1. Next: Ch 2, 3, 4, 5.
+Done: Ch 1, Ch 2 (adds a fix-the-mistakes PAYDAY type-in). Next: Ch 3, 4, 5.
 
 ## Chapter 6, Painting the Screen, and Paste (19 Dec)
 

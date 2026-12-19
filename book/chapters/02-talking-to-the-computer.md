@@ -1,4 +1,4 @@
-<!-- status: final -->
+<!-- status: testing -->
 # Chapter 2: Talking to the Computer
 
 In Chapter 1, the C64 did each thing the moment you pressed RETURN. Now you'll learn to give it a list of steps to do later, in order, as many times as you like. That list is a **program**.
@@ -40,6 +40,25 @@ LIST
 ::: good-to-know
 `PRINT`, `RUN`, `LIST` and `NEW` are **commands**: words that tell the C64 to *do* something. Every line you type starts by telling the C64 what to do, either with a command or by filling a box (`G = 5`). A line that starts any other way, like `HELLO`, gets `?SYNTAX  ERROR`, because the C64 can't tell what you want done. Chapter 3 adds a second kind of word, **functions**, which answer questions instead.
 :::
+
+**Type it in, twice.** Type `NEW` before each program. Every line has a line number, so nothing happens until you type `RUN`. And comments go on program lines just as they did in Chapter 1.
+
+```
+10 REM ===== LEVEL START =====
+20 PRINT "LEVEL 1: THE CAVES":REM THE LEVEL'S NAME
+30 LV=1:REM REMEMBER WHICH LEVEL WE'RE ON
+40 PRINT "GOOD LUCK!":REM A SEND-OFF
+```
+
+```
+10 REM ===== SHOPPING LIST =====
+20 PRINT "SHOPPING LIST":REM THE TITLE
+30 PRINT "BREAD":REM ONE THING PER LINE
+40 PRINT "MILK"
+50 PRINT "BANANAS"
+```
+
+Run each one twice. A program doesn't get used up: it's a recipe, ready whenever you are. Then type `LIST`, and you'll see the comments are kept as part of the program.
 
 ## Lesson 2.2 — Lines know their places
 
@@ -85,6 +104,21 @@ Notice the gaps: 10, 20, 30, not 1, 2, 3. If you later need a step between START
 Some later versions of BASIC have a command that renumbers a whole program for you. The C64's BASIC doesn't. If you number by ones and run out of room, you have to retype lines. Numbering by tens is how C64 programmers avoid that.
 :::
 
+**Type it in.** A receipt, typed upside down on purpose:
+
+```
+NEW
+30 PRINT "TOTAL: 6.28":REM THE LAST LINE, TYPED FIRST
+10 PRINT "CORNER STORE":REM THE TOP OF THE RECEIPT
+20 PRINT "BREAD 2.49, MILK 3.79":REM WHAT WAS BOUGHT
+```
+
+`LIST` it: the C64 has put the lines in order. Now add a divider between the shop's name and the items. **Predict** where it will land before you `LIST` again:
+
+```
+15 PRINT "-------------":REM A DIVIDER
+```
+
 ## Lesson 2.3 — Changing your mind
 
 **Goal:** Replace, remove, and look at parts of a program.
@@ -120,6 +154,16 @@ When programs get long, you won't want to see all of it at once. `LIST` can show
 `RUN` can start partway through, too: `RUN 20` starts the program at line 20 instead of at the beginning.
 
 And `NEW` erases the whole program. There's no undo, so be sure before you use it.
+
+**Type it in.** Keep the receipt from Lesson 2.2 in memory, and change your mind three times:
+
+```
+20 PRINT "BREAD 2.29, MILK 3.79":REM BREAD WENT ON SALE
+30 PRINT "TOTAL: 6.08":REM SO THE TOTAL CHANGES TOO
+15
+```
+
+The first two lines replace lines 20 and 30; the bare `15` deletes the divider. Check with `LIST`, then try `LIST 10-20` and `RUN 20`, and **predict** what each shows first.
 
 ## Lesson 2.4 — Fixing a line on the screen
 
@@ -191,6 +235,18 @@ Others type the code straight into the quotes every time, and with practice they
 A program line can fill two rows of the screen, but keep it **shorter than 80 characters**. When you type the 80th character, the cursor jumps down to a fresh row, and pressing RETURN then enters that empty row instead of your line, so your line is never stored. Long lines are also hard to read, so this book keeps them short.
 :::
 
+**Type it in, mistakes and all.** This program has two mistakes on purpose. Type it exactly as shown, then fix both with the screen editor, without retyping a whole line:
+
+```
+NEW
+10 REM ===== PAYDAY =====
+20 PRNT "PAYDAY!":REM A MISSING LETTER: USE INSERT
+30 PRINT "HOURS WORKED: 20":REM IT WAS REALLY 24
+40 PRINT "SAVE SOME OF IT!":REM THIS ONE IS FINE
+```
+
+`RUN` it: the C64 stops with `?SYNTAX  ERROR IN 20`. Fix line 20 with **Insert**, and change the 20 hours in line 30 to 24 by typing over it. Press RETURN on each fixed line, then `RUN` again.
+
 ## Lesson 2.5 — Organize it: plan, then number
 
 **Goal:** Start every program on paper, not on the keyboard.
@@ -211,7 +267,16 @@ Now the typing is just copying, and the thinking is already done.
 
 1. **Predict the order.** Type `NEW`, then these lines in this order: `30 PRINT "BLUE"`, `10 PRINT "RED"`, `40 PRINT "VIOLET"`, `20 PRINT "GREEN"`. Before typing `LIST` and `RUN`, write down what each will show.
 2. **Fix it two ways.** Type the TODAY'S TARGET program from Lesson 2.4. Fix line 20 once by retyping the whole line, then break it again and fix it with the screen editor. Which way was faster?
-3. **Build it.** Plan a short "game over" screen on paper: a title, your final score, and a message, one per line, using variables from your variable dictionary. Number the lines by tens, type it, and run it. Then add a new line between the score and the message *without* retyping anything else.
+3. **Build it.** Plan a short screen on paper: a "game over" screen (a title, your final score, and a message) or a payday summary (a title, the pay, and how much you'll save), one item per line, using variables from your variable dictionary. Number the lines by tens, type it, and run it. Then add a new line between the score and the message *without* retyping anything else.
+4. **Comment it.** Type this program, run it, then add a `:REM` comment to the end of every line saying what it's for, in your own words. Use the screen editor: `LIST` it, move the cursor to the end of a line, type the comment, and press RETURN.
+
+    ```
+    10 PRINT "WEEK 1"
+    20 PRINT "PAY: 300"
+    30 PRINT "SAVED: 60"
+    40 PRINT
+    50 PRINT "WELL DONE!"
+    ```
 
 ## Quiz
 
