@@ -88,6 +88,10 @@ function upgrade_tables(PDO $pdo): void {
     if (!has_column($pdo, 'users', 'lang')) {   // the person's language: '' until first set, then 'en' or 'ja'
         $pdo->exec("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT ''");
     }
+    if (!has_column($pdo, 'submissions', 'finished')) {   // 0 = kept automatically, still changing; 1 = saved
+        $pdo->exec("ALTER TABLE submissions ADD COLUMN finished INTEGER NOT NULL DEFAULT 1");
+        $pdo->exec("ALTER TABLE submissions ADD COLUMN title TEXT NOT NULL DEFAULT ''");
+    }
     if (!has_column($pdo, 'submissions', 'hidden')) {   // a slot the student moved out of the way (never deleted)
         $pdo->exec("ALTER TABLE submissions ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0");
     }

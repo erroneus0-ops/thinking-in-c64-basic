@@ -852,3 +852,15 @@ stored: the cursor wraps and RETURN enters the empty row). Chapter 2 and the pla
 3. Autosave on Chapter work, plus a warning before leaving with unsaved text (awaiting go-ahead).
 4. Later, each with its chapter: debugger additions (current line, change log, error explainer),
    the block-aware Renumber tool (Ch 11), Appendix E and the other appendices.
+
+## Programs keep themselves (19 Dec)
+
+Asked because the type-ins weren't getting saved. Same rule as the workbook's autosave, for programs:
+`site/assets/c64.js` `keepProgram()` runs every 4 s (and as a beacon on pagehide), only in direct mode
+(PEEK(157)=128) and not while typing at the cursor, and only when the bytes changed. `/api/submit` with
+`auto: true` updates the newest unfinished slot (`submissions.finished = 0`) with the same `title`
+(taken from the first `REM =====NAME=====` line; untitled programs share title ''), or inserts one; an
+identical program already stored is skipped. Save (no `auto`) finishes the open slot instead of adding
+one, so the next change starts a new slot. The list labels them "Slot N: TITLE (kept automatically)";
+Editor's view and the export show the title and the mark. Tested on the C64 page (auto, update in place,
+Save finishes, new change = new slot, another title = its own slot).

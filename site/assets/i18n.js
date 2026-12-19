@@ -61,6 +61,7 @@ const JA_HTML = {
 const JA_RE = [
   [/^Saved to slot (\d+) \((\d+) lines?\)\.$/, 'スロット$1に保存しました（$2行）。'],
   [/^Slot (\d+)$/, 'スロット$1'],
+  [/^Slot (\d+)(: (.+?))?( \(kept automatically\))?$/, (m, n, t, title, auto) => `スロット${n}` + (title ? `：${title}` : '') + (auto ? '（自動保存）' : '')],
   [/^Put (\d+) lines? into the C64(, removed (\d+))?(\. Skipped: (.*))?\. Type LIST to see the program\.$/,
    (m, n, r, rn, sk, list) => `${n}行をC64に入れました` + (r ? `（${rn}行を削除）` : '') + (sk ? `。飛ばした行：${list}` : '') + '。LISTと入力するとプログラムが見られます。'],
   [/^(\d+) lines?, (.+)$/, '$1行、$2'],

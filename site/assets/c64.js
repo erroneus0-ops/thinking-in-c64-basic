@@ -398,6 +398,7 @@ async function submit() {
     const out = await res.json();
     if (!res.ok) { setMessage(out.error || 'That couldn’t be saved.', 'bad'); return; }
     setMessage(`Saved to slot ${out.version} (${out.lines} ${out.lines === 1 ? 'line' : 'lines'}).`, 'good');
+    lastKept = toBase64(prg);
     document.getElementById('slot-note').value = '';
     await showVersions();
     showListing(out.id, out.version);
@@ -512,6 +513,24 @@ async function typeText(text) {
     say('Typed at the cursor. Check it, then press RETURN if it’s a line you want.', 'good');
   } finally { typing = null; }
 }
+// ---- The program keeps itself: every few seconds, if the program in memory has changed, it's kept
+// as an unfinished slot (one per titled program), updated in place. Save to a new slot finishes it.
+let lastKept = '';
+async function keepProgram(beacon = false) {
+  if (!emu || typing || peek(157) !== 128) return;   // only between commands, never mid-program
+  const prg = captureProgram(); if (!prg) return;
+  const b64 = toBase64(prg); if (b64 === lastKept) return;
+  const body = JSON.stringify({ exercise: exerciseEl.value, prg: b64, capture: 'memory', auto: true });
+  lastKept = b64;
+  if (beacon) { navigator.sendBeacon('/api/submit', new Blob([body], { type: 'application/json' })); return; }
+  try {
+    const out = await (await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body })).json();
+    if (out.created || out.version) showVersions();
+  } catch (e) { lastKept = ''; }
+}
+setInterval(keepProgram, 4000);
+addEventListener('pagehide', () => keepProgram(true));
+
 document.getElementById('paste-type').onclick = () => typeText(document.getElementById('paste').value);
 (async () => {   // the snippet library: site/snippets/*.bas
   const sel = document.getElementById('snippet');
@@ -563,7 +582,7 @@ async function showVersions() {
     const li = document.createElement('li');
     const what = document.createElement('span');
     what.className = 'what';
-    what.textContent = `Slot ${r.version}`;
+    what.textContent = `Slot ${r.version}` + (r.title ? `: ${r.title}` : '') + (r.finished ? '' : ' (kept automatically)');
     const small = document.createElement('small');
     small.textContent = `${r.lines} ${r.lines === 1 ? 'line' : 'lines'}, ${r.created_at}`;
     what.append(small);

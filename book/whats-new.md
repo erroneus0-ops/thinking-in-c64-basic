@@ -4,6 +4,7 @@ Each entry says what changed and where to look. The newest come first.
 
 ## 2026-12-19
 
+- **Your programs keep themselves.** On the C64 page, whatever you type is kept every few seconds as a slot marked *kept automatically*, so a type-in is never lost, even if you forget to save. Each titled program (the `REM =====` line at the top) gets its own slot, updated as you go. **Save to a new slot** still marks a version you're happy with; the next change after that starts a fresh slot.
 - [Chapter 1](/book/#chapter-1-this-is-a-variable), [Chapter 2](/book/#chapter-2-talking-to-the-computer) and [Chapter 3](/book/#chapter-3-working-things-out) are **new versions**, back in testing: every lesson now has programs to type in, each line with a comment explaining it, a game example and a real-life one side by side, and a new exercise where you write the comments yourself. Chapter 2 even has a program with mistakes in it on purpose, for you to fix. Chapters 4 and 5 get the same treatment next.
 - [Chapter 6: Painting the Screen](/book/#chapter-6-painting-the-screen) is **new, in testing**: colors and how to get back, borders and backgrounds, teaching BASIC new words, printing at any row and column, boxes and bars, and a hero status screen to finish. Every program is a type-in with comments on each line.
 - [Lesson 6.5](/book/#lesson-6.5-boxes-and-bars) and [Lesson 6.6](/book/#lesson-6.6-organize-it-plan-the-screen): real-life examples too: a shopping receipt in a box, and a weekly budget screen that splits your pay into food, snacks, savings and the rest.

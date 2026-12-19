@@ -136,12 +136,34 @@ function handle_api(string $route, string $root): void {
                 json_out(['error' => 'There’s no program in memory yet. Type a line with a line number first.'], 400); return;
             }
             $capture = in_array($in['capture'] ?? '', ['memory', 'upload'], true) ? $in['capture'] : 'memory';
+            // The program's title, from its first "REM ===== NAME =====" line: each titled program
+            // (every type-in) is kept separately. Autosave updates that title's unfinished slot; Save
+            // finishes it, so the next change starts a new one (the workbook's rule, for programs).
+            $title = preg_match('/^\d+ REM\s*=+\s*(.+?)\s*=+\s*$/m', $d['listing'], $tm) ? substr($tm[1], 0, 60) : '';
+            $auto = !empty($in['auto']);
             $pdo = db($root);
             $pdo->beginTransaction();
+            $same = $pdo->prepare('SELECT 1 FROM submissions WHERE user = ? AND exercise = ? AND prg = ? LIMIT 1');
+            $same->bindValue(1, $c['user']); $same->bindValue(2, $exercise); $same->bindValue(3, $prg, PDO::PARAM_LOB); $same->execute();
+            if ($auto && $same->fetchColumn()) { $pdo->commit(); json_out(['auto' => true, 'unchanged' => true]); return; }
+            $o = $pdo->prepare('SELECT id, version FROM submissions WHERE user = ? AND exercise = ? AND title = ? AND finished = 0 ORDER BY id DESC LIMIT 1');
+            $o->execute([$c['user'], $exercise, $title]);
+            if ($open = $o->fetch()) {   // this program already has an unfinished slot: update it in place
+                preg_match('/^.{0,300}/us', trim((string)($in['note'] ?? '')), $nm);
+                $u = $pdo->prepare("UPDATE submissions SET prg = ?, listing = ?, finished = ?, ip = ?, device = ?, note = CASE WHEN ? = '' THEN note ELSE ? END, created_at = datetime('now', 'localtime') WHERE id = ?");
+                $u->bindValue(1, $prg, PDO::PARAM_LOB); $u->bindValue(2, $d['listing']); $u->bindValue(3, $auto ? 0 : 1, PDO::PARAM_INT);
+                $u->bindValue(4, $c['ip']); $u->bindValue(5, $c['device']); $u->bindValue(6, $nm[0] ?? ''); $u->bindValue(7, $nm[0] ?? ''); $u->bindValue(8, $open['id'], PDO::PARAM_INT);
+                $u->execute(); $pdo->commit();
+                json_out(['id' => (int)$open['id'], 'version' => (int)$open['version'], 'lines' => $d['lines'], 'auto' => $auto,
+                          'listing' => $d['listing'], 'warning' => $d['error']]);
+                return;
+            }
             $q = $pdo->prepare('SELECT COALESCE(MAX(version), 0) + 1 FROM submissions WHERE user = ? AND exercise = ?');
             $q->execute([$c['user'], $exercise]);
             $version = (int)$q->fetchColumn();
-            $ins = $pdo->prepare('INSERT INTO submissions (exercise, version, prg, listing, capture, user, ip, device, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $ins = $pdo->prepare('INSERT INTO submissions (exercise, version, prg, listing, capture, user, ip, device, note, finished, title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $ins->bindValue(10, $auto ? 0 : 1, PDO::PARAM_INT);
+            $ins->bindValue(11, $title);
             $ins->bindValue(1, $exercise);
             $ins->bindValue(2, $version, PDO::PARAM_INT);
             $ins->bindValue(3, $prg, PDO::PARAM_LOB);
@@ -155,13 +177,13 @@ function handle_api(string $route, string $root): void {
             $ins->execute();
             $id = (int)$pdo->lastInsertId();
             $pdo->commit();
-            json_out(['id' => $id, 'version' => $version, 'lines' => $d['lines'],
+            json_out(['id' => $id, 'version' => $version, 'lines' => $d['lines'], 'auto' => $auto, 'created' => true,
                       'listing' => $d['listing'], 'warning' => $d['error']]);
             return;
         }
 
         if ($route === 'versions' && $method === 'GET') {
-            $q = db($root)->prepare('SELECT id, version, created_at, listing, note, hidden FROM submissions WHERE user = ? AND exercise = ? ORDER BY version DESC');
+            $q = db($root)->prepare('SELECT id, version, created_at, listing, note, hidden, finished, title FROM submissions WHERE user = ? AND exercise = ? ORDER BY version DESC');
             $q->execute([$c['user'], (string)($_GET['exercise'] ?? '')]);
             $rows = array_map(fn($r) => [
                 'id' => (int)$r['id'], 'version' => (int)$r['version'], 'created_at' => $r['created_at'],
@@ -169,6 +191,8 @@ function handle_api(string $route, string $root): void {
                 'first' => strtok($r['listing'], "\n") ?: '',   // first line, so the workbook can show what was saved
                 'note' => $r['note'],
                 'hidden' => (int)$r['hidden'] === 1,
+                'finished' => (int)$r['finished'] === 1,
+                'title' => $r['title'],
             ], $q->fetchAll());
             json_out($rows);
             return;
@@ -295,7 +319,7 @@ function handle_api(string $route, string $root): void {
         }
 
         if ($route === 'submissions' && $method === 'GET') {
-            $q = db($root)->query('SELECT id, user, ip, device, exercise, version, listing, note, created_at FROM submissions ORDER BY id DESC LIMIT 50');
+            $q = db($root)->query('SELECT id, user, ip, device, exercise, version, listing, note, finished, title, created_at FROM submissions ORDER BY id DESC LIMIT 50');
             json_out($q->fetchAll());
             return;
         }
