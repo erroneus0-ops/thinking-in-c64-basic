@@ -86,8 +86,9 @@ The book has 22 chapters in six parts, plus appendices. Each chapter is two to f
 | 3 | Foundations | Working Things Out | Arithmetic, order of operations, INT, RND | Work it out on paper first | — |
 | 4 | Foundations | Words as Data | Joining strings, `LEN`, `LEFT$`, `MID$`, `RIGHT$`, `STR$`, `VAL` | Text is information too | — |
 | 5 | Foundations | Asking Questions | INPUT, GET | Never trust input; check it | — |
-| 6 | Foundations | Saving Your Work | SAVE, LOAD, VERIFY, `LOAD"$",8` | Keep numbered versions | First submission to the course site |
-| 7 | Control | Making Decisions | IF/THEN, comparisons, AND, OR, NOT | State the question precisely | — |
+| 6 | Foundations | Painting the Screen (inserted 19 Dec) | Color codes and CTRL keys, RUN/STOP+RESTORE, POKE 53280/53281/646, named codes, KERNAL PLOT (SYS 65520), boxes, reversed-space bars | Plan screens on a 40x25 grid; restore home colors | Hero status screen |
+| 7 | Foundations | Saving Your Work | SAVE, LOAD, VERIFY, `LOAD"$",8` | Keep numbered versions | First submission to the course site |
+| 8 | Control | Making Decisions | IF/THEN, comparisons, AND, OR, NOT | State the question precisely | — |
 | 8 | Control | Repetition | FOR/NEXT, STEP, nested loops | Describe repetition once | — |
 | 9 | Control | Jumping Carefully | GOTO, ON...GOTO | Every jump needs a reason | — |
 | 10 | Control | Subroutines | GOSUB/RETURN, ON...GOSUB | Break big jobs into named jobs | — |
@@ -95,7 +96,7 @@ The book has 22 chapters in six parts, plus appendices. Each chapter is two to f
 | 12 | Data | DATA and READ | DATA, READ, RESTORE | Separate information from instructions | Story Engine v1 |
 | 13 | Data | Arrays | DIM, one- and two-dimensional arrays | Group what belongs together | Tracker v1 |
 | 14 | Data | Searching and Totals | Linear search, simple sort, totals by category | Process data in passes | Tracker v1 reports |
-| 15 | Screen and Sound | The Screen Grid | Cursor and color codes, TAB, SPC, POKE to screen and color memory | Plan layouts on graph paper | Tracker menus get a real screen |
+| 15 | Screen and Sound | The Screen Grid (much now in Ch 6; this becomes POKE to screen and color memory, layouts) | Cursor and color codes, TAB, SPC, POKE to screen and color memory | Plan layouts on graph paper | Tracker menus get a real screen |
 | 16 | Screen and Sound | Sprites | Sprite design, sprite pointers, VIC-II registers | Turn pictures into numbers | Story Engine character sprite |
 | 17 | Screen and Sound | Sound and Music | SID registers, waveforms, envelopes, tunes from DATA | Build from tested parts | Story Engine theme tune |
 | 18 | Storage | The Disk Drive | Directory, command channel 15, scratch, rename, validate, reading drive errors | Check for errors every time | — |

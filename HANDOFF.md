@@ -664,6 +664,27 @@ was one all along); habit: draw each loop on the program map with its stopping c
 IF...THEN <line> in Ch 8; GOTO and its dangers stay in Ch 9. The editor already showed him a FOR
 countdown with STEP -1 (it made an impression; that version wasn't saved).
 
+## Chapter 6, Painting the Screen, and Paste (19 Dec)
+
+EDITOR'S DIRECTION: the book isn't fun enough yet. More TYPE-INS, every line COMMENTED (he reads the
+comments while typing, and writes his own). Framing: "expanding BASIC's built-in capabilities":
+BASIC is complete and tiny (8 KB, smaller than a phone photo); "you're TEACHING BASIC how to do what
+you want" (named codes, setup blocks and snippets are new words, never "making up for" anything).
+Recovery FIRST: before color play, RUN/STOP+RESTORE and "home colors" (notebook line; every program
+ends by restoring them: Notebook rule 6). Background stays one color; regions come from reversed
+spaces and graphic characters (sprites behind text later, in the sprite chapter). Type-ins may
+preview later commands with comments; exercises stay within what's been taught. Not yet discussed:
+how to make variables interesting (editor will talk with him). LET is now a Good to know in 1.1.
+OUTLINE: Ch 6 Painting the Screen INSERTED; disks moved to Ch 7 (still a preview); later chapters
+shift by one (plan.md updated for 6-8; renumber the rest when they're written).
+PASTE (site): "Paste a program" on the C64 page tokenizes text in the browser with the C64's rules
+(crunch() in c64.js, a port of tools/c64_harness.py) and merges lines into the program in memory
+(same number replaces; number alone deletes; >79 chars or untypeable characters skipped; only in
+direct mode; variables cleared, as when editing). Snippets: site/snippets/*.bas, title from the
+first REM line, served by /api/snippets. First snippet: 01-screen-words.bas = Lesson 6.3's block.
+Workspace note: the editor attached his own ROM files (runtime/roms, never committed); vc64web is
+fetched at the pinned commit via the add_repo read lane.
+
 ## Autosave in Chapter work (editor's design, 5 Dec)
 
 "Autosave just saves what's current; the Save button saves what's current and advances a counter."

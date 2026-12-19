@@ -403,6 +403,82 @@ async function submit() {
 }
 
 // Put a saved version into a freshly reset C64, then type RUN or LIST.
+// ---- Paste a program: BASIC text -> the C64's own stored form, merged into the program in memory ----
+// The tokenizer follows the C64's rules: outside quotes, keywords are tried in token order and the
+// first match wins (so FORTUNE becomes FOR + TUNE, as when typed); nothing after DATA or REM is
+// tokenized; ? means PRINT. Letters become C64 capitals, as unshifted typing does.
+const KEYWORDS = ['END','FOR','NEXT','DATA','INPUT#','INPUT','DIM','READ','LET','GOTO','RUN','IF','RESTORE',
+  'GOSUB','RETURN','REM','STOP','ON','WAIT','LOAD','SAVE','VERIFY','DEF','POKE','PRINT#','PRINT','CONT',
+  'LIST','CLR','CMD','SYS','OPEN','CLOSE','GET','NEW','TAB(','TO','FN','SPC(','THEN','NOT','STEP','+','-',
+  '*','/','^','AND','OR','>','=','<','SGN','INT','ABS','USR','FRE','POS','SQR','RND','LOG','EXP','COS',
+  'SIN','TAN','ATN','PEEK','LEN','STR$','VAL','ASC','CHR$','LEFT$','RIGHT$','MID$','GO'];
+function crunch(text) {
+  text = text.toUpperCase().replace(/↑/g, '^').replace(/£/g, '\\');
+  const out = []; let quoted = false, raw = false;
+  for (let i = 0; i < text.length;) {
+    const c = text[i];
+    if (c === 'π' || c === 'Π') { out.push(255); i++; continue; }   // uppercasing turns π into Π
+    const code = c.charCodeAt(0);
+    if (code < 32 || code > 126) return null;   // a character the C64 keyboard can't type
+    if (c === '"') quoted = !quoted;
+    if (quoted || raw || c === ' ' || c === '"') { out.push(code); i++; continue; }
+    if (c === '?') { out.push(0x99); i++; continue; }
+    const n = KEYWORDS.findIndex(k => text.startsWith(k, i));
+    if (n >= 0) { out.push(0x80 + n); i += KEYWORDS[n].length; if (KEYWORDS[n] === 'DATA' || KEYWORDS[n] === 'REM') raw = true; }
+    else { out.push(code); i++; }
+  }
+  return out;
+}
+function readProgramLines() {   // the program in memory, as line number -> stored bytes
+  const lines = new Map();
+  for (let a = peek16(TXTTAB), guard = 0; a && guard < 5000; guard++) {
+    const link = peek16(a); if (!link) break;
+    const num = peek16(a + 2), bytes = [];
+    for (let b = a + 4; peek(b) !== 0 && bytes.length < 255; b++) bytes.push(peek(b));
+    lines.set(num, bytes); a = link;
+  }
+  return lines;
+}
+async function pasteProgram() {
+  const msg = document.getElementById('paste-msg');
+  const say = (t, kind = '') => { msg.textContent = t; msg.className = kind; };
+  if (!emu) return;
+  if (peek(157) !== 128) { say('Stop the program first (RUN/STOP), then paste.', 'bad'); return; }
+  const lines = readProgramLines();
+  let added = 0, removed = 0; const skipped = [];
+  for (const raw of document.getElementById('paste').value.split(/\r?\n/)) {
+    const line = raw.trim(); if (!line) continue;
+    const m = line.match(/^(\d+)\s*(.*)$/);
+    if (!m || +m[1] > 63999) { skipped.push(line.slice(0, 20)); continue; }
+    if (line.length > 79) { skipped.push(`${m[1]} (longer than 79 characters)`); continue; }
+    const num = +m[1];
+    if (!m[2]) { if (lines.delete(num)) removed++; continue; }
+    const bytes = crunch(m[2]);
+    if (!bytes) { skipped.push(`${m[1]} (a character the C64 can't type)`); continue; }
+    lines.set(num, bytes); added++;
+  }
+  let a = peek16(TXTTAB);
+  for (const num of [...lines.keys()].sort((x, y) => x - y)) {
+    const bytes = lines.get(num), next = a + 4 + bytes.length + 1;
+    poke16(a, next); poke16(a + 2, num);
+    bytes.forEach((v, i) => emu.wasm_poke(a + 4 + i, v)); emu.wasm_poke(a + 4 + bytes.length, 0);
+    a = next;
+  }
+  poke16(a, 0); a += 2;
+  poke16(VARTAB, a); poke16(ARYTAB, a); poke16(STREND, a);   // like editing a line: the boxes are emptied
+  say(`Put ${added} ${added === 1 ? 'line' : 'lines'} into the C64` + (removed ? `, removed ${removed}` : '') +
+      (skipped.length ? `. Skipped: ${skipped.join(', ')}` : '') + '. Type LIST to see the program.', skipped.length ? 'bad' : 'good');
+  focusC64();
+}
+document.getElementById('paste-go').onclick = pasteProgram;
+(async () => {   // the snippet library: site/snippets/*.bas
+  const sel = document.getElementById('snippet');
+  try {
+    for (const sn of await (await fetch('/api/snippets')).json()) sel.append(new Option(sn.title, sn.text));
+  } catch (e) {}
+  sel.onchange = () => { if (sel.value) document.getElementById('paste').value = sel.value; sel.selectedIndex = 0; };
+})();
+
 async function putBack(id, command) {
   const res = await fetch('/api/prg/' + id);
   if (!res.ok) { setMessage('That slot couldn’t be loaded.', 'bad'); return; }

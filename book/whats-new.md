@@ -2,9 +2,16 @@
 
 Each entry says what changed and where to look. The newest come first.
 
+## 2026-12-19
+
+- [Chapter 6: Painting the Screen](/book/#chapter-6-painting-the-screen) is **new, in testing**: colors and how to get back, borders and backgrounds, teaching BASIC new words, printing at any row and column, boxes and bars, and a hero status screen to finish. Every program is a type-in with comments on each line.
+- **Paste a program** on the C64 page: paste numbered lines, or pick a snippet such as **Screen words**, and they join your program as if you'd typed them.
+- [Lesson 1.1](/book/#lesson-1.1-boxes-with-labels): a short note about `LET`, the long way to fill a box.
+- **Saving to disk** moved to [Chapter 7](/book/#chapter-7-saving-your-work), still a preview.
+
 ## 2026-12-05
 
-- [Chapter 6](/book/#chapter-6-saving-your-work): a **preview** of what's coming next, saving your programs on a disk. It's still being written, so there's nothing to do there yet.
+- [Chapter 6](/book/#chapter-7-saving-your-work): a **preview** of what's coming next, saving your programs on a disk. It's still being written, so there's nothing to do there yet.
 - **Chapter work:** your notes and answers are now kept safe as you type, even before you press **Save**. Pressing **Save** still records each answer as a new version.
 
 ## 2026-11-30

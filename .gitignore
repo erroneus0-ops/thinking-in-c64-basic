@@ -14,3 +14,4 @@ desktop.ini
 
 # Downloaded by setup.bat: never in git
 runtime/
+__pycache__/

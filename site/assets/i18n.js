@@ -43,6 +43,8 @@ const JA = {
   'That quiz couldn’t be saved. Is start.bat still running?': 'クイズを保存できませんでした。start.batは動いていますか？',
   'Workbook ◂': '課題 ◂', 'Workbook ▸': '課題 ▸', 'Workbook': '課題', 'Close ▸': '閉じる ▸', 'The book': '本', 'The C64': 'C64',
   'Free practice': '自由練習',
+  'Paste a program': 'プログラムを貼り付ける', 'Snippets…': 'スニペット…', 'Snippets': 'スニペット', 'Put into the C64': 'C64に入れる',
+  'Screen words': '画面の言葉', 'Stop the program first (RUN/STOP), then paste.': '先にプログラムを止めてから（RUN/STOP）、貼り付けてください。',
   'Kept as you type.': '入力中の内容は自動で保存されています。',
   'Restored what you were writing. Press Save to keep it as a version.': '書きかけの内容を戻しました。保存を押すと、ひとつの版として残ります。',
 };
@@ -51,11 +53,14 @@ const JA_HTML = {
   'keys-help': 'キーボードでは：<strong>Esc</strong>がRUN/STOP、<strong>Page Up</strong>がRESTORE、<strong>Insert</strong>（または<strong>Shift + Backspace</strong>）が抜けた文字のための場所を空け、<strong>Home</strong>がCLR/HOME、<strong>Shift + Home</strong>が画面を消します（多くのノートパソコンでは、Homeは<strong>Fn + 左矢印</strong>です）。<strong>^</strong>は累乗の↑です。<strong>画面をクリア</strong>ボタンはC64の画面の下にあります。RUN/STOPは実行中のプログラムを止めます。RUN/STOP + RESTOREは画面と色も整え、プログラムはそのまま残します。',
   'c64-help': '入力する前にC64の画面をクリックし、Caps Lockはオフにしておきましょう。命令を入力しているとき、画面を<strong>Shiftキーを押しながらクリック</strong>すると、そこへカーソルが移動します。リセットするとメモリーからプログラムが消えるので、先にスロットに保存しましょう。',
   'testing-note': '<strong>テスト中。</strong> この章はまだ試している最中です。あなたのメモが、完成前に何を変えるかを決めます。',
+  'paste-help': '行番号の付いたBASICの行を貼り付けるか、スニペットを選んでから、<strong>C64に入れる</strong>を押します。入力したのとまったく同じように、行がメモリーのプログラムに加わります。同じ番号の行は、古い行と置き換わります。',
   'exercises-help': 'どの回も、箱は空の状態から始まります。前回の答えは下に表示されるので、比べることができます。答え、または試してみて何が起こったかを書きましょう。プログラムを作る練習問題では、C64のページでスロットにも保存してください。',
 };
 const JA_RE = [
   [/^Saved to slot (\d+) \((\d+) lines?\)\.$/, 'スロット$1に保存しました（$2行）。'],
   [/^Slot (\d+)$/, 'スロット$1'],
+  [/^Put (\d+) lines? into the C64(, removed (\d+))?(\. Skipped: (.*))?\. Type LIST to see the program\.$/,
+   (m, n, r, rn, sk, list) => `${n}行をC64に入れました` + (r ? `（${rn}行を削除）` : '') + (sk ? `。飛ばした行：${list}` : '') + '。LISTと入力するとプログラムが見られます。'],
   [/^(\d+) lines?, (.+)$/, '$1行、$2'],
   [/^Listing of slot (\d+)$/, 'スロット$1のリスト'],
   [/^Hidden slots \((\d+)\)$/, '隠したスロット（$1）'],

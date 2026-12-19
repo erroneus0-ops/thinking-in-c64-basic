@@ -21,6 +21,8 @@
   #slot-note { font: inherit; width: 100%; margin: 0 0 0.5rem; padding: 0.45rem 0.6rem; border-radius: 6px;
     border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink); }
   .slot-note-text { font-style: italic; }
+  #paste { width: 100%; font: 500 0.9rem/1.35 "IBM Plex Mono", Consolas, monospace; text-transform: uppercase; margin: 0.4rem 0; }
+  #snippet { font: inherit; padding: 0.3rem; border-radius: 6px; max-width: 100%; }
   .hidden-slots { margin-top: 0.6rem; } .hidden-slots summary { cursor: pointer; color: var(--muted); }
   .under-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: none; }
   #shelf { margin-top: 1rem; }
@@ -107,6 +109,13 @@
       <h2 id="listing-title">Listing</h2>
       <pre class="c64" id="listing"></pre>
     </div>
+
+    <h2><label for="paste">Paste a program</label></h2>
+    <p class="quiet" data-i18n="paste-help">Paste numbered BASIC lines, or pick one of your snippets, then press <strong>Put into the C64</strong>. The lines join the program in memory exactly as if you had typed them: a line with the same number replaces the old one.</p>
+    <select id="snippet" aria-label="Snippets"><option value="">Snippets…</option></select>
+    <textarea id="paste" rows="6" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="row"><button id="paste-go" type="button">Put into the C64</button></div>
+    <p id="paste-msg" role="status"></p>
 
     <h2>Special keys</h2>
     <div class="row">

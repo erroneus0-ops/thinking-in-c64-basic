@@ -90,3 +90,17 @@ as they are verified. String-function edge cases live in `reference/entries/20-s
 | Character sets | CHR$(14): 53272 goes 21 → 23 (lower/upper); CHR$(142) back to 21 |
 | Case lock | CHR$(8): location 657 = 128; CHR$(9): 0 |
 | Cursor and editing codes | 17 down, 145 up, 29 right, 157 left, 19 home, 147 clear, 20 delete (closes gap), 148 insert (opens gap): verified by position |
+
+## Screen and color (verified 19 Dec, Chapter 6)
+
+| Fact | Detail |
+| --- | --- |
+| Start-up colors | border 14, background 6, text (646) 14. RUN/STOP+RESTORE restores all three (program kept) |
+| CTRL keys on the course site | CTRL = Tab or Left Ctrl (vc64web table); teach Tab (browsers grab Ctrl+digit). Tab+1..8 → colors 0..7 (black white red cyan purple green blue yellow); Tab+9 reverse on (199=18), Tab+0 off. The Commodore key has NO PC key on the site |
+| Color registers | POKE 53280 border, 53281 background, 646 text color. PEEK(53280) reads 254 (top nybble reads 240), PEEK(53281) 246, PEEK(646) 14. POKE 53280,16 → 0 (wraps) |
+| CHR$(154) | light blue text (646=14): restores the start-up text color |
+| KERNAL PLOT | POKE 781,R:POKE 782,C:POKE 783,0:SYS 65520 puts the cursor at row R, column C (verified row 5 col 10, row 12 col 15) |
+| Reversed spaces | CHR$(18) + spaces in a color → screen code 160 with that color in color RAM: per-cell color regions. Reverse ends at the end of a printed line |
+| Box pieces | CHR$(176) ┌ (screen 112), 174 ┐ (110), 173 └ (109), 189 ┘ (125), 192 ─ (64), 221 │ (93) |
+| Bar edge cases | LEFT$(S$,N) with N beyond LEN(S$) gives the whole string (150 HP caps at 20 blocks); N negative → ?ILLEGAL QUANTITY  ERROR (−5 HP) |
+| LET | LET G=5:PRINT G → 5 |

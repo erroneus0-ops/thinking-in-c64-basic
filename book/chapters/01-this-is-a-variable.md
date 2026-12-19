@@ -44,6 +44,10 @@ PRINT Y
 
 That is exactly a quest reward: `X = X + 25` is 25 more experience points.
 
+::: good-to-know
+BASIC also has a long way to write this: `LET X = 100` does exactly the same as `X = 100`. `LET` is one of BASIC's reserved words, and the earliest versions of BASIC required it on every line that filled a box. The C64 made it optional, and almost nobody types it. But if you see it in an old program listing, now you know what it means.
+:::
+
 Notice the space before each number. The C64 leaves room in front of every number for a minus sign, even when there isn't one.
 
 ::: good-to-know

@@ -98,6 +98,16 @@ function handle_api(string $route, string $root): void {
         // Everything that saves needs a name.
         if ($method === 'POST' && !$c['user']) { json_out(['error' => 'Please sign in first.'], 401); return; }
 
+        if ($route === 'snippets' && $method === 'GET') {   // site/snippets/*.bas: title from the first REM line
+            $out = [];
+            foreach (glob("$root/site/snippets/*.bas") ?: [] as $f) {
+                $text = str_replace("\r", '', (string)file_get_contents($f));
+                $title = preg_match('/REM\s*=*\s*(.+?)\s*=*\s*$/m', $text, $m) ? ucfirst(strtolower($m[1])) : basename($f, '.bas');
+                $out[] = ['title' => $title, 'text' => trim($text)];
+            }
+            json_out($out);
+            return;
+        }
         if ($route === 'exercises' && $method === 'GET') {
             header('Content-Type: application/json; charset=utf-8');
             readfile(lang_file($root, 'exercises'));
