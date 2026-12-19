@@ -1020,5 +1020,180 @@
    }
   ],
   "questions": []
+ },
+ {
+  "n": 6,
+  "title": "Painting the Screen",
+  "status": "testing",
+  "lessons": [
+   {
+    "id": "6.1",
+    "title": "Colors, and the way back"
+   },
+   {
+    "id": "6.2",
+    "title": "The border, the background and your home colors"
+   },
+   {
+    "id": "6.3",
+    "title": "Teaching BASIC new words"
+   },
+   {
+    "id": "6.4",
+    "title": "Putting things where you want them"
+   },
+   {
+    "id": "6.5",
+    "title": "Boxes and bars"
+   },
+   {
+    "id": "6.6",
+    "title": "Organize it: plan the screen"
+   }
+  ],
+  "exercises": [
+   {
+    "n": 1,
+    "id": "ex1-641664",
+    "title": "Find your home colors",
+    "text": "Use the Mood Lighting program to try at least five combinations of border and background. Choose your favorites, and a text color that's easy to read on them. Write your home colors line in your notebook, and test it after RUN/STOP + RESTORE.",
+    "program": false,
+    "slot_id": "ch06-ex1"
+   },
+   {
+    "n": 2,
+    "id": "ex2-2adc0d",
+    "title": "Fix it",
+    "text": "A program ends with POKE 53281,0:POKE 646,0. Explain what you'll see afterward and why, then write two ways to get back: one from the keyboard, and one line the program should have ended with.",
+    "program": false,
+    "slot_id": "ch06-ex2"
+   },
+   {
+    "n": 3,
+    "id": "ex3-36c33d",
+    "title": "Build it",
+    "text": "Plan a title screen for a game of your own on a grid: the game's name in a colored banner, a box with at least one line inside it, a bar of some kind, and \"PRESS ANY KEY\". Then write it with comments on every line, ending with your home colors. Save it to a slot on the C64 page.",
+    "program": true,
+    "slot_id": "ch06-ex3"
+   }
+  ],
+  "quiz": [
+   {
+    "n": 1,
+    "question": "You pressed Tab + 3, and now everything you type is red. What brings back the start-up colors?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "Typing NEW"
+     },
+     {
+      "letter": "b",
+      "text": "RUN/STOP + RESTORE"
+     },
+     {
+      "letter": "c",
+      "text": "Typing RUN"
+     },
+     {
+      "letter": "d",
+      "text": "Pressing RETURN twice"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 2,
+    "question": "What does POKE 53281,0 change?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "The text color"
+     },
+     {
+      "letter": "b",
+      "text": "The border"
+     },
+     {
+      "letter": "c",
+      "text": "The background"
+     },
+     {
+      "letter": "d",
+      "text": "Nothing until RUN"
+     }
+    ],
+    "answer": "c"
+   },
+   {
+    "n": 3,
+    "question": "Why do the lines that place the cursor end with ; after PRINT?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "To print faster"
+     },
+     {
+      "letter": "b",
+      "text": "So the cursor stays put instead of moving to the next line"
+     },
+     {
+      "letter": "c",
+      "text": "Semicolons change the color"
+     },
+     {
+      "letter": "d",
+      "text": "BASIC requires it"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 4,
+    "question": "What does PRINT CHR$(18);\"   \" print?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "Three spaces you can't see"
+     },
+     {
+      "letter": "b",
+      "text": "Three solid blocks of color"
+     },
+     {
+      "letter": "c",
+      "text": "The number 18"
+     },
+     {
+      "letter": "d",
+      "text": "An error"
+     }
+    ],
+    "answer": "b"
+   },
+   {
+    "n": 5,
+    "question": "H$=\"-\", then H$=H$+H$ three times. How long is H$?",
+    "options": [
+     {
+      "letter": "a",
+      "text": "3"
+     },
+     {
+      "letter": "b",
+      "text": "4"
+     },
+     {
+      "letter": "c",
+      "text": "6"
+     },
+     {
+      "letter": "d",
+      "text": "8"
+     }
+    ],
+    "answer": "d"
+   }
+  ],
+  "questions": []
  }
 ]

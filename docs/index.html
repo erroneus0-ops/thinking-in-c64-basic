@@ -143,7 +143,7 @@ th { border-bottom: 2px solid var(--ink); }
 </head>
 <body>
 <main>
-<p class="edition">Beta tester’s draft, built Dec 05, 2026</p>
+<p class="edition">Beta tester’s draft, built Dec 19, 2026</p>
 <p class="book-title">Thinking in C64 BASIC</p>
 <p class="tour-link"><a href="tour/">New to the Commodore 64 and the emulator? <span>Take the quick tour →</span></a></p>
 <details class="toc">
@@ -278,23 +278,47 @@ it!</a></li>
 <li><a href="#exercises-5" id="toc-exercises-5">Exercises</a></li>
 <li><a href="#quiz-5" id="toc-quiz-5">Quiz</a></li>
 </ul></li>
-<li><a href="#chapter-6-saving-your-work"
-id="toc-chapter-6-saving-your-work">Chapter 6: Saving Your Work <span
+<li><a href="#chapter-6-painting-the-screen"
+id="toc-chapter-6-painting-the-screen">Chapter 6: Painting the Screen
+<span class="badge">In testing</span></a>
+<ul>
+<li><a href="#lesson-6.1-colors-and-the-way-back"
+id="toc-lesson-6.1-colors-and-the-way-back">Lesson 6.1 — Colors, and the
+way back</a></li>
+<li><a href="#lesson-6.2-the-border-the-background-and-your-home-colors"
+id="toc-lesson-6.2-the-border-the-background-and-your-home-colors">Lesson
+6.2 — The border, the background and your home colors</a></li>
+<li><a href="#lesson-6.3-teaching-basic-new-words"
+id="toc-lesson-6.3-teaching-basic-new-words">Lesson 6.3 — Teaching BASIC
+new words</a></li>
+<li><a href="#lesson-6.4-putting-things-where-you-want-them"
+id="toc-lesson-6.4-putting-things-where-you-want-them">Lesson 6.4 —
+Putting things where you want them</a></li>
+<li><a href="#lesson-6.5-boxes-and-bars"
+id="toc-lesson-6.5-boxes-and-bars">Lesson 6.5 — Boxes and bars</a></li>
+<li><a href="#lesson-6.6-organize-it-plan-the-screen"
+id="toc-lesson-6.6-organize-it-plan-the-screen">Lesson 6.6 — Organize
+it: plan the screen</a></li>
+<li><a href="#exercises-6" id="toc-exercises-6">Exercises</a></li>
+<li><a href="#quiz-6" id="toc-quiz-6">Quiz</a></li>
+</ul></li>
+<li><a href="#chapter-7-saving-your-work"
+id="toc-chapter-7-saving-your-work">Chapter 7: Saving Your Work <span
 class="badge soon">Coming soon</span></a>
 <ul>
-<li><a href="#lesson-6.1-saving-to-disk"
-id="toc-lesson-6.1-saving-to-disk">Lesson 6.1 — Saving to disk</a></li>
-<li><a href="#lesson-6.2-loading-it-back"
-id="toc-lesson-6.2-loading-it-back">Lesson 6.2 — Loading it
+<li><a href="#lesson-7.1-saving-to-disk"
+id="toc-lesson-7.1-saving-to-disk">Lesson 7.1 — Saving to disk</a></li>
+<li><a href="#lesson-7.2-loading-it-back"
+id="toc-lesson-7.2-loading-it-back">Lesson 7.2 — Loading it
 back</a></li>
-<li><a href="#lesson-6.3-whats-on-the-disk"
-id="toc-lesson-6.3-whats-on-the-disk">Lesson 6.3 — What’s on the
+<li><a href="#lesson-7.3-whats-on-the-disk"
+id="toc-lesson-7.3-whats-on-the-disk">Lesson 7.3 — What’s on the
 disk?</a></li>
-<li><a href="#lesson-6.4-when-the-drive-says-nothing"
-id="toc-lesson-6.4-when-the-drive-says-nothing">Lesson 6.4 — When the
+<li><a href="#lesson-7.4-when-the-drive-says-nothing"
+id="toc-lesson-7.4-when-the-drive-says-nothing">Lesson 7.4 — When the
 drive says nothing</a></li>
-<li><a href="#lesson-6.5-organize-it-version-names"
-id="toc-lesson-6.5-organize-it-version-names">Lesson 6.5 — Organize it:
+<li><a href="#lesson-7.5-organize-it-version-names"
+id="toc-lesson-7.5-organize-it-version-names">Lesson 7.5 — Organize it:
 version names</a></li>
 </ul></li>
 <li><a href="#appendices-in-progress"
@@ -615,6 +639,14 @@ look in box X, add 25, and put the answer back in box X. So X now holds
 box always starts at 0.</p>
 <p>That is exactly a quest reward: <code>X = X + 25</code> is 25 more
 experience points.</p>
+<div class="good-to-know">
+<p>BASIC also has a long way to write this: <code>LET X = 100</code>
+does exactly the same as <code>X = 100</code>. <code>LET</code> is one
+of BASIC’s reserved words, and the earliest versions of BASIC required
+it on every line that filled a box. The C64 made it optional, and almost
+nobody types it. But if you see it in an old program listing, now you
+know what it means.</p>
+</div>
 <p>Notice the space before each number. The C64 leaves room in front of
 every number for a minus sign, even when there isn’t one.</p>
 <div class="good-to-know">
@@ -2182,9 +2214,413 @@ happens.</li>
 (b) The question is asked again (c) A is 345 (d)
 <code>?EXTRA IGNORED</code>, and A is 3 and B is 4.</li>
 </ol>
+<!-- status: testing -->
+</div>
+<div class="testing"><h1 class="testing-chapter" id="chapter-6-painting-the-screen">Chapter
+6: Painting the Screen <span class="badge">In testing</span></h1>
+<div class="testing-banner">
+<p>It’s still being tried out, and it may change based on your feedback.
+Tell us what works and what doesn’t in your notes.</p>
+</div>
+<p>C64 BASIC is tiny. The whole language fits in 8 KB of memory, less
+space than a single photo on a phone. But it’s complete, and you can
+teach it to do more. In this chapter you’ll teach BASIC to paint:
+colored words, colored borders, panels, boxes and bars, all placed
+exactly where you want them. By the end you’ll have a character screen
+worthy of a real game.</p>
+<p>Every program in this chapter is a <strong>type-in</strong>: a
+program to type in exactly as printed, the way C64 owners typed programs
+from magazines. Each line carries a comment after <code>REM</code>
+saying what it does. Read the comments as you type: they’re half the
+lesson. And when you write your own programs, write comments of your
+own. A program that explains itself is one you can still understand next
+month.</p>
+<div class="good-to-know">
+<p><code>REM</code> means “remark”. BASIC skips everything after it on
+the line, so a comment never changes what a program does. Comments do
+use a little memory, and count toward the 80-character limit on a line,
+so keep them short and to the point.</p>
+</div>
+<h2 id="lesson-6.1-colors-and-the-way-back">Lesson 6.1 — Colors, and the
+way back</h2>
+<p><strong>Goal:</strong> Change the color of text, and always know how
+to get back.</p>
+<p><strong>Picture:</strong> A paint pot that stays on your brush. Dip
+it in red, and everything you paint is red until you dip it in something
+else.</p>
+<p><strong>Try it.</strong> Hold <strong>Tab</strong> (the C64’s CTRL
+key on a PC keyboard) and press <strong>3</strong>. Now type
+something:</p>
+<pre><code><span class="ln">HELLO IN RED</span></code></pre>
+<p>Everything you type is red, and so is the C64’s answer. Try
+<strong>Tab + 6</strong> for green, then <strong>Tab + 8</strong> for
+yellow.</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Color</th>
+<th></th>
+<th>Keys</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tab + 1</td>
+<td>Black</td>
+<td></td>
+<td>Tab + 5</td>
+<td>Purple</td>
+</tr>
+<tr>
+<td>Tab + 2</td>
+<td>White</td>
+<td></td>
+<td>Tab + 6</td>
+<td>Green</td>
+</tr>
+<tr>
+<td>Tab + 3</td>
+<td>Red</td>
+<td></td>
+<td>Tab + 7</td>
+<td>Blue</td>
+</tr>
+<tr>
+<td>Tab + 4</td>
+<td>Cyan</td>
+<td></td>
+<td>Tab + 8</td>
+<td>Yellow</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The way back.</strong> Press <strong>RUN/STOP +
+RESTORE</strong> (on a PC keyboard: hold <strong>Esc</strong> and press
+<strong>Page Up</strong>, or use the button under the C64’s screen). The
+screen clears and every color returns to the C64’s start-up colors:
+light blue on blue. Your program is untouched. Learn this one by heart:
+whatever happens to the colors, RUN/STOP + RESTORE brings you home.</p>
+<p><strong>In a program,</strong> colors come from codes you print. Each
+color has its own <code>CHR$</code> code:</p>
+<pre><code><span class="ln">10 REM ===== A WARNING SIGN =====</span>
+<span class="ln">20 PRINT CHR$(28);&quot;DANGER!&quot;:REM 28 = RED</span>
+<span class="ln">30 PRINT CHR$(5);&quot;(JUST KIDDING)&quot;:REM 5 = WHITE</span></code></pre>
+<p><strong>Predict:</strong> when the program ends, what color will
+<code>READY.</code> be?</p>
+<p><strong>Why it happens.</strong> <code>READY.</code> is white,
+because the last color printed was white, and the C64 keeps painting
+with it. A program that changes colors leaves them changed. So a polite
+program puts things back when it’s done. The C64’s start-up text color
+is light blue, <code>CHR$(154)</code>:</p>
+<pre><code><span class="ln">40 PRINT CHR$(154);:REM 154 = LIGHT BLUE, AS AT START-UP</span></code></pre>
+<p>The <a href="reference/#petscii-and-screen-codes">Reference</a> lists
+all sixteen color codes.</p>
+<div class="good-to-know">
+<p><strong>Tab + 9</strong> turns on <strong>reverse</strong>: letters
+are printed as dark shapes on a block of color. <strong>Tab + 0</strong>
+turns it off. In a program, the codes are <code>CHR$(18)</code> (reverse
+on) and <code>CHR$(146)</code> (reverse off). Reverse switches itself
+off at the end of every printed line.</p>
+</div>
+<h2
+id="lesson-6.2-the-border-the-background-and-your-home-colors">Lesson
+6.2 — The border, the background and your home colors</h2>
+<p><strong>Goal:</strong> Change the frame and the paper, and choose
+colors to come home to.</p>
+<p><strong>Picture:</strong> The C64’s screen is a painting in a frame.
+The <strong>border</strong> is the frame, the
+<strong>background</strong> is the paper, and the text is the paint.</p>
+<p>The border and background aren’t printed: they’re set by putting a
+number into one of the C64’s memory boxes. <code>POKE</code> does that:
+<code>POKE 53280,0</code> puts 0 into memory box 53280. A few memory
+boxes are wired straight to the screen, and these three are the ones for
+color:</p>
+<table>
+<thead>
+<tr>
+<th>Memory box</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>53280</td>
+<td>The border</td>
+</tr>
+<tr>
+<td>53281</td>
+<td>The background</td>
+</tr>
+<tr>
+<td>646</td>
+<td>The text color (the same thing the color codes change)</td>
+</tr>
+</tbody>
+</table>
+<p>Here the colors are numbered 0 to 15:</p>
+<table>
+<tbody>
+<tr>
+<td>0 Black</td>
+<td>4 Purple</td>
+<td>8 Orange</td>
+<td>12 Grey</td>
+</tr>
+<tr>
+<td>1 White</td>
+<td>5 Green</td>
+<td>9 Brown</td>
+<td>13 Light green</td>
+</tr>
+<tr>
+<td>2 Red</td>
+<td>6 Blue</td>
+<td>10 Light red</td>
+<td>14 Light blue</td>
+</tr>
+<tr>
+<td>3 Cyan</td>
+<td>7 Yellow</td>
+<td>11 Dark grey</td>
+<td>15 Light grey</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Type it in:</strong></p>
+<pre><code><span class="ln">10 REM ===== MOOD LIGHTING =====</span>
+<span class="ln">20 INPUT &quot;BORDER (0-15)&quot;;B:REM THE FRAME</span>
+<span class="ln">30 INPUT &quot;BACKGROUND (0-15)&quot;;G:REM THE PAPER</span>
+<span class="ln">40 POKE 53280,B:REM PAINT THE FRAME</span>
+<span class="ln">50 POKE 53281,G:REM PAINT THE PAPER</span>
+<span class="ln">60 PRINT &quot;WRITE DOWN&quot;;B;&quot;AND&quot;;G;&quot;IF YOU LIKE IT&quot;</span></code></pre>
+<p>Run it a few times and try combinations. If your text disappears
+(it’s the same color as the paper), you know the way back.</p>
+<p><strong>Your home colors.</strong> Pick the border, background and
+text colors you like best, and write them in your notebook as one line.
+Black border, black paper and white text would be:</p>
+<pre><code><span class="ln">POKE 53280,0:POKE 53281,0:POKE 646,1</span></code></pre>
+<p>Type that line any time to go home to your colors. And the C64’s own
+start-up colors are
+<code>POKE 53280,14:POKE 53281,6:POKE 646,14</code>.</p>
+<p><strong>Notebook rule 6:</strong> Every program that changes colors
+ends by putting your home colors back.</p>
+<div class="good-to-know">
+<p><code>PEEK</code> reads a memory box: <code>PRINT PEEK(646)</code>
+shows the text color, 14 at start-up. But <code>PRINT PEEK(53280)</code>
+shows 254, not 14. The border box only uses its bottom half, and the
+unused top half always reads as 240 (254 − 240 = 14). And
+<code>POKE 53280,16</code> gives a black border: numbers past 15 wrap
+around.</p>
+</div>
+<h2 id="lesson-6.3-teaching-basic-new-words">Lesson 6.3 — Teaching BASIC
+new words</h2>
+<p><strong>Goal:</strong> Give the codes you use names, once, at the top
+of a program.</p>
+<p><strong>Picture:</strong> A dictionary for BASIC.
+<code>CHR$(28)</code> means nothing to a reader, but <code>RD$</code>
+means red. You’re teaching BASIC new words.</p>
+<p>Lines 1 to 9 run first, before anything else, so they’re the natural
+place to teach BASIC its new words. This block names the screen codes
+and the eight colors you can type with Tab:</p>
+<pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
+<span class="ln">2 CL$=CHR$(147):HM$=CHR$(19):REM CLEAR, HOME</span>
+<span class="ln">3 RV$=CHR$(18):RO$=CHR$(146):REM REVERSE ON, OFF</span>
+<span class="ln">4 BK$=CHR$(144):WH$=CHR$(5):RD$=CHR$(28):REM BLACK WHITE RED</span>
+<span class="ln">5 CY$=CHR$(159):PU$=CHR$(156):GR$=CHR$(30):REM CYAN PURPLE GREEN</span>
+<span class="ln">6 BL$=CHR$(31):YE$=CHR$(158):REM BLUE YELLOW</span></code></pre>
+<p>Every name was chosen with Chapter 1’s rules in mind: no two share
+their first two letters, and none hides a reserved word.</p>
+<p><strong>Type it in:</strong></p>
+<pre><code><span class="ln">10 REM ===== TITLE SCREEN =====</span>
+<span class="ln">20 PRINT CL$:REM A CLEAN SCREEN</span>
+<span class="ln">30 PRINT YE$;RV$;&quot;  CAVERN QUEST  &quot;:REM A YELLOW BANNER</span>
+<span class="ln">40 PRINT:PRINT WH$;&quot;A GAME BY ME&quot;:REM WHITE TEXT BELOW</span>
+<span class="ln">50 PRINT CY$;&quot;PRESS ANY KEY&quot;</span>
+<span class="ln">60 GET K$:IF K$=&quot;&quot; THEN 60:REM WAIT (CHAPTER 5)</span>
+<span class="ln">70 PRINT CHR$(154);:REM HOME COLORS AGAIN</span></code></pre>
+<p>You’ll use these words in almost every screen program you write,
+which is a lot of typing. So the course site keeps them for you: on the
+C64 page, choose <strong>Screen words</strong> under <strong>Paste a
+program</strong>, press <strong>Put into the C64</strong>, and lines 1
+to 6 join whatever program you’re writing, exactly as if you’d typed
+them. (On a real C64 you’d type them once and keep them in a program you
+load first, as Chapter 7 will show.)</p>
+<h2 id="lesson-6.4-putting-things-where-you-want-them">Lesson 6.4 —
+Putting things where you want them</h2>
+<p><strong>Goal:</strong> Print at an exact row and column.</p>
+<p><strong>Picture:</strong> Graph paper. The C64’s screen is a grid of
+25 rows and 40 columns. Rows are numbered 0 to 24 from the top; columns
+0 to 39 from the left.</p>
+<pre class="diagram"><code>         column 0                            column 39
+          │                                      │
+ row 0  → ┌──────────────────────────────────────┐
+          │                                      │
+ row 12 → │                  ×  (row 12, col 19) │
+          │                                      │
+ row 24 → └──────────────────────────────────────┘</code></pre>
+<p>The C64’s own operating system has a routine that places the cursor,
+and BASIC can ask it to: put the row into memory box 781, the column
+into 782, a 0 into 783, then call the routine with
+<code>SYS 65520</code>. <code>SYS</code> runs a routine built into the
+C64 itself, so you’re borrowing a skill the C64 already has.</p>
+<p><strong>Type it in:</strong></p>
+<pre><code><span class="ln">10 REM ===== SCOREBOARD =====</span>
+<span class="ln">20 PRINT CHR$(147):REM CLEAR THE SCREEN</span>
+<span class="ln">30 R=0:C=0:REM TOP LEFT CORNER</span>
+<span class="ln">40 POKE 781,R:POKE 782,C:POKE 783,0:SYS 65520</span>
+<span class="ln">50 PRINT &quot;SCORE 1250&quot;;</span>
+<span class="ln">60 R=0:C=30:REM TOP RIGHT</span>
+<span class="ln">70 POKE 781,R:POKE 782,C:POKE 783,0:SYS 65520</span>
+<span class="ln">80 PRINT &quot;LIVES 3&quot;;</span>
+<span class="ln">90 R=12:C=15:REM THE MIDDLE</span>
+<span class="ln">100 POKE 781,R:POKE 782,C:POKE 783,0:SYS 65520</span>
+<span class="ln">110 PRINT &quot;GET READY!&quot;</span></code></pre>
+<p><strong>Predict</strong> where each piece lands before you run it, by
+marking the three spots on graph paper.</p>
+<p><strong>Why the semicolons?</strong> A <code>PRINT</code> without one
+ends by moving the cursor to the next line. On the bottom row, that
+would push the whole screen up. Ending with <code>;</code> leaves the
+cursor where it is.</p>
+<p>Lines 40, 70 and 100 are the same line three times. Chapter 10 shows
+how to write it once and use it from anywhere.</p>
+<h2 id="lesson-6.5-boxes-and-bars">Lesson 6.5 — Boxes and bars</h2>
+<p><strong>Goal:</strong> Draw boxes with the C64’s line characters, and
+paint bars with reversed spaces.</p>
+<p><strong>Picture:</strong> A reversed space is a solid block of color.
+Printed in a row, they make a bar of paint.</p>
+<p>The C64’s keyboard has corner and line pieces on the fronts of its
+keys. Their codes are:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Code</th>
+<th></th>
+<th>Piece</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>┌ top left</td>
+<td><code>CHR$(176)</code></td>
+<td></td>
+<td>─ across</td>
+<td><code>CHR$(192)</code></td>
+</tr>
+<tr>
+<td>┐ top right</td>
+<td><code>CHR$(174)</code></td>
+<td></td>
+<td>│ down</td>
+<td><code>CHR$(221)</code></td>
+</tr>
+<tr>
+<td>└ bottom left</td>
+<td><code>CHR$(173)</code></td>
+<td></td>
+<td>┘ bottom right</td>
+<td><code>CHR$(189)</code></td>
+</tr>
+</tbody>
+</table>
+<p>A box needs long lines of the same piece. Here’s a trick with only
+what you already know: start with one piece, then keep joining the
+string to itself. Each join doubles it: 1, 2, 4, 8, 16, 32.</p>
+<p><strong>Type it in:</strong></p>
+<pre><code><span class="ln">10 REM ===== TREASURE BOX =====</span>
+<span class="ln">20 PRINT CHR$(147):REM CLEAR THE SCREEN</span>
+<span class="ln">30 H$=CHR$(192):REM ONE LINE PIECE</span>
+<span class="ln">40 H$=H$+H$:H$=H$+H$:H$=H$+H$:H$=H$+H$:REM 16</span>
+<span class="ln">50 S$=&quot;                &quot;:REM 16 SPACES</span>
+<span class="ln">60 V$=CHR$(221):REM THE SIDE PIECE</span>
+<span class="ln">70 PRINT CHR$(176);H$;CHR$(174):REM TOP</span>
+<span class="ln">80 PRINT V$;&quot;  TREASURE BOX  &quot;;V$:REM TITLE</span>
+<span class="ln">90 PRINT V$;S$;V$:REM AN EMPTY ROW</span>
+<span class="ln">100 PRINT V$;&quot;  GOLD:  250    &quot;;V$</span>
+<span class="ln">110 PRINT CHR$(173);H$;CHR$(189):REM BOTTOM</span></code></pre>
+<p><strong>Predict:</strong> how wide is the box, counting both sides?
+Check by counting characters on the screen.</p>
+<p><strong>Now bars.</strong> Reverse a row of spaces, and you get a
+solid bar in the current text color. <code>LEFT$</code> from Chapter 4
+makes it as long as you like:</p>
+<pre><code><span class="ln">10 REM ===== HEALTH BAR =====</span>
+<span class="ln">20 S$=&quot;                    &quot;:REM 20 SPACES</span>
+<span class="ln">30 INPUT &quot;HP (0-100)&quot;;HP</span>
+<span class="ln">40 N=INT(HP/5):REM ONE BLOCK PER 5 HP</span>
+<span class="ln">50 PRINT &quot;HP &quot;;CHR$(30);CHR$(18);LEFT$(S$,N);</span>
+<span class="ln">60 PRINT CHR$(146);CHR$(154);HP:REM BACK TO NORMAL</span></code></pre>
+<p><strong>Predict</strong> the bar’s length for 100 HP, for 47 HP, and
+for 0. Then break it on purpose: what happens with 150? With −5?
+(Chapter 5’s testing habit applies here too.)</p>
+<h2 id="lesson-6.6-organize-it-plan-the-screen">Lesson 6.6 — Organize
+it: plan the screen</h2>
+<p><strong>Goal:</strong> Plan a screen on paper, then build it.</p>
+<p>Good screens are drawn before they’re typed. On graph paper, mark a
+grid of 40 columns by 25 rows, and sketch where everything goes: titles,
+boxes, bars, the line that asks for a key. Write the row and column of
+each piece next to it. Then typing the program is just copying from your
+plan.</p>
+<p><strong>Notebook rule 7:</strong> Draw the screen on a grid before
+you type it, with the row and column of every piece.</p>
+<p>This last type-in puts the whole chapter together. Plan it first:
+where would you put each part?</p>
+<pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
+<span class="ln">2 CL$=CHR$(147):HM$=CHR$(19):RV$=CHR$(18):RO$=CHR$(146)</span>
+<span class="ln">3 WH$=CHR$(5):GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159)</span>
+<span class="ln">10 REM ===== HERO STATUS =====</span>
+<span class="ln">20 POKE 53280,0:POKE 53281,0:REM A BLACK FRAME AND PAPER</span>
+<span class="ln">30 PRINT CL$;YE$;RV$;&quot;            HERO STATUS            &quot;</span>
+<span class="ln">40 PRINT:PRINT WH$;&quot;NAME:  &quot;;CY$;&quot;NOVA&quot;</span>
+<span class="ln">50 PRINT WH$;&quot;LEVEL:&quot;;CY$;12</span>
+<span class="ln">60 S$=&quot;                    &quot;:REM 20 SPACES FOR BARS</span>
+<span class="ln">70 PRINT:PRINT WH$;&quot;HP &quot;;GR$;RV$;LEFT$(S$,17);RO$;WH$;&quot; 85&quot;</span>
+<span class="ln">80 PRINT WH$;&quot;XP &quot;;YE$;RV$;LEFT$(S$,8);RO$;WH$;&quot; 40&quot;</span>
+<span class="ln">90 PRINT:PRINT:PRINT CY$;&quot;PRESS ANY KEY&quot;</span>
+<span class="ln">100 GET K$:IF K$=&quot;&quot; THEN 100:REM WAIT</span>
+<span class="ln">110 POKE 53280,14:POKE 53281,6:PRINT CL$;CHR$(154);</span>
+<span class="ln">120 REM ===== HOME COLORS: PUT YOURS IN LINE 110 =====</span></code></pre>
+<p>When you press a key, the screen goes back to the C64’s start-up
+colors. Put your own home colors in line 110 instead.</p>
+<h2 id="exercises-6">Exercises</h2>
+<ol type="1">
+<li><strong>Find your home colors.</strong> Use the Mood Lighting
+program to try at least five combinations of border and background.
+Choose your favorites, and a text color that’s easy to read on them.
+Write your home colors line in your notebook, and test it after RUN/STOP
++ RESTORE.</li>
+<li><strong>Fix it.</strong> A program ends with
+<code>POKE 53281,0:POKE 646,0</code>. Explain what you’ll see afterward
+and why, then write two ways to get back: one from the keyboard, and one
+line the program should have ended with.</li>
+<li><strong>Build it.</strong> Plan a title screen for a game of your
+own on a grid: the game’s name in a colored banner, a box with at least
+one line inside it, a bar of some kind, and “PRESS ANY KEY”. Then write
+it with comments on every line, ending with your home colors. Save it to
+a slot on the C64 page.</li>
+</ol>
+<h2 id="quiz-6">Quiz</h2>
+<ol type="1">
+<li>You pressed Tab + 3, and now everything you type is red. What brings
+back the start-up colors? (a) Typing NEW (b) RUN/STOP + RESTORE (c)
+Typing RUN (d) Pressing RETURN twice</li>
+<li>What does <code>POKE 53281,0</code> change? (a) The text color (b)
+The border (c) The background (d) Nothing until RUN</li>
+<li>Why do the lines that place the cursor end with <code>;</code> after
+<code>PRINT</code>? (a) To print faster (b) So the cursor stays put
+instead of moving to the next line (c) Semicolons change the color (d)
+BASIC requires it</li>
+<li>What does <code>PRINT CHR$(18);"   "</code> print? (a) Three spaces
+you can’t see (b) Three solid blocks of color (c) The number 18 (d) An
+error</li>
+<li><code>H$="-"</code>, then <code>H$=H$+H$</code> three times. How
+long is H$? (a) 3 (b) 4 (c) 6 (d) 8</li>
+</ol>
 <!-- status: coming -->
 </div>
-<div class="coming"><h1 class="coming-chapter" id="chapter-6-saving-your-work">Chapter 6:
+<div class="coming"><h1 class="coming-chapter" id="chapter-7-saving-your-work">Chapter 7:
 Saving Your Work <span class="badge soon">Coming soon</span></h1>
 <div class="coming-banner">
 <p>This chapter is still being written. Here’s a preview of what’s
@@ -2198,27 +2634,27 @@ its own way to keep programs: a <strong>disk drive</strong>. This
 chapter teaches you to save programs onto a disk, find them again, and
 load them back, the way every C64 owner did. It’s the same skill you’ll
 use on a real Commodore.</p>
-<h2 id="lesson-6.1-saving-to-disk">Lesson 6.1 — Saving to disk</h2>
+<h2 id="lesson-7.1-saving-to-disk">Lesson 7.1 — Saving to disk</h2>
 <p><strong>Coming:</strong> the <code>SAVE</code> command, which writes
 the program in memory onto a disk under a name you choose. And the
 difference between the two places your work can live now: a save slot
 keeps a copy on the course site, while <code>SAVE</code> writes to the
 C64’s own disk.</p>
-<h2 id="lesson-6.2-loading-it-back">Lesson 6.2 — Loading it back</h2>
+<h2 id="lesson-7.2-loading-it-back">Lesson 7.2 — Loading it back</h2>
 <p><strong>Coming:</strong> the <code>LOAD</code> command, which brings
 a saved program back into memory, and what happens to whatever was in
 memory before.</p>
-<h2 id="lesson-6.3-whats-on-the-disk">Lesson 6.3 — What’s on the
+<h2 id="lesson-7.3-whats-on-the-disk">Lesson 7.3 — What’s on the
 disk?</h2>
 <p><strong>Coming:</strong> how to see the list of everything on a disk,
 called the <strong>directory</strong>. It comes with a surprise you’ll
 want to know about before it costs you a program.</p>
-<h2 id="lesson-6.4-when-the-drive-says-nothing">Lesson 6.4 — When the
+<h2 id="lesson-7.4-when-the-drive-says-nothing">Lesson 7.4 — When the
 drive says nothing</h2>
 <p><strong>Coming:</strong> the mistakes a disk drive makes quietly,
 without a message on the screen, how to tell when one has happened, and
 how to check that a save really worked.</p>
-<h2 id="lesson-6.5-organize-it-version-names">Lesson 6.5 — Organize it:
+<h2 id="lesson-7.5-organize-it-version-names">Lesson 7.5 — Organize it:
 version names</h2>
 <p><strong>Coming:</strong> a naming habit that keeps every version of a
 program safe on the disk, the same idea as save slots, done by hand.</p>
