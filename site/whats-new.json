@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-19",
+  "html": "<strong>Your programs keep themselves.</strong> On the C64 page,\nwhatever you type is kept every few seconds as a slot marked <em>kept\nautomatically</em>, so a type-in is never lost, even if you forget to\nsave. Each titled program (the <code>REM =====</code> line at the top)\ngets its own slot, updated as you go. <strong>Save to a new\nslot</strong> still marks a version you’re happy with; the next change\nafter that starts a fresh slot."
+ },
+ {
+  "date": "2026-12-19",
   "html": "<a href=\"/book/#chapter-1-this-is-a-variable\">Chapter 1</a>, <a\nhref=\"/book/#chapter-2-talking-to-the-computer\">Chapter 2</a> and <a\nhref=\"/book/#chapter-3-working-things-out\">Chapter 3</a> are <strong>new\nversions</strong>, back in testing: every lesson now has programs to\ntype in, each line with a comment explaining it, a game example and a\nreal-life one side by side, and a new exercise where you write the\ncomments yourself. Chapter 2 even has a program with mistakes in it on\npurpose, for you to fix. Chapters 4 and 5 get the same treatment\nnext."
  },
  {
