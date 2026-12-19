@@ -2543,6 +2543,16 @@ string to itself. Each join doubles it: 1, 2, 4, 8, 16, 32.</p>
 <span class="ln">110 PRINT CHR$(173);H$;CHR$(189):REM BOTTOM</span></code></pre>
 <p><strong>Predict:</strong> how wide is the box, counting both sides?
 Check by counting characters on the screen.</p>
+<p><strong>Same box, different job.</strong> A box doesn’t care what’s
+inside it. Change lines 10, 80 and 100, add line 105, and it becomes a
+receipt:</p>
+<pre><code><span class="ln">10 REM ===== SHOPPING RECEIPT =====</span>
+<span class="ln">80 PRINT V$;&quot;  CORNER STORE  &quot;;V$:REM THE SHOP</span>
+<span class="ln">100 PRINT V$;&quot; BREAD     2.49 &quot;;V$</span>
+<span class="ln">105 PRINT V$;&quot; MILK      3.79 &quot;;V$</span></code></pre>
+<p>The box’s lines stayed exactly the same; only the words changed. Once
+you can draw a box, you can draw a receipt, a menu, a scoreboard or a
+price tag.</p>
 <p><strong>Now bars.</strong> Reverse a row of spaces, and you get a
 solid bar in the current text color. <code>LEFT$</code> from Chapter 4
 makes it as long as you like:</p>
@@ -2565,8 +2575,9 @@ each piece next to it. Then typing the program is just copying from your
 plan.</p>
 <p><strong>Notebook rule 7:</strong> Draw the screen on a grid before
 you type it, with the row and column of every piece.</p>
-<p>This last type-in puts the whole chapter together. Plan it first:
-where would you put each part?</p>
+<p>These last two type-ins put the whole chapter together: one for a
+game, one for real life. Type whichever you like, or both. Plan each one
+first: where would you put each part?</p>
 <pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
 <span class="ln">2 CL$=CHR$(147):HM$=CHR$(19):RV$=CHR$(18):RO$=CHR$(146)</span>
 <span class="ln">3 WH$=CHR$(5):GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159)</span>
@@ -2584,6 +2595,31 @@ where would you put each part?</p>
 <span class="ln">120 REM ===== HOME COLORS: PUT YOURS IN LINE 110 =====</span></code></pre>
 <p>When you press a key, the screen goes back to the C64’s start-up
 colors. Put your own home colors in line 110 instead.</p>
+<p>The second one splits a week’s pay into parts. Bars make the split
+easy to see at a glance: one block for every $10.</p>
+<pre><code><span class="ln">1 REM ===== SCREEN WORDS =====</span>
+<span class="ln">2 CL$=CHR$(147):RV$=CHR$(18):RO$=CHR$(146):WH$=CHR$(5)</span>
+<span class="ln">3 GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159):PU$=CHR$(156)</span>
+<span class="ln">10 REM ===== WEEKLY BUDGET =====</span>
+<span class="ln">20 INPUT &quot;THIS WEEK&#39;S PAY IN DOLLARS&quot;;P</span>
+<span class="ln">30 F=INT(P*40/100):REM 40 PERCENT FOR FOOD</span>
+<span class="ln">40 N=INT(P*10/100):REM 10 PERCENT FOR SNACKS AND FUN</span>
+<span class="ln">50 S=INT(P*20/100):REM 20 PERCENT TO SAVE</span>
+<span class="ln">60 O=P-F-N-S:REM THE REST: EVERYTHING ELSE</span>
+<span class="ln">70 B$=&quot;                              &quot;:REM 30 SPACES</span>
+<span class="ln">80 PRINT CL$;YE$;RV$;&quot; WEEKLY BUDGET &quot;;RO$</span>
+<span class="ln">90 PRINT WH$;&quot;PAY: $&quot;;MID$(STR$(P),2):PRINT</span>
+<span class="ln">100 PRINT WH$;&quot;FOOD   &quot;;GR$;RV$;LEFT$(B$,F/10);RO$;F</span>
+<span class="ln">110 PRINT WH$;&quot;SNACKS &quot;;PU$;RV$;LEFT$(B$,N/10);RO$;N</span>
+<span class="ln">120 PRINT WH$;&quot;SAVE   &quot;;CY$;RV$;LEFT$(B$,S/10);RO$;S</span>
+<span class="ln">130 PRINT WH$;&quot;OTHER  &quot;;YE$;RV$;LEFT$(B$,O/10);RO$;O</span>
+<span class="ln">140 PRINT CHR$(154):REM HOME COLORS AGAIN</span></code></pre>
+<p><strong>Predict</strong> each part for a pay of <span
+class="math inline">$320 before you run it, and how many blocks each bar
+will have. Then try your own week. Line 90 uses Chapter 4's trick to
+print the pay without
+`STR$</span><code>'s space; line 60 makes sure every dollar is counted, even the ones</code>INT`
+left behind.</p>
 <h2 id="exercises-6">Exercises</h2>
 <ol type="1">
 <li><strong>Find your home colors.</strong> Use the Mood Lighting
@@ -2595,8 +2631,9 @@ Write your home colors line in your notebook, and test it after RUN/STOP
 <code>POKE 53281,0:POKE 646,0</code>. Explain what you’ll see afterward
 and why, then write two ways to get back: one from the keyboard, and one
 line the program should have ended with.</li>
-<li><strong>Build it.</strong> Plan a title screen for a game of your
-own on a grid: the game’s name in a colored banner, a box with at least
+<li><strong>Build it.</strong> Plan a screen of your own on a grid: a
+title screen for a game, or something practical, like a shopping list or
+a savings goal. Give it a title in a colored banner, a box with at least
 one line inside it, a bar of some kind, and “PRESS ANY KEY”. Then write
 it with comments on every line, ending with your home colors. Save it to
 a slot on the C64 page.</li>

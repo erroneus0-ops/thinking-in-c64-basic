@@ -1070,9 +1070,9 @@
    },
    {
     "n": 3,
-    "id": "ex3-36c33d",
+    "id": "ex3-f7d5ea",
     "title": "Build it",
-    "text": "Plan a title screen for a game of your own on a grid: the game's name in a colored banner, a box with at least one line inside it, a bar of some kind, and \"PRESS ANY KEY\". Then write it with comments on every line, ending with your home colors. Save it to a slot on the C64 page.",
+    "text": "Plan a screen of your own on a grid: a title screen for a game, or something practical, like a shopping list or a savings goal. Give it a title in a colored banner, a box with at least one line inside it, a bar of some kind, and \"PRESS ANY KEY\". Then write it with comments on every line, ending with your home colors. Save it to a slot on the C64 page.",
     "program": true,
     "slot_id": "ch06-ex3"
    }
