@@ -9,7 +9,7 @@
  },
  {
   "date": "2026-12-19",
-  "html": "<strong>Paste a program</strong> on the C64 page: paste numbered\nlines, or pick a snippet such as <strong>Screen words</strong>, and they\njoin your program as if you’d typed them."
+  "html": "<strong>Paste a program</strong> on the C64 page: type a line number,\nthen press <strong>Ctrl+V</strong> on the C64 screen, and the code you\ncopied is typed after it, waiting for RETURN. Or pick a snippet such as\n<strong>Screen words</strong> and press <strong>Type it at the\ncursor</strong>."
  },
  {
   "date": "2026-12-19",
