@@ -135,7 +135,9 @@ Every name was chosen with Chapter 1's rules in mind: no two share their first t
 70 PRINT CHR$(154);:REM HOME COLORS AGAIN
 ```
 
-You'll use these words in almost every screen program you write, which is a lot of typing. So the course site keeps them for you: on the C64 page, choose **Screen words** under **Paste a program**, press **Put into the C64**, and lines 1 to 6 join whatever program you're writing, exactly as if you'd typed them. (On a real C64 you'd type them once and keep them in a program you load first, as Chapter 7 will show.)
+You'll use these words in almost every screen program you write, which is a lot of typing. So the course site can keep them for you: on the C64 page, choose **Screen words** under **Paste a program**, then press **Type it at the cursor**, and the C64 types the six lines for you, exactly as if you'd pressed the keys. Read each line as it appears: that's how they stick. (On a real C64 you'd type them once and keep them in a program you load first, as Chapter 7 will show.)
+
+You can also paste just part of a line: type a line number yourself, such as `100 `, then press **Ctrl+V** on the C64 screen, and the code you copied appears after it, waiting for you to check it and press RETURN.
 
 ## Lesson 6.4 — Putting things where you want them
 

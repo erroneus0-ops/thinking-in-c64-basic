@@ -111,10 +111,10 @@
     </div>
 
     <h2><label for="paste">Paste a program</label></h2>
-    <p class="quiet" data-i18n="paste-help">Paste numbered BASIC lines, or pick one of your snippets, then press <strong>Put into the C64</strong>. The lines join the program in memory exactly as if you had typed them: a line with the same number replaces the old one.</p>
+    <p class="quiet" data-i18n="paste-help">Two ways in. <strong>Type it at the cursor</strong> types the text into the C64 as if you pressed the keys: type a line number first, then paste the code after it, read it, and press RETURN. (On the C64 screen, Ctrl+V does the same.) <strong>Put lines into the program</strong> adds whole numbered lines in one go, for longer snippets: a line with the same number replaces the old one.</p>
     <select id="snippet" aria-label="Snippets"><option value="">Snippets…</option></select>
     <textarea id="paste" rows="6" spellcheck="false" autocapitalize="off"></textarea>
-    <div class="row"><button id="paste-go" type="button">Put into the C64</button></div>
+    <div class="row"><button id="paste-type" type="button">Type it at the cursor</button> <button id="paste-go" type="button">Put lines into the program</button></div>
     <p id="paste-msg" role="status"></p>
 
     <h2>Special keys</h2>

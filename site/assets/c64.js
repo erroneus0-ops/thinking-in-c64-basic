@@ -341,6 +341,10 @@ async function boot() {
   emu = frame.contentWindow;
   emu.addEventListener('keydown', specialKeys, true);
   emu.document.getElementById('canvas').addEventListener('click', shiftClick, true);
+  // Ctrl+V on the C64 screen types the clipboard's text at the cursor.
+  const onPaste = (e) => { const t = (e.clipboardData || window.clipboardData).getData('text'); if (t) { e.preventDefault(); typeText(t); } };
+  emu.document.addEventListener('paste', onPaste, true);
+  document.addEventListener('paste', (e) => { if (document.activeElement === frame) onPaste(e); }, true);
   window.addEventListener('keydown', specialKeys, true);
   for (const [file, name] of ROMS) {
     const res = await fetch('/roms/' + file);
@@ -471,6 +475,44 @@ async function pasteProgram() {
   focusC64();
 }
 document.getElementById('paste-go').onclick = pasteProgram;
+
+// ---- Type it in: pasted text goes into the C64's keyboard buffer (631-640, count at 198), so the
+// C64 receives it exactly as if the keys were pressed, at the cursor. Type a line number, then paste
+// (Ctrl+V on the C64 screen, or the "Type it at the cursor" button) and the code appears after it.
+// Line breaks become RETURN. Letters become ordinary C64 capitals, as unshifted typing does.
+let typing = null;
+function petsciiFor(text) {
+  const out = [];
+  for (const ch of text.replace(/\r\n?/g, '\n')) {
+    if (ch === '\n') out.push(13);
+    else if (ch === 'π' || ch === 'Π') out.push(255);
+    else if (ch === '↑' || ch === '^') out.push(94);
+    else if (ch === '£') out.push(92);
+    else if (ch === '\t') out.push(32);
+    else { const c = ch.toUpperCase().charCodeAt(0); if (c < 32 || c > 95) return null; out.push(c); }
+  }
+  return out;
+}
+async function typeText(text) {
+  const say = (t, kind = '') => { const m = document.getElementById('paste-msg'); m.textContent = t; m.className = kind; };
+  if (!emu || typing) return;
+  const codes = petsciiFor(text);
+  if (!codes) { say('That text has a character the C64 keyboard can’t type.', 'bad'); return; }
+  typing = true; focusC64();
+  try {
+    for (let i = 0; i < codes.length;) {
+      if (peek(198) === 0) {   // the buffer is empty: hand the C64 the next keys (at most 10)
+        const part = codes.slice(i, i + 10);
+        part.forEach((c, j) => emu.wasm_poke(631 + j, c));
+        emu.wasm_poke(198, part.length);
+        i += part.length;
+      }
+      await sleep(20);
+    }
+    say('Typed at the cursor. Check it, then press RETURN if it’s a line you want.', 'good');
+  } finally { typing = null; }
+}
+document.getElementById('paste-type').onclick = () => typeText(document.getElementById('paste').value);
 (async () => {   // the snippet library: site/snippets/*.bas
   const sel = document.getElementById('snippet');
   try {

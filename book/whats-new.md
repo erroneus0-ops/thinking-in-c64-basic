@@ -6,7 +6,7 @@ Each entry says what changed and where to look. The newest come first.
 
 - [Chapter 6: Painting the Screen](/book/#chapter-6-painting-the-screen) is **new, in testing**: colors and how to get back, borders and backgrounds, teaching BASIC new words, printing at any row and column, boxes and bars, and a hero status screen to finish. Every program is a type-in with comments on each line.
 - [Lesson 6.5](/book/#lesson-6.5-boxes-and-bars) and [Lesson 6.6](/book/#lesson-6.6-organize-it-plan-the-screen): real-life examples too: a shopping receipt in a box, and a weekly budget screen that splits your pay into food, snacks, savings and the rest.
-- **Paste a program** on the C64 page: paste numbered lines, or pick a snippet such as **Screen words**, and they join your program as if you'd typed them.
+- **Paste a program** on the C64 page: type a line number, then press **Ctrl+V** on the C64 screen, and the code you copied is typed after it, waiting for RETURN. Or pick a snippet such as **Screen words** and press **Type it at the cursor**.
 - [Lesson 1.1](/book/#lesson-1.1-boxes-with-labels): a short note about `LET`, the long way to fill a box.
 - **Saving to disk** moved to [Chapter 7](/book/#chapter-7-saving-your-work), still a preview.
 

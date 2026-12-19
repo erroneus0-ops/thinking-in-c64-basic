@@ -680,7 +680,7 @@ shift by one (plan.md updated for 6-8; renumber the rest when they're written).
 PASTE (site): "Paste a program" on the C64 page tokenizes text in the browser with the C64's rules
 (crunch() in c64.js, a port of tools/c64_harness.py) and merges lines into the program in memory
 (same number replaces; number alone deletes; >79 chars or untypeable characters skipped; only in
-direct mode; variables cleared, as when editing). Snippets: site/snippets/*.bas, title from the
+direct mode; variables cleared, as when editing). TYPE AT THE CURSOR (editor's idea, 19 Dec): he types a line number, then pastes the code after it. typeText() feeds PETSCII into the keyboard buffer (631-640, count 198), 10 at a time, so the C64 receives real keypresses at the cursor (no shift garbling; newline = RETURN; he presses RETURN himself on the last line). Ctrl+V on the C64 screen does it; so does the "Type it at the cursor" button. "Put lines into the program" keeps the instant merge for long snippets. Snippets: site/snippets/*.bas, title from the
 first REM line, served by /api/snippets. First snippet: 01-screen-words.bas = Lesson 6.3's block.
 MIX OF EXAMPLES (19 Dec): Eri, going through the book with Kenzo, didn't want the game examples
 ("didn't understand / didn't need": Japanese for "didn't want"). Keep some games, but add practical
