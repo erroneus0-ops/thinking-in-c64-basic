@@ -664,6 +664,16 @@ was one all along); habit: draw each loop on the program map with its stopping c
 IF...THEN <line> in Ch 8; GOTO and its dangers stay in Ch 9. The editor already showed him a FOR
 countdown with STEP -1 (it made an impression; that version wasn't saved).
 
+## Second pass of Chapters 1-5 (editor, 19 Dec)
+
+Teaching Mom showed the beta tester hadn't really absorbed Ch 1-5; he AGREED to learn them again,
+better. So Ch 1-5 become NEW VERSIONS, back to status testing (the editor frames it as making the
+book better for Mom; the point is his second pass). Each lesson gains "Type it in" programs with a
+:REM comment on every line (Ch 1 is direct mode, so commands with :REM), a game example AND a
+practical twin, and each chapter gains a "Comment it" exercise (he writes the comments himself).
+Fixes found on the way: Ch 1 exercise 2 used * before Ch 3 (now + 10). Every type-in verified.
+Done: Ch 1. Next: Ch 2, 3, 4, 5.
+
 ## Chapter 6, Painting the Screen, and Paste (19 Dec)
 
 EDITOR'S DIRECTION: the book isn't fun enough yet. More TYPE-INS, every line COMMENTED (he reads the

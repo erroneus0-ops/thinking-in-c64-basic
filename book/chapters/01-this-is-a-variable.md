@@ -1,4 +1,4 @@
-<!-- status: final -->
+<!-- status: testing -->
 # Chapter 1: This Is a Variable
 
 This chapter teaches two things. The first is the **variable**: how the C64 remembers numbers and words. The second is the C64's **rules** about variables. Some of those rules are strange, and sooner or later one of them will trip you up. That happens to every C64 programmer.
@@ -68,6 +68,25 @@ To make the answer more meaningful, add a word after it:
 The C64 answers ` 125 XP`. And if you use `?` inside a program, `LIST` shows it spelled out as `PRINT`, because to the C64 they're the same word.
 :::
 
+**Type it in, twice.** Here's the same idea once in a game and once in real life. Type every line exactly, including the part after `REM`. That's a **comment**: a note for you, which the C64 skips. Read each comment as you type it.
+
+```
+XP=0:REM A NEW HERO HAS NO EXPERIENCE YET
+XP=XP+25:REM THE FIRST QUEST PAYS 25
+XP=XP+40:REM THE SECOND QUEST PAYS 40
+PRINT XP:REM HOW MUCH IN ALL?
+```
+
+```
+SV=0:REM THE SAVINGS JAR STARTS EMPTY
+SV=SV+20:REM PUT IN 20 DOLLARS ON MONDAY
+SV=SV+15:REM AND 15 MORE ON FRIDAY
+SV=SV-12:REM TOOK OUT 12 FOR LUNCH
+PRINT SV:REM HOW MUCH IS LEFT?
+```
+
+**Predict** each last line before you press RETURN. (The minus sign takes away, just as you'd expect.) Both follow the same pattern: a box starts with a value, and each line changes it. That pattern runs every score, every bank balance and every inventory you'll ever program.
+
 ## Lesson 1.2 — Three kinds of boxes
 
 **Goal:** Learn the three kinds of boxes, and prove they're different.
@@ -128,6 +147,24 @@ The first answer is ` 9`. The whole-number box doesn't round 9.99 up to 10: it s
 If the whole-number box is so fussy, why have it at all? It takes up less room in memory. That won't matter for single boxes, but much later in this book you'll build long rows of boxes, and there it adds up.
 :::
 
+**Type it in, twice.** All three kinds of boxes, working together:
+
+```
+IT$="MILK":REM A WORD BOX: WHAT YOU'RE BUYING
+QT%=2:REM A WHOLE-NUMBER BOX: HOW MANY
+PR=3.49:REM A NUMBER BOX: THE PRICE OF ONE
+PRINT QT%;IT$;" AT";PR;"EACH"
+```
+
+```
+N$="NOVA":REM A WORD BOX: THE HERO'S NAME
+LV%=7:REM A WHOLE-NUMBER BOX: THE LEVEL
+HP=95.5:REM A NUMBER BOX: HEALTH CAN HAVE A HALF
+PRINT N$;" LEVEL";LV%;"HP";HP
+```
+
+**Predict** exactly what each `PRINT` shows, spaces included, before you run it. Which pieces bring their own spaces?
+
 ## Lesson 1.3 — The two-letter trap
 
 **Goal:** Learn the C64's naming rules, including the strange ones.
@@ -155,6 +192,22 @@ PRINT SHIELD
 All three answer ` 5`. Three names, one box.
 
 Picture it this way: the C64 makes its labels with a label maker that can only print **two letters**. You ask for a label that says SHIELD, and the machine prints SH. Later you ask for SHOTS, and it prints SH again. Now the shelf has one box with the label SH, and both names lead to it.
+
+**Type it in.** The same trap, with money:
+
+```
+PRICE=4:REM WHAT A SNACK COSTS
+PRIZE=100:REM WHAT A CONTEST PAYS
+PRINT PRICE:REM WHAT WILL THIS SAY?
+```
+
+**Predict** first. The C64 says ` 100`: to the C64, PRICE and PRIZE are both PR, one box, and the prize landed on top of the price. Now the fix, with two names that differ in their first two letters:
+
+```
+PC=4:REM THE PRICE
+PZ=100:REM THE PRIZE
+PRINT PC;PZ:REM BOTH SURVIVE
+```
 
 ## Lesson 1.4 — Words the C64 has already claimed
 
@@ -213,6 +266,18 @@ The rules for names, all in one place:
 - A name must not contain a reserved word.
 - Two-letter names are always safe, except IF, ON, OR, TO, GO, FN, ST and TI.
 
+**Type it in.** Two traps and their fixes. Type all five lines, and watch which ones the C64 refuses:
+
+```
+COST=5:REM WATCH: COS IS HIDING IN COST
+CT=5:REM A SAFE NAME FOR THE SAME THING
+TOTAL=CT+2:REM ANOTHER TRAP: TO IS HIDING
+TT=CT+2:REM SAFE AGAIN
+PRINT TT
+```
+
+The first and third lines get `?SYNTAX  ERROR`. The comments already told you why, and that's exactly what comments are for.
+
 ## Lesson 1.5 — Organize it: the variable dictionary
 
 **Goal:** Start the habit that keeps every program in this book under control.
@@ -236,8 +301,17 @@ In 1999, a spacecraft called the Mars Climate Orbiter was lost at Mars. One team
 ## Exercises
 
 1. **Type and predict.** Put the points you scored in two rounds of a game into two variables. Before printing their total, write down what it will be.
-2. **Fix it.** These commands don't work. Find both problems, explain each in one sentence, and fix them: `ARMOR = 30`, then `ENDURANCE = ARMOR * 2`.
+2. **Fix it.** These commands don't work. Find both problems, explain each in one sentence, and fix them: `ARMOR = 30`, then `ENDURANCE = ARMOR + 10`.
 3. **Build it.** Use three variables: the name of a place in a game you like, how many treasures are hidden there, and the name of the best treasure. Make the C64 print one sentence about it, mixing words and boxes the way Lesson 1.2 shows. Add all three to your variable dictionary first, with their data types.
+4. **Comment it.** Type these lines. Then type each one again, adding a `:REM` comment that says what it does, in your own words, as if explaining it to someone who has never seen BASIC. Add the boxes to your variable dictionary too.
+
+    ```
+    WK=0
+    WK=WK+60
+    WK=WK+75
+    SN=10
+    PRINT WK;SN
+    ```
 
 ## Quiz
 
