@@ -1,4 +1,4 @@
-<!-- status: final -->
+<!-- status: testing -->
 # Chapter 3: Working Things Out
 
 In this chapter the C64 becomes a calculator, then a dice roller. You'll learn how it does arithmetic, which part of a calculation it works out first, how to keep only the whole part of a number, and how to make it pick numbers at random. The chapter ends with a surprise about "random" that most people never notice.
@@ -32,6 +32,22 @@ The first line **shows** the answer: ` 7`. The second line **keeps** it in a box
 | **Operator** | Combines values into a new value | `+`, `-`, `*`, `/`, `↑` |
 
 **How the C64 reads a line.** In `? INT(7.9)+1`, the C64 works from the inside out: first `INT(7.9)` is 7, then 7 + 1 is 8. Only when everything after the `?` has become one single value does `?` do its job and show it. The command always acts last, on the finished answer.
+
+**Type it in, twice.** In both programs, `INT` answers a question and something else uses the answer: `PRINT` shows it, or a box keeps it.
+
+```
+10 REM ===== CASH ONLY =====
+20 PR=7.85:REM A PRICE WITH CENTS
+30 PRINT "PRICE:";PR
+40 PRINT "DOLLAR BILLS TO HAND OVER:";INT(PR)+1
+```
+
+```
+10 REM ===== HEALTH DISPLAY =====
+20 HP=37.6:REM HEALTH CAN HAVE A FRACTION
+30 H=INT(HP):REM THE ANSWER GOES INTO A BOX
+40 PRINT "HEALTH SHOWN AS";H:REM THE BOX IS SHOWN
+```
 
 ## Lesson 3.1 — The C64 as a calculator
 
@@ -73,6 +89,26 @@ The C64 answers ` 12`, ` 2` and ` 35`. On a computer, **\*** means times, becaus
 ```
 
 The C64 answers `?DIVISION BY ZERO  ERROR`. Nobody can split something into zero parts, not even a computer, so it stops and tells you.
+
+**Type it in, twice.** **Estimate** each answer roughly before you run it, the way you'd check a receipt.
+
+```
+10 REM ===== LUNCH MATH =====
+20 SA=6.5:DR=1.75:REM A SANDWICH AND A DRINK
+30 T=SA+DR:REM LUNCH COSTS THIS MUCH
+40 PRINT "LUNCH:";T
+50 PRINT "CHANGE FROM 10:";10-T:REM SUBTRACT
+60 PRINT "A WEEK OF LUNCHES:";T*5:REM MULTIPLY
+```
+
+```
+10 REM ===== BATTLE MATH =====
+20 AT=12:REM ATTACK POWER
+30 PRINT "HIT:";AT
+40 PRINT "CRITICAL HIT:";AT*3:REM TRIPLE DAMAGE
+50 PRINT "SHARED BY 4 FOES:";AT/4:REM DIVIDE
+60 PRINT "LEVEL-UP BONUS:";2↑3:REM 2 TO THE POWER 3
+```
 
 ## Lesson 3.2 — Which part goes first
 
@@ -130,6 +166,24 @@ The answers are ` 18` (12 divided by 2 is 6, then times 3, working left to right
 
 **Notebook rule 3:** Work it out on paper first. If your answer and the C64's disagree, one of you is wrong, and finding out which teaches you something either way.
 
+**Type it in, twice.** Each pair of lines looks almost the same. The order of operations makes them different:
+
+```
+10 REM ===== PRICE WITH TAX =====
+20 PR=20:TX=8:REM A 20 DOLLAR ITEM, 8 PERCENT TAX
+30 PRINT PR+PR*TX/100:REM TAX IS WORKED OUT FIRST
+40 PRINT (PR+PR)*TX/100:REM NOW THE ADDING IS FIRST
+```
+
+```
+10 REM ===== BONUS XP =====
+20 BX=100:ML=2:REM BASE XP, AND A DOUBLE BONUS
+30 PRINT BX+50*ML:REM ONLY THE 50 IS DOUBLED
+40 PRINT (BX+50)*ML:REM EVERYTHING IS DOUBLED
+```
+
+**Predict** all four answers on paper first. Only one line in the first program is the real price with tax: which one, and why is the other wrong?
+
 ## Lesson 3.3 — Keeping the whole part
 
 **Goal:** Use `INT` to keep only the whole-number part of a number.
@@ -158,6 +212,25 @@ P = 3
 ::: good-to-know
 `INT` always goes *down* to the next whole number, and for a negative number, down means further from zero. So `INT(-2.5)` is −3, not −2. And to round to the *nearest* whole number instead, add a half first: `INT(2.5 + .5)` gives 3.
 :::
+
+**Type it in, twice.** `INT` and the remainder, saving for something real, and filling a quiver:
+
+```
+10 REM ===== SAVING UP =====
+20 GL=250:WK=40:REM THE GOAL, AND SAVED EACH WEEK
+30 PRINT "FULL WEEKS:";INT(GL/WK)
+40 PRINT "STILL NEEDED:";GL-INT(GL/WK)*WK
+50 PRINT "SO IT TAKES";INT(GL/WK)+1;"WEEKS"
+```
+
+```
+10 REM ===== QUIVERS =====
+20 AR=100:QV=12:REM 100 ARROWS, 12 FIT IN A QUIVER
+30 PRINT "FULL QUIVERS:";INT(AR/QV)
+40 PRINT "LOOSE ARROWS:";AR-INT(AR/QV)*QV
+```
+
+Why is the goal called `GL` and not `GOAL`? Chapter 1 has the answer: `GOAL` hides the word `GO`. And line 50 adds one week because 250 doesn't divide evenly by 40; if it did, that extra week wouldn't be needed.
 
 ## Lesson 3.4 — Rolling dice
 
@@ -190,6 +263,23 @@ Each time, you get a different number between 0 and 1, like ` .185564016`. It's 
 
 Every answer is a whole number from 1 to 6. Change the 6 to 20, and you've built the 20-sided die from tabletop games.
 
+**Type it in, twice.** Random picks, for fun and for fairness:
+
+```
+10 REM ===== WHO PICKS THE PIZZA? =====
+20 F=INT(RND(1)*4)+1:REM ONE OF 4 FRIENDS, 1 TO 4
+30 PRINT "FRIEND NUMBER";F;"CHOOSES TONIGHT"
+```
+
+```
+10 REM ===== TREASURE ROLL =====
+20 R=INT(RND(1)*100)+1:REM A ROLL FROM 1 TO 100
+30 PRINT "YOU ROLLED";R
+40 PRINT "OUT OF 100"
+```
+
+Run each one several times. Every friend gets picked sooner or later: that's what makes it fair.
+
 ## Lesson 3.5 — The secret of random
 
 **Goal:** Find out what "random" really means on the C64.
@@ -219,11 +309,33 @@ A negative number inside `RND` tells it to restart the recipe from that number. 
 Repeatable "random" numbers aren't a flaw: game makers sometimes use them on purpose. When a game lets you type in a "seed" to get the same world as a friend, that's this same idea: the same starting point gives the same "random" world.
 :::
 
+**Type it in.** Three numbers from 1 to 50, different on every run:
+
+```
+10 REM ===== LUCKY NUMBERS =====
+20 X=RND(-TI):REM A NEW START EVERY TIME
+30 A=INT(RND(1)*50)+1:REM THE FIRST NUMBER
+40 B=INT(RND(1)*50)+1:REM THE SECOND
+50 C=INT(RND(1)*50)+1:REM THE THIRD
+60 PRINT "LUCKY NUMBERS:";A;B;C
+```
+
+Remove line 20, reset the C64 and run it twice. What do you notice, and why?
+
 ## Exercises
 
 1. **Rate a creature.** In creature-collecting games like Pokémon GO, each creature has three hidden stats, attack, defense and HP, each from 0 to 15. Its rating is the total out of 45, as a percentage. Put 13, 14 and 15 into `AT`, `DF` and `HP`. First predict what `? AT+DF+HP/45*100` shows, then type it, and explain why it's wrong. Fix it with parentheses, then use `INT` to round the rating to the nearest whole percent.
-2. **Split the loot.** 250 gems, 4 players. Use variables and `INT` to print how many gems each player gets, and how many are left in the chest.
+2. **Split the bill.** Four friends share a pizza order that costs 87 dollars, each paying a whole number of dollars. Use variables and `INT` to print how much each friend pays, and how many dollars are still needed to cover the bill.
 3. **Build it, one step at a time.** First, type `? INT(RND(1)*6)+1` a few times: that's one die. Next, write a program that puts one roll into `D1` and another into `D2`, then prints both rolls and their total, mixing words and boxes. Last, add `X = RND(-TI)` as the program's first line, so it rolls differently after every reset. Save it to a slot on the C64 page.
+4. **Comment it.** Type this program and run it. Then add a `:REM` comment to every line, in your own words, saying what it does and why. Line 20 deserves the longest comment.
+
+    ```
+    10 PY=320
+    20 SV=INT(PY*20/100)
+    30 PRINT "PAY";PY
+    40 PRINT "SAVE";SV
+    50 PRINT "SPEND";PY-SV
+    ```
 
 ## Quiz
 
