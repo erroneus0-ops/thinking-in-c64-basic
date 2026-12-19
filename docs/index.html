@@ -217,7 +217,8 @@ it: plan, then number</a></li>
 <li><a href="#quiz-2" id="toc-quiz-2">Quiz</a></li>
 </ul></li>
 <li><a href="#chapter-3-working-things-out"
-id="toc-chapter-3-working-things-out">Chapter 3: Working Things Out</a>
+id="toc-chapter-3-working-things-out">Chapter 3: Working Things Out
+<span class="badge">In testing</span></a>
 <ul>
 <li><a href="#lesson-3.0-functions-answer-questions"
 id="toc-lesson-3.0-functions-answer-questions">Lesson 3.0 — Functions
@@ -1431,9 +1432,14 @@ It saves memory.</li>
 <code>LIST 20-40</code> (b) <code>RUN 20</code> (c) <code>LIST 40</code>
 (d) <code>LIST -20</code>.</li>
 </ol>
-<!-- status: final -->
+<!-- status: testing -->
 </div>
-<h1 id="chapter-3-working-things-out">Chapter 3: Working Things Out</h1>
+<div class="testing"><h1 class="testing-chapter" id="chapter-3-working-things-out">Chapter 3:
+Working Things Out <span class="badge">In testing</span></h1>
+<div class="testing-banner">
+<p>It’s still being tried out, and it may change based on your feedback.
+Tell us what works and what doesn’t in your notes.</p>
+</div>
 <p>In this chapter the C64 becomes a calculator, then a dice roller.
 You’ll learn how it does arithmetic, which part of a calculation it
 works out first, how to keep only the whole part of a number, and how to
@@ -1504,6 +1510,17 @@ later</td>
 the <code>?</code> has become one single value does <code>?</code> do
 its job and show it. The command always acts last, on the finished
 answer.</p>
+<p><strong>Type it in, twice.</strong> In both programs,
+<code>INT</code> answers a question and something else uses the answer:
+<code>PRINT</code> shows it, or a box keeps it.</p>
+<pre><code><span class="ln">10 REM ===== CASH ONLY =====</span>
+<span class="ln">20 PR=7.85:REM A PRICE WITH CENTS</span>
+<span class="ln">30 PRINT &quot;PRICE:&quot;;PR</span>
+<span class="ln">40 PRINT &quot;DOLLAR BILLS TO HAND OVER:&quot;;INT(PR)+1</span></code></pre>
+<pre><code><span class="ln">10 REM ===== HEALTH DISPLAY =====</span>
+<span class="ln">20 HP=37.6:REM HEALTH CAN HAVE A FRACTION</span>
+<span class="ln">30 H=INT(HP):REM THE ANSWER GOES INTO A BOX</span>
+<span class="ln">40 PRINT &quot;HEALTH SHOWN AS&quot;;H:REM THE BOX IS SHOWN</span></code></pre>
 <h2 id="lesson-3.1-the-c64-as-a-calculator">Lesson 3.1 — The C64 as a
 calculator</h2>
 <p><strong>Goal:</strong> Do arithmetic with the C64, and meet its five
@@ -1575,6 +1592,20 @@ power of”: 2↑3 is 2 × 2 × 2, which is 8. On the course site’s C64, type
 <p>The C64 answers <code>?DIVISION BY ZERO  ERROR</code>. Nobody can
 split something into zero parts, not even a computer, so it stops and
 tells you.</p>
+<p><strong>Type it in, twice.</strong> <strong>Estimate</strong> each
+answer roughly before you run it, the way you’d check a receipt.</p>
+<pre><code><span class="ln">10 REM ===== LUNCH MATH =====</span>
+<span class="ln">20 SA=6.5:DR=1.75:REM A SANDWICH AND A DRINK</span>
+<span class="ln">30 T=SA+DR:REM LUNCH COSTS THIS MUCH</span>
+<span class="ln">40 PRINT &quot;LUNCH:&quot;;T</span>
+<span class="ln">50 PRINT &quot;CHANGE FROM 10:&quot;;10-T:REM SUBTRACT</span>
+<span class="ln">60 PRINT &quot;A WEEK OF LUNCHES:&quot;;T*5:REM MULTIPLY</span></code></pre>
+<pre><code><span class="ln">10 REM ===== BATTLE MATH =====</span>
+<span class="ln">20 AT=12:REM ATTACK POWER</span>
+<span class="ln">30 PRINT &quot;HIT:&quot;;AT</span>
+<span class="ln">40 PRINT &quot;CRITICAL HIT:&quot;;AT*3:REM TRIPLE DAMAGE</span>
+<span class="ln">50 PRINT &quot;SHARED BY 4 FOES:&quot;;AT/4:REM DIVIDE</span>
+<span class="ln">60 PRINT &quot;LEVEL-UP BONUS:&quot;;2↑3:REM 2 TO THE POWER 3</span></code></pre>
 <h2 id="lesson-3.2-which-part-goes-first">Lesson 3.2 — Which part goes
 first</h2>
 <p><strong>Goal:</strong> Know the order in which the C64 works out a
@@ -1637,6 +1668,19 @@ the C64’s.</p>
 <p><strong>Notebook rule 3:</strong> Work it out on paper first. If your
 answer and the C64’s disagree, one of you is wrong, and finding out
 which teaches you something either way.</p>
+<p><strong>Type it in, twice.</strong> Each pair of lines looks almost
+the same. The order of operations makes them different:</p>
+<pre><code><span class="ln">10 REM ===== PRICE WITH TAX =====</span>
+<span class="ln">20 PR=20:TX=8:REM A 20 DOLLAR ITEM, 8 PERCENT TAX</span>
+<span class="ln">30 PRINT PR+PR*TX/100:REM TAX IS WORKED OUT FIRST</span>
+<span class="ln">40 PRINT (PR+PR)*TX/100:REM NOW THE ADDING IS FIRST</span></code></pre>
+<pre><code><span class="ln">10 REM ===== BONUS XP =====</span>
+<span class="ln">20 BX=100:ML=2:REM BASE XP, AND A DOUBLE BONUS</span>
+<span class="ln">30 PRINT BX+50*ML:REM ONLY THE 50 IS DOUBLED</span>
+<span class="ln">40 PRINT (BX+50)*ML:REM EVERYTHING IS DOUBLED</span></code></pre>
+<p><strong>Predict</strong> all four answers on paper first. Only one
+line in the first program is the real price with tax: which one, and why
+is the other wrong?</p>
 <h2 id="lesson-3.3-keeping-the-whole-part">Lesson 3.3 — Keeping the
 whole part</h2>
 <p><strong>Goal:</strong> Use <code>INT</code> to keep only the
@@ -1669,6 +1713,21 @@ and for a negative number, down means further from zero. So
 <em>nearest</em> whole number instead, add a half first:
 <code>INT(2.5 + .5)</code> gives 3.</p>
 </div>
+<p><strong>Type it in, twice.</strong> <code>INT</code> and the
+remainder, saving for something real, and filling a quiver:</p>
+<pre><code><span class="ln">10 REM ===== SAVING UP =====</span>
+<span class="ln">20 GL=250:WK=40:REM THE GOAL, AND SAVED EACH WEEK</span>
+<span class="ln">30 PRINT &quot;FULL WEEKS:&quot;;INT(GL/WK)</span>
+<span class="ln">40 PRINT &quot;STILL NEEDED:&quot;;GL-INT(GL/WK)*WK</span>
+<span class="ln">50 PRINT &quot;SO IT TAKES&quot;;INT(GL/WK)+1;&quot;WEEKS&quot;</span></code></pre>
+<pre><code><span class="ln">10 REM ===== QUIVERS =====</span>
+<span class="ln">20 AR=100:QV=12:REM 100 ARROWS, 12 FIT IN A QUIVER</span>
+<span class="ln">30 PRINT &quot;FULL QUIVERS:&quot;;INT(AR/QV)</span>
+<span class="ln">40 PRINT &quot;LOOSE ARROWS:&quot;;AR-INT(AR/QV)*QV</span></code></pre>
+<p>Why is the goal called <code>GL</code> and not <code>GOAL</code>?
+Chapter 1 has the answer: <code>GOAL</code> hides the word
+<code>GO</code>. And line 50 adds one week because 250 doesn’t divide
+evenly by 40; if it did, that extra week wouldn’t be needed.</p>
 <h2 id="lesson-3.4-rolling-dice">Lesson 3.4 — Rolling dice</h2>
 <p><strong>Goal:</strong> Make the C64 pick random numbers, and turn
 them into dice rolls.</p>
@@ -1717,6 +1776,17 @@ paper:</p>
 <pre><code><span class="ln">? INT(RND(1)*6)+1</span></code></pre>
 <p>Every answer is a whole number from 1 to 6. Change the 6 to 20, and
 you’ve built the 20-sided die from tabletop games.</p>
+<p><strong>Type it in, twice.</strong> Random picks, for fun and for
+fairness:</p>
+<pre><code><span class="ln">10 REM ===== WHO PICKS THE PIZZA? =====</span>
+<span class="ln">20 F=INT(RND(1)*4)+1:REM ONE OF 4 FRIENDS, 1 TO 4</span>
+<span class="ln">30 PRINT &quot;FRIEND NUMBER&quot;;F;&quot;CHOOSES TONIGHT&quot;</span></code></pre>
+<pre><code><span class="ln">10 REM ===== TREASURE ROLL =====</span>
+<span class="ln">20 R=INT(RND(1)*100)+1:REM A ROLL FROM 1 TO 100</span>
+<span class="ln">30 PRINT &quot;YOU ROLLED&quot;;R</span>
+<span class="ln">40 PRINT &quot;OUT OF 100&quot;</span></code></pre>
+<p>Run each one several times. Every friend gets picked sooner or later:
+that’s what makes it fair.</p>
 <h2 id="lesson-3.5-the-secret-of-random">Lesson 3.5 — The secret of
 random</h2>
 <p><strong>Goal:</strong> Find out what “random” really means on the
@@ -1750,26 +1820,45 @@ them on purpose. When a game lets you type in a “seed” to get the same
 world as a friend, that’s this same idea: the same starting point gives
 the same “random” world.</p>
 </div>
+<p><strong>Type it in.</strong> Three numbers from 1 to 50, different on
+every run:</p>
+<pre><code><span class="ln">10 REM ===== LUCKY NUMBERS =====</span>
+<span class="ln">20 X=RND(-TI):REM A NEW START EVERY TIME</span>
+<span class="ln">30 A=INT(RND(1)*50)+1:REM THE FIRST NUMBER</span>
+<span class="ln">40 B=INT(RND(1)*50)+1:REM THE SECOND</span>
+<span class="ln">50 C=INT(RND(1)*50)+1:REM THE THIRD</span>
+<span class="ln">60 PRINT &quot;LUCKY NUMBERS:&quot;;A;B;C</span></code></pre>
+<p>Remove line 20, reset the C64 and run it twice. What do you notice,
+and why?</p>
 <h2 id="exercises-3">Exercises</h2>
 <ol type="1">
-<li><strong>Rate a creature.</strong> In creature-collecting games like
-Pokémon GO, each creature has three hidden stats, attack, defense and
-HP, each from 0 to 15. Its rating is the total out of 45, as a
+<li><p><strong>Rate a creature.</strong> In creature-collecting games
+like Pokémon GO, each creature has three hidden stats, attack, defense
+and HP, each from 0 to 15. Its rating is the total out of 45, as a
 percentage. Put 13, 14 and 15 into <code>AT</code>, <code>DF</code> and
 <code>HP</code>. First predict what <code>? AT+DF+HP/45*100</code>
 shows, then type it, and explain why it’s wrong. Fix it with
 parentheses, then use <code>INT</code> to round the rating to the
-nearest whole percent.</li>
-<li><strong>Split the loot.</strong> 250 gems, 4 players. Use variables
-and <code>INT</code> to print how many gems each player gets, and how
-many are left in the chest.</li>
-<li><strong>Build it, one step at a time.</strong> First, type
+nearest whole percent.</p></li>
+<li><p><strong>Split the bill.</strong> Four friends share a pizza order
+that costs 87 dollars, each paying a whole number of dollars. Use
+variables and <code>INT</code> to print how much each friend pays, and
+how many dollars are still needed to cover the bill.</p></li>
+<li><p><strong>Build it, one step at a time.</strong> First, type
 <code>? INT(RND(1)*6)+1</code> a few times: that’s one die. Next, write
 a program that puts one roll into <code>D1</code> and another into
 <code>D2</code>, then prints both rolls and their total, mixing words
 and boxes. Last, add <code>X = RND(-TI)</code> as the program’s first
 line, so it rolls differently after every reset. Save it to a slot on
-the C64 page.</li>
+the C64 page.</p></li>
+<li><p><strong>Comment it.</strong> Type this program and run it. Then
+add a <code>:REM</code> comment to every line, in your own words, saying
+what it does and why. Line 20 deserves the longest comment.</p>
+<pre><code><span class="ln">10 PY=320</span>
+<span class="ln">20 SV=INT(PY*20/100)</span>
+<span class="ln">30 PRINT &quot;PAY&quot;;PY</span>
+<span class="ln">40 PRINT &quot;SAVE&quot;;SV</span>
+<span class="ln">50 PRINT &quot;SPEND&quot;;PY-SV</span></code></pre></li>
 </ol>
 <h2 id="quiz-3">Quiz</h2>
 <ol type="1">
@@ -1787,6 +1876,7 @@ number every time (b) a different number every time (c) always 0 (d) an
 error.</li>
 </ol>
 <!-- status: final -->
+</div>
 <h1 id="chapter-4-words-as-data">Chapter 4: Words as Data</h1>
 <p>Numbers aren’t the only thing a program works with. Names, titles,
 messages and codes are information too, and the C64 can join them
