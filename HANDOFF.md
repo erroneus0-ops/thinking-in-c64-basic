@@ -682,6 +682,13 @@ PASTE (site): "Paste a program" on the C64 page tokenizes text in the browser wi
 (same number replaces; number alone deletes; >79 chars or untypeable characters skipped; only in
 direct mode; variables cleared, as when editing). Snippets: site/snippets/*.bas, title from the
 first REM line, served by /api/snippets. First snippet: 01-screen-words.bas = Lesson 6.3's block.
+MIX OF EXAMPLES (19 Dec): Eri, going through the book with Kenzo, didn't want the game examples
+("didn't understand / didn't need": Japanese for "didn't want"). Keep some games, but add practical
+ones: buying things, saving, a week's earnings budgeted for food, snacks and the rest. He earns and
+spends money, so these serve him too. Ch 6 now has a shopping-receipt box (6.5) and a WEEKLY BUDGET
+finale (6.6: 40% food, 10% snacks, 20% save, the rest computed as P-F-N-S so no dollar is lost; one
+block per $10; verified for 320, 57, 0). Earlier final chapters may get practical variants later
+(announced improvements). The Japanese edition is a snapshot and doesn't get these.
 Workspace note: the editor attached his own ROM files (runtime/roms, never committed); vc64web is
 fetched at the pinned commit via the add_repo read lane.
 

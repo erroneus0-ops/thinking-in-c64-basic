@@ -211,6 +211,17 @@ A box needs long lines of the same piece. Here's a trick with only what you alre
 
 **Predict:** how wide is the box, counting both sides? Check by counting characters on the screen.
 
+**Same box, different job.** A box doesn't care what's inside it. Change lines 10, 80 and 100, add line 105, and it becomes a receipt:
+
+```
+10 REM ===== SHOPPING RECEIPT =====
+80 PRINT V$;"  CORNER STORE  ";V$:REM THE SHOP
+100 PRINT V$;" BREAD     2.49 ";V$
+105 PRINT V$;" MILK      3.79 ";V$
+```
+
+The box's lines stayed exactly the same; only the words changed. Once you can draw a box, you can draw a receipt, a menu, a scoreboard or a price tag.
+
 **Now bars.** Reverse a row of spaces, and you get a solid bar in the current text color. `LEFT$` from Chapter 4 makes it as long as you like:
 
 ```
@@ -232,7 +243,7 @@ Good screens are drawn before they're typed. On graph paper, mark a grid of 40 c
 
 **Notebook rule 7:** Draw the screen on a grid before you type it, with the row and column of every piece.
 
-This last type-in puts the whole chapter together. Plan it first: where would you put each part?
+These last two type-ins put the whole chapter together: one for a game, one for real life. Type whichever you like, or both. Plan each one first: where would you put each part?
 
 ```
 1 REM ===== SCREEN WORDS =====
@@ -254,11 +265,35 @@ This last type-in puts the whole chapter together. Plan it first: where would yo
 
 When you press a key, the screen goes back to the C64's start-up colors. Put your own home colors in line 110 instead.
 
+The second one splits a week's pay into parts. Bars make the split easy to see at a glance: one block for every $10.
+
+```
+1 REM ===== SCREEN WORDS =====
+2 CL$=CHR$(147):RV$=CHR$(18):RO$=CHR$(146):WH$=CHR$(5)
+3 GR$=CHR$(30):YE$=CHR$(158):CY$=CHR$(159):PU$=CHR$(156)
+10 REM ===== WEEKLY BUDGET =====
+20 INPUT "THIS WEEK'S PAY IN DOLLARS";P
+30 F=INT(P*40/100):REM 40 PERCENT FOR FOOD
+40 N=INT(P*10/100):REM 10 PERCENT FOR SNACKS AND FUN
+50 S=INT(P*20/100):REM 20 PERCENT TO SAVE
+60 O=P-F-N-S:REM THE REST: EVERYTHING ELSE
+70 B$="                              ":REM 30 SPACES
+80 PRINT CL$;YE$;RV$;" WEEKLY BUDGET ";RO$
+90 PRINT WH$;"PAY: $";MID$(STR$(P),2):PRINT
+100 PRINT WH$;"FOOD   ";GR$;RV$;LEFT$(B$,F/10);RO$;F
+110 PRINT WH$;"SNACKS ";PU$;RV$;LEFT$(B$,N/10);RO$;N
+120 PRINT WH$;"SAVE   ";CY$;RV$;LEFT$(B$,S/10);RO$;S
+130 PRINT WH$;"OTHER  ";YE$;RV$;LEFT$(B$,O/10);RO$;O
+140 PRINT CHR$(154):REM HOME COLORS AGAIN
+```
+
+**Predict** each part for a pay of $320 before you run it, and how many blocks each bar will have. Then try your own week. Line 90 uses Chapter 4's trick to print the pay without `STR$`'s space; line 60 makes sure every dollar is counted, even the ones `INT` left behind.
+
 ## Exercises
 
 1. **Find your home colors.** Use the Mood Lighting program to try at least five combinations of border and background. Choose your favorites, and a text color that's easy to read on them. Write your home colors line in your notebook, and test it after RUN/STOP + RESTORE.
 2. **Fix it.** A program ends with `POKE 53281,0:POKE 646,0`. Explain what you'll see afterward and why, then write two ways to get back: one from the keyboard, and one line the program should have ended with.
-3. **Build it.** Plan a title screen for a game of your own on a grid: the game's name in a colored banner, a box with at least one line inside it, a bar of some kind, and "PRESS ANY KEY". Then write it with comments on every line, ending with your home colors. Save it to a slot on the C64 page.
+3. **Build it.** Plan a screen of your own on a grid: a title screen for a game, or something practical, like a shopping list or a savings goal. Give it a title in a colored banner, a box with at least one line inside it, a bar of some kind, and "PRESS ANY KEY". Then write it with comments on every line, ending with your home colors. Save it to a slot on the C64 page.
 
 ## Quiz
 

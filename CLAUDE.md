@@ -82,7 +82,7 @@ printing them; keep replies short when the answer is simple.
 
 Simplify, never falsify. Known limits, no loopholes. Rules, not innards (book). Reference uses exact
 terminology and states what it is (no "what it's not"). Verify every example on the C64 before
-publishing. Exercises use only what's been taught. Positive-value examples, varied. Chapters are born
+publishing. Exercises use only what's been taught. Positive-value examples, varied, and MIXED: game examples alongside practical ones (money, shopping, budgeting a week's pay, saving), since not every reader wants games (family feedback, 19 Dec). Chapters are born
 "testing"; the editor declares them final. Each chapter is required once; coming back is welcome.
 Quiz answers are checkboxes that act like radio buttons (arrow keys must not change answers).
 Chapter statuses: final, testing (amber), coming (grey preview, kept out of the workbook). Chapter work autosaves an unfinished record per answer; Save finishes it (see HANDOFF).
