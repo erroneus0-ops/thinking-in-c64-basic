@@ -344,7 +344,7 @@
  {
   "n": 2,
   "title": "Talking to the Computer",
-  "status": "final",
+  "status": "testing",
   "lessons": [
    {
     "id": "2.1",
@@ -386,11 +386,19 @@
    },
    {
     "n": 3,
-    "id": "ex3-afe91c",
+    "id": "ex3-281b9f",
     "title": "Build it",
-    "text": "Plan a short \"game over\" screen on paper: a title, your final score, and a message, one per line, using variables from your variable dictionary. Number the lines by tens, type it, and run it. Then add a new line between the score and the message *without* retyping anything else.",
+    "text": "Plan a short screen on paper: a \"game over\" screen (a title, your final score, and a message) or a payday summary (a title, the pay, and how much you'll save), one item per line, using variables from your variable dictionary. Number the lines by tens, type it, and run it. Then add a new line between the score and the message *without* retyping anything else.",
     "program": true,
     "slot_id": "ch02-ex3"
+   },
+   {
+    "n": 4,
+    "id": "ex4-bc3457",
+    "title": "Comment it",
+    "text": "Type this program, run it, then add a :REM comment to the end of every line saying what it's for, in your own words. Use the screen editor: LIST it, move the cursor to the end of a line, type the comment, and press RETURN.\n\n    \n    10 PRINT \"WEEK 1\"\n    20 PRINT \"PAY: 300\"\n    30 PRINT \"SAVED: 60\"\n    40 PRINT\n    50 PRINT \"WELL DONE!\"",
+    "program": false,
+    "slot_id": "ch02-ex4"
    }
   ],
   "quiz": [

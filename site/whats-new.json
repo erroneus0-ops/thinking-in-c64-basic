@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-19",
-  "html": "<a href=\"/book/#chapter-1-this-is-a-variable\">Chapter 1</a> is a\n<strong>new version</strong>, back in testing: every lesson now has\nprograms to type in, each line with a comment explaining it, a game\nexample and a real-life one side by side, and a new exercise where you\nwrite the comments yourself. Chapters 2 to 5 get the same treatment\nnext."
+  "html": "<a href=\"/book/#chapter-1-this-is-a-variable\">Chapter 1</a> and <a\nhref=\"/book/#chapter-2-talking-to-the-computer\">Chapter 2</a> are\n<strong>new versions</strong>, back in testing: every lesson now has\nprograms to type in, each line with a comment explaining it, a game\nexample and a real-life one side by side, and a new exercise where you\nwrite the comments yourself. Chapter 2 even has a program with mistakes\nin it on purpose, for you to fix. Chapters 3 to 5 get the same treatment\nnext."
  },
  {
   "date": "2026-12-19",

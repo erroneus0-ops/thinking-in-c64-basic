@@ -197,7 +197,7 @@ Organize it: the variable dictionary</a></li>
 </ul></li>
 <li><a href="#chapter-2-talking-to-the-computer"
 id="toc-chapter-2-talking-to-the-computer">Chapter 2: Talking to the
-Computer</a>
+Computer <span class="badge">In testing</span></a>
 <ul>
 <li><a href="#lesson-2.1-now-or-later"
 id="toc-lesson-2.1-now-or-later">Lesson 2.1 — Now or later</a></li>
@@ -1066,10 +1066,15 @@ Add the boxes to your variable dictionary too.</p>
 share one box, MA (c) MANA is a command (d)
 <code>?TYPE MISMATCH  ERROR</code>.</li>
 </ol>
-<!-- status: final -->
+<!-- status: testing -->
 </div>
-<h1 id="chapter-2-talking-to-the-computer">Chapter 2: Talking to the
-Computer</h1>
+<div class="testing"><h1 class="testing-chapter"
+id="chapter-2-talking-to-the-computer">Chapter 2: Talking to the
+Computer <span class="badge">In testing</span></h1>
+<div class="testing-banner">
+<p>It’s still being tried out, and it may change based on your feedback.
+Tell us what works and what doesn’t in your notes.</p>
+</div>
 <p>In Chapter 1, the C64 did each thing the moment you pressed RETURN.
 Now you’ll learn to give it a list of steps to do later, in order, as
 many times as you like. That list is a <strong>program</strong>.</p>
@@ -1106,6 +1111,22 @@ what to do, either with a command or by filling a box
 can’t tell what you want done. Chapter 3 adds a second kind of word,
 <strong>functions</strong>, which answer questions instead.</p>
 </div>
+<p><strong>Type it in, twice.</strong> Type <code>NEW</code> before each
+program. Every line has a line number, so nothing happens until you type
+<code>RUN</code>. And comments go on program lines just as they did in
+Chapter 1.</p>
+<pre><code><span class="ln">10 REM ===== LEVEL START =====</span>
+<span class="ln">20 PRINT &quot;LEVEL 1: THE CAVES&quot;:REM THE LEVEL&#39;S NAME</span>
+<span class="ln">30 LV=1:REM REMEMBER WHICH LEVEL WE&#39;RE ON</span>
+<span class="ln">40 PRINT &quot;GOOD LUCK!&quot;:REM A SEND-OFF</span></code></pre>
+<pre><code><span class="ln">10 REM ===== SHOPPING LIST =====</span>
+<span class="ln">20 PRINT &quot;SHOPPING LIST&quot;:REM THE TITLE</span>
+<span class="ln">30 PRINT &quot;BREAD&quot;:REM ONE THING PER LINE</span>
+<span class="ln">40 PRINT &quot;MILK&quot;</span>
+<span class="ln">50 PRINT &quot;BANANAS&quot;</span></code></pre>
+<p>Run each one twice. A program doesn’t get used up: it’s a recipe,
+ready whenever you are. Then type <code>LIST</code>, and you’ll see the
+comments are kept as part of the program.</p>
 <h2 id="lesson-2.2-lines-know-their-places">Lesson 2.2 — Lines know
 their places</h2>
 <p><strong>Goal:</strong> Understand how line numbers keep a program in
@@ -1146,6 +1167,16 @@ program for you. The C64’s BASIC doesn’t. If you number by ones and run
 out of room, you have to retype lines. Numbering by tens is how C64
 programmers avoid that.</p>
 </div>
+<p><strong>Type it in.</strong> A receipt, typed upside down on
+purpose:</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">30 PRINT &quot;TOTAL: 6.28&quot;:REM THE LAST LINE, TYPED FIRST</span>
+<span class="ln">10 PRINT &quot;CORNER STORE&quot;:REM THE TOP OF THE RECEIPT</span>
+<span class="ln">20 PRINT &quot;BREAD 2.49, MILK 3.79&quot;:REM WHAT WAS BOUGHT</span></code></pre>
+<p><code>LIST</code> it: the C64 has put the lines in order. Now add a
+divider between the shop’s name and the items. <strong>Predict</strong>
+where it will land before you <code>LIST</code> again:</p>
+<pre><code><span class="ln">15 PRINT &quot;-------------&quot;:REM A DIVIDER</span></code></pre>
 <h2 id="lesson-2.3-changing-your-mind">Lesson 2.3 — Changing your
 mind</h2>
 <p><strong>Goal:</strong> Replace, remove, and look at parts of a
@@ -1197,6 +1228,15 @@ after it <strong>removes</strong> that line.</p>
 starts the program at line 20 instead of at the beginning.</p>
 <p>And <code>NEW</code> erases the whole program. There’s no undo, so be
 sure before you use it.</p>
+<p><strong>Type it in.</strong> Keep the receipt from Lesson 2.2 in
+memory, and change your mind three times:</p>
+<pre><code><span class="ln">20 PRINT &quot;BREAD 2.29, MILK 3.79&quot;:REM BREAD WENT ON SALE</span>
+<span class="ln">30 PRINT &quot;TOTAL: 6.08&quot;:REM SO THE TOTAL CHANGES TOO</span>
+<span class="ln">15</span></code></pre>
+<p>The first two lines replace lines 20 and 30; the bare <code>15</code>
+deletes the divider. Check with <code>LIST</code>, then try
+<code>LIST 10-20</code> and <code>RUN 20</code>, and
+<strong>predict</strong> what each shows first.</p>
 <h2 id="lesson-2.4-fixing-a-line-on-the-screen">Lesson 2.4 — Fixing a
 line on the screen</h2>
 <p><strong>Goal:</strong> Fix a mistake without retyping the whole
@@ -1300,6 +1340,19 @@ then enters that empty row instead of your line, so your line is never
 stored. Long lines are also hard to read, so this book keeps them
 short.</p>
 </div>
+<p><strong>Type it in, mistakes and all.</strong> This program has two
+mistakes on purpose. Type it exactly as shown, then fix both with the
+screen editor, without retyping a whole line:</p>
+<pre><code><span class="ln">NEW</span>
+<span class="ln">10 REM ===== PAYDAY =====</span>
+<span class="ln">20 PRNT &quot;PAYDAY!&quot;:REM A MISSING LETTER: USE INSERT</span>
+<span class="ln">30 PRINT &quot;HOURS WORKED: 20&quot;:REM IT WAS REALLY 24</span>
+<span class="ln">40 PRINT &quot;SAVE SOME OF IT!&quot;:REM THIS ONE IS FINE</span></code></pre>
+<p><code>RUN</code> it: the C64 stops with
+<code>?SYNTAX  ERROR IN 20</code>. Fix line 20 with
+<strong>Insert</strong>, and change the 20 hours in line 30 to 24 by
+typing over it. Press RETURN on each fixed line, then <code>RUN</code>
+again.</p>
 <h2 id="lesson-2.5-organize-it-plan-then-number">Lesson 2.5 — Organize
 it: plan, then number</h2>
 <p><strong>Goal:</strong> Start every program on paper, not on the
@@ -1335,19 +1388,31 @@ order. Number the lines by tens, so there’s always room to add a step
 later.</p>
 <h2 id="exercises-2">Exercises</h2>
 <ol type="1">
-<li><strong>Predict the order.</strong> Type <code>NEW</code>, then
+<li><p><strong>Predict the order.</strong> Type <code>NEW</code>, then
 these lines in this order: <code>30 PRINT "BLUE"</code>,
 <code>10 PRINT "RED"</code>, <code>40 PRINT "VIOLET"</code>,
 <code>20 PRINT "GREEN"</code>. Before typing <code>LIST</code> and
-<code>RUN</code>, write down what each will show.</li>
-<li><strong>Fix it two ways.</strong> Type the TODAY’S TARGET program
+<code>RUN</code>, write down what each will show.</p></li>
+<li><p><strong>Fix it two ways.</strong> Type the TODAY’S TARGET program
 from Lesson 2.4. Fix line 20 once by retyping the whole line, then break
-it again and fix it with the screen editor. Which way was faster?</li>
-<li><strong>Build it.</strong> Plan a short “game over” screen on paper:
-a title, your final score, and a message, one per line, using variables
-from your variable dictionary. Number the lines by tens, type it, and
-run it. Then add a new line between the score and the message
-<em>without</em> retyping anything else.</li>
+it again and fix it with the screen editor. Which way was
+faster?</p></li>
+<li><p><strong>Build it.</strong> Plan a short screen on paper: a “game
+over” screen (a title, your final score, and a message) or a payday
+summary (a title, the pay, and how much you’ll save), one item per line,
+using variables from your variable dictionary. Number the lines by tens,
+type it, and run it. Then add a new line between the score and the
+message <em>without</em> retyping anything else.</p></li>
+<li><p><strong>Comment it.</strong> Type this program, run it, then add
+a <code>:REM</code> comment to the end of every line saying what it’s
+for, in your own words. Use the screen editor: <code>LIST</code> it,
+move the cursor to the end of a line, type the comment, and press
+RETURN.</p>
+<pre><code><span class="ln">10 PRINT &quot;WEEK 1&quot;</span>
+<span class="ln">20 PRINT &quot;PAY: 300&quot;</span>
+<span class="ln">30 PRINT &quot;SAVED: 60&quot;</span>
+<span class="ln">40 PRINT</span>
+<span class="ln">50 PRINT &quot;WELL DONE!&quot;</span></code></pre></li>
 </ol>
 <h2 id="quiz-2">Quiz</h2>
 <ol type="1">
@@ -1367,6 +1432,7 @@ It saves memory.</li>
 (d) <code>LIST -20</code>.</li>
 </ol>
 <!-- status: final -->
+</div>
 <h1 id="chapter-3-working-things-out">Chapter 3: Working Things Out</h1>
 <p>In this chapter the C64 becomes a calculator, then a dice roller.
 You’ll learn how it does arithmetic, which part of a calculation it
