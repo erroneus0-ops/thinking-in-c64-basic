@@ -870,3 +870,8 @@ the lesson number (C.L) first; every type-in in Ch 2, 3 and 6 follows it. A bloc
 (the SCREEN WORDS block, the HOME COLORS line) uses dashes, `REM ----- NAME -----`, so it never becomes
 the slot's title (the slot title is the first `=====` line). Taught in a good-to-know in Lesson 2.1 and
 a sentence in 6.3. New type-ins must follow it.
+
+**Idea shelf: "Save as snippet" (19 Dec, not built).** Per-person snippets saved from the C64 page (a line
+range, titled from its first REM line, same title replaces), listed under the person's name beside the
+shared site/snippets/*.bas files. The editor will edit snippet files by hand first; build it only once
+the student asks for changes more than once or twice.
